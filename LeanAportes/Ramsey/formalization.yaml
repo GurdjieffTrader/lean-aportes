@@ -1,0 +1,101 @@
+version: "v0.4"
+
+project:
+  name: "The classical Ramsey numbers R(3,3) = 6 and R(3,4) = 9"
+  description: >-
+    Proves the exact values R(3,3) = 6 and R(3,4) = 9 of the two-colour classical Ramsey numbers
+    (Greenwood and Gleason, 1955), where R(k, l) is the least n such that every red/blue colouring
+    of the edges of the complete graph on n vertices has a red K_k or a blue K_l. The statements
+    and the definition of R(k, l) are copied verbatim from Google DeepMind's formal-conjectures
+    repository, where both values are recorded as solved without a formal proof. Lower bounds:
+    the 5-cycle has no triangle and no independent set of size 3, and the Wagner graph (the
+    circulant graph on 8 vertices with steps 1 and 4) has no triangle and no independent set of
+    size 4; both are checked by kernel evaluation with `decide`. Upper bounds: on 6 vertices a
+    vertex has 3 neighbours or 3 non-neighbours, which forces a monochromatic triangle; on 9
+    vertices with no triangle and no independent 4-set every vertex would have exactly 3
+    neighbours, and the degree sum 27 would be odd.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Combinatorial relations and chromatic graphs"
+    authors:
+      - "Robert E. Greenwood"
+      - "Andrew M. Gleason"
+    id: "https://doi.org/10.4153/CJM-1955-001-4"
+    type: "paper"
+    location: "Canadian Journal of Mathematics 7 (1955), 1-7"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Establishes R(3,3) = 6 and R(3,4) = 9. The Lean proofs follow the standard textbook
+      arguments for these values rather than the paper's own presentation.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/RamseyNumbers.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/6537f5643b8b94e62f8688947a98c5509bf5a458/FormalConjectures/Wikipedia/RamseyNumbers.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statements `RamseyNumbers.ramsey_number_three_three` and
+      `RamseyNumbers.ramsey_number_three_four`, the definitions `SimpleGraph.graphRamsey` and
+      `SimpleGraph.classicalRamsey` (from
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean) and the API lemmas
+      `IsGraphRamsey`, `IsGraphRamsey.succ` and `classicalRamsey_eq_sInf` verbatim at commit
+      6537f564, and proves the two statements, which are recorded there as solved with `sorry`.
+      Earlier machine-checked proofs of small Ramsey numbers exist in other proof assistants;
+      no systematic search for earlier Lean proofs of these two values was made, so novelty
+      is not claimed.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C55"
+    - "05D10"
+
+status:
+  scope: >-
+    Proves `RamseyNumbers.ramsey_number_three_three : SimpleGraph.classicalRamsey 3 3 = 6` and
+    `RamseyNumbers.ramsey_number_three_four : SimpleGraph.classicalRamsey 3 4 = 9`. No
+    `native_decide`; the finite checks on the 5-cycle and the Wagner graph use `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "RamseyNumbers.ramsey_number_three_three"
+      file: "LeanAportes/Ramsey/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Ramsey/comparator.json"
+    - declaration: "RamseyNumbers.ramsey_number_three_four"
+      file: "LeanAportes/Ramsey/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Ramsey/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proofs were written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statements (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer chose the target statements,
+        directed the work and is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved types are those of the formal-conjectures statements.

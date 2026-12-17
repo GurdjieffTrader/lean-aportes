@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LeanAportes.Ramsey.Challenge",
+  "solution_module": "LeanAportes.Ramsey.Solution",
+  "theorem_names": [
+    "RamseyNumbers.ramsey_number_three_three",
+    "RamseyNumbers.ramsey_number_three_four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

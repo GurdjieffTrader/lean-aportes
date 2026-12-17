@@ -1,0 +1,45 @@
+# lean-aportes
+
+Lean 4 proofs of statements from Google DeepMind's
+[formal-conjectures](https://github.com/google-deepmind/formal-conjectures) that are recorded as
+solved but have no formal proof yet.
+
+## Ramsey numbers: R(3,3) = 6 and R(3,4) = 9
+
+`LeanAportes/Ramsey/` proves `RamseyNumbers.ramsey_number_three_three` and
+`RamseyNumbers.ramsey_number_three_four` from `FormalConjectures/Wikipedia/RamseyNumbers.lean`.
+
+- `Challenge.lean`: the definitions of `SimpleGraph.graphRamsey` and
+  `SimpleGraph.classicalRamsey` and the two statements, copied verbatim from formal-conjectures
+  at commit `6537f564` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the proofs.
+  - R(3,3) > 5 and R(3,4) > 8: the 5-cycle and the Wagner graph (circulant on 8 vertices, steps
+    1 and 4) have no triangle and no independent set of size 3, respectively 4 (`decide`).
+  - R(3,3) ≤ 6: a vertex of a 6-vertex graph has 3 neighbours or 3 non-neighbours; two adjacent
+    ones among them close a triangle, otherwise the three are independent.
+  - R(3,4) ≤ 9: in a 9-vertex graph with no triangle and no independent 4-set, each
+    neighbourhood is independent (at most 3 vertices) and each non-neighbourhood has at most 5
+    vertices (else the R(3,3) argument gives a triangle or, with the vertex itself, an
+    independent 4-set). So every degree is 3 and the degree sum, 27, would be odd.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: R. E. Greenwood and A. M. Gleason, *Combinatorial relations and chromatic
+graphs*, Canadian Journal of Mathematics 7 (1955), 1-7.
+
+### Authorship and AI involvement
+
+The Lean proofs were written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by
+Gonzalo Olivares Velázquez, who chose the targets and is responsible for the repository. There
+was no separate human review of the proofs; their correctness rests on the Lean kernel and on
+Comparator.
+
+## Build
+
+```bash
+lake exe cache get && lake build
+```
+
+Lean 4.36.0, Mathlib v4.36.0. Licence: Apache-2.0 (the copied definitions and statements are
+© The Formal Conjectures Authors, Apache-2.0).
