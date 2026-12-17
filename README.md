@@ -35,6 +35,22 @@ Gonzalo Olivares Velázquez, who chose the targets and is responsible for the re
 was no separate human review of the proofs; their correctness rests on the Lean kernel and on
 Comparator.
 
+## Ramsey numbers: R(3,5) = 14 and R(4,4) = 18
+
+`LeanAportes/RamseyMore/` proves `RamseyNumbers.ramsey_number_three_five` and
+`RamseyNumbers.ramsey_number_four_four` from the same formal-conjectures file, with the same
+copied definitions and its own `Challenge.lean`, `Solution.lean`, `comparator.json` and
+`formalization.yaml`.
+
+- Upper bounds: the Erdős–Szekeres step R(k+1, l+1) ≤ R(k, l+1) + R(k+1, l), proved inside an
+  arbitrary vertex set, gives R(3,5) ≤ R(2,5) + R(3,4) = 14 and R(4,4) ≤ 2·R(3,4) = 18, with
+  R(3,4) ≤ 9 proved as above.
+- Lower bounds: the circulant graph on ℤ/13 with differences ±1, ±5 has no triangle and no
+  independent 5-set; the Paley graph of order 17 has no 4-clique and no independent 4-set. Both
+  are checked with `decide` by a Boolean search over lists of natural numbers. (The same check
+  with `decide +kernel` over `Finset.powersetCard` needed about 20 GB of memory per graph; the
+  list search runs in seconds with ordinary memory.)
+
 ## Build
 
 ```bash
