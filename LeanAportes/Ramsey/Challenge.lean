@@ -19,14 +19,14 @@ module
 public import Mathlib
 
 /-!
-# Challenge: the classical Ramsey numbers $R(3,3) = 6$ and $R(3,4) = 9$
+# Challenge: the classical Ramsey numbers $R(3,3) = 6$, $R(3,4) = 9$, $R(3,5) = 14$ and $R(4,4) = 18$
 
 The Ramsey number $R(k, l)$ is the least $n$ such that every red/blue colouring of the edges of
 the complete graph on $n$ vertices contains a red $K_k$ or a blue $K_l$. A colouring is a simple
 graph `C` on `Fin n` (the red edges) together with its complement `Cᶜ` (the blue edges).
 
 The definitions `SimpleGraph.graphRamsey` and `SimpleGraph.classicalRamsey` are copied verbatim
-from `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean`, and the two theorem
+from `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean`, and the four theorem
 statements verbatim (with the local notation `R(k, l)` unfolded) from
 `FormalConjectures/Wikipedia/RamseyNumbers.lean`, both in `google-deepmind/formal-conjectures`
 at commit `6537f5643b8b94e62f8688947a98c5509bf5a458` (The Formal Conjectures Authors,
@@ -63,6 +63,14 @@ theorem ramsey_number_three_three : SimpleGraph.classicalRamsey 3 3 = 6 := by
 
 /-- $R(3,4) = 9$ (Greenwood and Gleason, 1955). -/
 theorem ramsey_number_three_four : SimpleGraph.classicalRamsey 3 4 = 9 := by
+  sorry
+
+/-- $R(3,5) = 14$ (Greenwood and Gleason, 1955). -/
+theorem ramsey_number_three_five : SimpleGraph.classicalRamsey 3 5 = 14 := by
+  sorry
+
+/-- $R(4,4) = 18$ (Greenwood and Gleason, 1955). -/
+theorem ramsey_number_four_four : SimpleGraph.classicalRamsey 4 4 = 18 := by
   sorry
 
 end RamseyNumbers

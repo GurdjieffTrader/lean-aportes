@@ -4,13 +4,13 @@ Lean 4 proofs of statements from Google DeepMind's
 [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) that are recorded as
 solved but have no formal proof yet.
 
-## Ramsey numbers: R(3,3) = 6 and R(3,4) = 9
+## Ramsey numbers: R(3,3) = 6, R(3,4) = 9, R(3,5) = 14 and R(4,4) = 18
 
-`LeanAportes/Ramsey/` proves `RamseyNumbers.ramsey_number_three_three` and
-`RamseyNumbers.ramsey_number_three_four` from `FormalConjectures/Wikipedia/RamseyNumbers.lean`.
+`LeanAportes/Ramsey/` proves `RamseyNumbers.ramsey_number_three_three`, `_three_four`,
+`_three_five` and `_four_four` from `FormalConjectures/Wikipedia/RamseyNumbers.lean`.
 
 - `Challenge.lean`: the definitions of `SimpleGraph.graphRamsey` and
-  `SimpleGraph.classicalRamsey` and the two statements, copied verbatim from formal-conjectures
+  `SimpleGraph.classicalRamsey` and the four statements, copied verbatim from formal-conjectures
   at commit `6537f564` (Apache-2.0), importing only Mathlib.
 - `Solution.lean`: the proofs.
   - R(3,3) > 5 and R(3,4) > 8: the 5-cycle and the Wagner graph (circulant on 8 vertices, steps
@@ -21,6 +21,14 @@ solved but have no formal proof yet.
     neighbourhood is independent (at most 3 vertices) and each non-neighbourhood has at most 5
     vertices (else the R(3,3) argument gives a triangle or, with the vertex itself, an
     independent 4-set). So every degree is 3 and the degree sum, 27, would be odd.
+- Upper bounds: the Erdős–Szekeres step R(k+1, l+1) ≤ R(k, l+1) + R(k+1, l), proved inside an
+  arbitrary vertex set, gives R(3,5) ≤ R(2,5) + R(3,4) = 14 and R(4,4) ≤ 2·R(3,4) = 18, with
+  R(3,4) ≤ 9 proved as above.
+- Lower bounds: the circulant graph on ℤ/13 with differences ±1, ±5 has no triangle and no
+  independent 5-set; the Paley graph of order 17 has no 4-clique and no independent 4-set. Both
+  are checked with `decide` by a Boolean search over lists of natural numbers. (The same check
+  with `decide +kernel` over `Finset.powersetCard` needed about 20 GB of memory per graph; the
+  list search runs in seconds with ordinary memory.)
 - `comparator.json`, `formalization.yaml`: Palomar submission metadata.
 
 Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
@@ -35,21 +43,12 @@ Gonzalo Olivares Velázquez, who chose the targets and is responsible for the re
 was no separate human review of the proofs; their correctness rests on the Lean kernel and on
 Comparator.
 
-## Ramsey numbers: R(3,5) = 14 and R(4,4) = 18
+### Earlier formalizations
 
-`LeanAportes/RamseyMore/` proves `RamseyNumbers.ramsey_number_three_five` and
-`RamseyNumbers.ramsey_number_four_four` from the same formal-conjectures file, with the same
-copied definitions and its own `Challenge.lean`, `Solution.lean`, `comparator.json` and
-`formalization.yaml`.
-
-- Upper bounds: the Erdős–Szekeres step R(k+1, l+1) ≤ R(k, l+1) + R(k+1, l), proved inside an
-  arbitrary vertex set, gives R(3,5) ≤ R(2,5) + R(3,4) = 14 and R(4,4) ≤ 2·R(3,4) = 18, with
-  R(3,4) ≤ 9 proved as above.
-- Lower bounds: the circulant graph on ℤ/13 with differences ±1, ±5 has no triangle and no
-  independent 5-set; the Paley graph of order 17 has no 4-clique and no independent 4-set. Both
-  are checked with `decide` by a Boolean search over lists of natural numbers. (The same check
-  with `decide +kernel` over `Finset.powersetCard` needed about 20 GB of memory per graph; the
-  list search runs in seconds with ordinary memory.)
+These four values already had Lean proofs linked in formal-conjectures pull requests 6953
+(anatoliiohorodnyk/lean-fc-proofs, all four), 7660 (danielpuri1901/erdos-lean-formalization, all
+four) and 7574 (R(3,3)), none registered in Palomar. This repository was written independently,
+without knowledge of them, and claims no novelty.
 
 ## Build
 
