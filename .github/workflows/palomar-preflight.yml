@@ -16,7 +16,8 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
-      request_id: preflight${{ inputs.target }}
+      # Palomar exige doce caracteres alfanuméricos en minúsculas.
+      request_id: ${{ inputs.target == 'RamseyMore' && 'preflightr35' || 'preflightr33' }}
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/${{ inputs.target }}/comparator.json","formalization_metadata_path":"LeanAportes/${{ inputs.target }}/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
