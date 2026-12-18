@@ -1,0 +1,102 @@
+version: "v0.4"
+
+project:
+  name: "K4 does not have the rainbow property (Erdős problem 811, Clemen and Wagner)"
+  description: >-
+    Proves that for every k >= 1 there is a balanced edge-colouring of K_{13^k} with 6 colours and
+    no rainbow K_4, and hence that K_4 does not have the rainbow property of Erdős problem 811.
+    The statements and the definitions are copied verbatim from Google DeepMind's
+    formal-conjectures repository, where both are recorded as solved without a formal proof. The
+    base case is the balanced 6-colouring of K_13 printed by Clemen and Wagner (figure 1a), checked
+    by `decide +kernel` over all quadruples of vertices. It is lifted to K_{13^(k+1)} = K_13 x
+    K_{13^k}: the edge between (a, u) and (b, v) gets the base colour of {a, b} when a != b and
+    the colour of {u, v} when a = b. Every vertex then sees 2|V| + (|V| - 1)/6 = (13|V| - 1)/6
+    edges of each colour. A K_4 whose four first coordinates are distinct is a K_4 of the base, one
+    whose first coordinates are equal is a K_4 of the smaller colouring, and otherwise two vertices
+    share a first coordinate and a third does not, so the two edges to the third vertex have the
+    same colour.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Balanced edge-colorings avoiding rainbow cliques of size four"
+    id: "https://arxiv.org/abs/2303.15476"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      F. C. Clemen and A. Z. Wagner, Electron. J. Combin. 30 (2023), P3.17. The colouring of K_13
+      is the adjacency matrix of their figure 1a, which they found by computer search. They cite
+      the extension to K_{13^k} from Axenovich and Clemen; this entry proves its own version of
+      that step.
+  - title: "Erdős Problem 811"
+    id: "https://www.erdosproblems.com/811"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/811.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/ErdosProblems/811.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statements `Erdos811.erdos_811.variants.clemen_wagner` and
+      `Erdos811.erdos_811.variants.k4` and the definitions `Erdos811.IsBalanced` and
+      `Erdos811.HasRainbowProperty` verbatim at commit 30829e0ab, without the `@[category]`
+      attribute, together with `SimpleGraph.IsRainbow` from
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean. Novelty is not
+      claimed: the colouring is Clemen and Wagner's, and the contribution of this entry is a
+      checked Lean proof of the formal-conjectures statements.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C55"
+
+status:
+  scope: >-
+    Proves `Erdos811.erdos_811.variants.clemen_wagner` and `Erdos811.erdos_811.variants.k4`. The
+    finite check of the base colouring uses `decide +kernel`; no `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos811.erdos_811.variants.clemen_wagner"
+      file: "LeanAportes/Erdos811/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos811/comparator.json"
+    - declaration: "Erdos811.erdos_811.variants.k4"
+      file: "LeanAportes/Erdos811/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos811/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statements (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer chose the target statements,
+        directed the work and is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved types are those of the formal-conjectures statements.
