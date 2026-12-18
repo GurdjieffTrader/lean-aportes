@@ -213,7 +213,8 @@ def havelHakimiStep (s : List ℕ) : List ℕ :=
 
 theorem havelHakimiStep_length_cons (d : ℕ) (rest : List ℕ) :
     (havelHakimiStep (d :: rest)).length = rest.length := by
-  grind [havelHakimiStep, List.length_mergeSort]
+  rw [havelHakimiStep, List.length_mergeSort, List.length_append, List.length_map, List.splitAt_eq,
+    ← List.length_append, List.take_append_drop]
 
 def residueAux : List ℕ → ℕ
   | [] => 0        -- Empty sequence, residue is 0.

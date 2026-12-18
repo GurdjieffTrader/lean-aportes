@@ -45,7 +45,12 @@ related_formalizations:
       FormalConjecturesForMathlib/Combinatorics/SimpleGraph that define the invariants or prove
       lemmas the proofs use (AnnihilationNumber, Connectivity, Degrees, Domination, Eccentricity,
       Independence, Induced, InducedTreeNeighborhood, LargestInducedTree, Matching, Residue,
-      VertexDistance, WellTotallyDominated). The statements were recorded as solved, with the
+      VertexDistance, WellTotallyDominated). One proof differs from formal-conjectures: the lemma
+      `SimpleGraph.havelHakimiStep_length_cons`, used in the termination proof of `residueAux`, is
+      proved with `rw` instead of `grind`, in both the challenge and the solution. Under the module
+      system the auxiliary lemma `grind` creates is private and carries the module name, so
+      Comparator saw two different constants. The statement of the lemma is unchanged. The
+      statements were recorded as solved, with the
       counterexamples described in their docstrings, in formal-conjectures pull requests 9785,
       10161, 10163, 10241 and 10454 (statement 22 was first added in pull request 3795 and fixed
       in 3823).

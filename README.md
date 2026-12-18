@@ -68,8 +68,12 @@ that formal-conjectures records as solved without a formal proof: conjectures 21
   without their docstrings (Palomar caps a challenge at 1,000 lines), from 12
   `FormalConjecturesForMathlib/Combinatorics/SimpleGraph` files, then the 24 statements, copied verbatim from formal-conjectures at commit
   `30829e0ab` without the `@[category]` attribute.
-- `FormalConjecturesForMathlib/`: verbatim copies of those 12 whole files and of
-  `InducedTreeNeighborhood.lean`, whose lemmas some proofs use; the proofs import them.
+- `FormalConjecturesForMathlib/`: copies of those 12 whole files and of
+  `InducedTreeNeighborhood.lean`, whose lemmas some proofs use; the proofs import them. They are
+  verbatim except for one proof: `SimpleGraph.havelHakimiStep_length_cons`, used in the termination
+  proof of `residueAux`, is proved with `rw` instead of `grind` (here and in the challenge), because
+  under the module system the auxiliary lemma `grind` creates is private, carries the module name,
+  and made Comparator see two different constants.
 - `ConjN.lean`: the proof of conjecture N; `Solution.lean` imports them all.
 - `comparator.json`, `formalization.yaml`: Palomar submission metadata.
 

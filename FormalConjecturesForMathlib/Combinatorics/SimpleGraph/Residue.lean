@@ -57,7 +57,8 @@ is dropped. This is the termination measure for the well-founded `residueAux` be
 -/
 theorem havelHakimiStep_length_cons (d : ℕ) (rest : List ℕ) :
     (havelHakimiStep (d :: rest)).length = rest.length := by
-  grind [havelHakimiStep, List.length_mergeSort]
+  rw [havelHakimiStep, List.length_mergeSort, List.length_append, List.length_map, List.splitAt_eq,
+    ← List.length_append, List.take_append_drop]
 
 /--
 Auxiliary function to calculate the residue recursively.
