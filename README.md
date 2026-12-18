@@ -86,6 +86,22 @@ accepts. Only the axioms
 Conjectures 269 and 422c, which the same work also proved, are left out: they were registered
 first in Palomar as part of PALOMAR-2026-12-18-000057 (ChironTheCentaur/formal-conjectures-proofs).
 
+## Property B: m(3) = 7
+
+`LeanAportes/PropertyB/` proves `PropertyBNumber.propertyBNumber_three`: the least number of edges
+of a 3-uniform hypergraph without Property B is 7.
+
+- Upper bound: the Fano plane has no Property B (`decide +kernel` over its 128 colourings).
+- Lower bound: every family of at most 6 three-element sets has Property B, by induction on the
+  number of edges. A vertex in only one edge decides that edge after the rest is coloured. With
+  every degree at least 2 there are at most 9 vertices; relabelled as `Fin n`, a double count over
+  the k-subsets finds one that leaves no edge monochromatic. For 9 vertices the count is tight, and
+  two disjoint edges make it strict.
+- `Challenge.lean` copies `Finset.HasPropertyB`, the three definitions of
+  `FormalConjectures/Wikipedia/PropertyB.lean` and the statement verbatim from formal-conjectures
+  at commit `30829e0ab`, without the `@[category]` attribute; `Solution.lean` holds the same
+  definitions and the proof. Axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Build
 
 ```bash

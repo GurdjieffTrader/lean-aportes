@@ -1,0 +1,92 @@
+version: "v0.4"
+
+project:
+  name: "The third Property B number: m(3) = 7"
+  description: >-
+    Proves m(3) = 7, where m(n) is the least number of edges of an n-uniform hypergraph without
+    Property B (no 2-colouring of the vertices leaves every edge non-monochromatic). The
+    statement and the definitions are copied verbatim from Google DeepMind's formal-conjectures
+    repository, where the value is recorded as solved without a formal proof. Upper bound: the
+    Fano plane has no Property B, checked with `decide +kernel` over its 128 colourings. Lower
+    bound: every family of at most 6 three-element sets has Property B, by induction on the
+    number of edges. If some vertex lies in only one edge, colour the other edges first and let
+    that vertex break its edge. Otherwise every vertex has degree at least 2, so there are at most
+    9 vertices; after relabelling them as `Fin n`, a double count over the k-subsets R (k = 1, 2,
+    2, 3, 3, 4 for n = 3, ..., 8) shows that fewer k-subsets make some edge lie inside or outside R
+    than there are k-subsets, with the per-edge counts computed by `decide`. For n = 9 the count
+    is tight (126 against 126), but the family is then 2-regular, so two edges are disjoint and a
+    single 4-subset makes both monochromatic, which makes the inequality strict.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Property B"
+    id: "https://en.wikipedia.org/wiki/Property_B"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      The first reference formal-conjectures gives for the statement.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/PropertyB.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/Wikipedia/PropertyB.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `PropertyBNumber.propertyBNumber_three` and the definitions
+      `PropertyBNumber.IsCounterexample`, `PropertyBNumber.counterexampleSizes` and
+      `PropertyBNumber.propertyBNumber` verbatim at commit 30829e0ab, without the `@[category]`
+      attribute, together with `Finset.HasPropertyB` from
+      FormalConjecturesForMathlib/Combinatorics/SetFamily/PropertyB.lean. The statement was added
+      in formal-conjectures pull request 4623; m(1) = 1 and m(2) = 3 were proved there in pull
+      request 10649. Novelty is not claimed: the value is classical, and the contribution of this
+      entry is a checked Lean proof of the formal-conjectures statement.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C65"
+
+status:
+  scope: >-
+    Proves `PropertyBNumber.propertyBNumber_three : propertyBNumber 3 = 7`. No `native_decide`;
+    the finite checks use `decide` and `decide +kernel`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "PropertyBNumber.propertyBNumber_three"
+      file: "LeanAportes/PropertyB/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/PropertyB/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0) without changes to the proof. The human maintainer
+        chose the target statement, directed the work and is responsible for the submission, but
+        did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.

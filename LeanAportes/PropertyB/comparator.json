@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.PropertyB.Challenge",
+  "solution_module": "LeanAportes.PropertyB.Solution",
+  "theorem_names": [
+    "PropertyBNumber.propertyBNumber_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
