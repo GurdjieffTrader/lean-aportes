@@ -67,3 +67,13 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/Erdos112/comparator.json","formalization_metadata_path":"LeanAportes/Erdos112/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  erdos635:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preflight635
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"LeanAportes/Erdos635/comparator.json","formalization_metadata_path":"LeanAportes/Erdos635/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

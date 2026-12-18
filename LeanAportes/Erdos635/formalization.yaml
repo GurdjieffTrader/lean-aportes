@@ -1,0 +1,87 @@
+version: "v0.4"
+
+project:
+  name: "Erdős's logarithmic lower bound for t = 2 (Erdős problem 635)"
+  description: >-
+    Proves that there is c > 0 such that for all large N some A in {1, ..., N} has no two elements
+    a < b with b - a >= 2 and (b - a) dividing b, and |A| >= N/2 + c log N. The statement and the
+    definition are copied verbatim from Google DeepMind's formal-conjectures repository, where the
+    bound is recorded as solved without a formal proof. The construction is the one Erdős gives:
+    the odd numbers up to N together with the powers 2^k with k odd and 2^k <= N. Between two odd
+    numbers the difference is even and cannot divide the odd larger one. Between an odd number and
+    a power of 2 the difference is odd, and when it divides the larger element it also divides
+    the power of 2, so it equals 1. Between 2^p < 2^q with p and q odd, q >= p + 2, so the
+    difference exceeds 2^q / 2 and cannot divide 2^q. There are floor((floor(log2 N) + 1)/2)
+    such powers, which gives c = 1/4 for N >= 2.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 635"
+    id: "https://www.erdosproblems.com/635"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      The first reference formal-conjectures gives for the statement, which records Erdős's
+      construction for t = 2.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/635.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/ErdosProblems/635.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `Erdos635.erdos_635.variants.logarithmic_lower_bound` and the
+      definition `Erdos635.IsAdmissible` verbatim at commit 30829e0ab, without the `@[category]`
+      attribute. The problem was added in formal-conjectures pull request 7346. Novelty is not
+      claimed: the construction is Erdős's, and the contribution of this entry is a checked Lean
+      proof of the formal-conjectures statement.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B75"
+    - "05D05"
+
+status:
+  scope: >-
+    Proves `Erdos635.erdos_635.variants.logarithmic_lower_bound`. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos635.erdos_635.variants.logarithmic_lower_bound"
+      file: "LeanAportes/Erdos635/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos635/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0) without changes to the proof. The human maintainer
+        chose the target statement, directed the work and is responsible for the submission, but
+        did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.

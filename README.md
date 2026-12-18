@@ -148,6 +148,18 @@ tournament of size `m`.
   at commit `30829e0ab`, without the `@[category]` attribute; `Solution.lean` holds the same
   definitions and the proof. Axioms: `propext`, `Classical.choice` and `Quot.sound`.
 
+## Erdős problem 635: the logarithmic lower bound for t = 2
+
+`LeanAportes/Erdos635/` proves `Erdos635.erdos_635.variants.logarithmic_lower_bound` with Erdős's
+construction: the odd numbers up to `N` together with `2^k`, `k` odd, `2^k <= N`.
+
+- Two odd numbers differ by an even number; an odd number and a power of 2 differ by an odd
+  number, which can only divide the larger element if it is 1; two such powers `2^p < 2^q` have
+  `q >= p + 2`, so their difference is more than half of `2^q`.
+- `Challenge.lean` copies `IsAdmissible` and the statement verbatim from formal-conjectures at
+  commit `30829e0ab`, without the `@[category]` attribute. Axioms: `propext`, `Classical.choice`
+  and `Quot.sound`.
+
 ## Build
 
 ```bash

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.Erdos635.Challenge",
+  "solution_module": "LeanAportes.Erdos635.Solution",
+  "theorem_names": [
+    "Erdos635.erdos_635.variants.logarithmic_lower_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
