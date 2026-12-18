@@ -1,0 +1,97 @@
+version: "v0.4"
+
+project:
+  name: "Empty convex quadrilaterals: g(4) = 5 (Erdős problem 216)"
+  description: >-
+    Proves g(4) = 5, where g(k) is the least N such that every N points in the plane, no three on
+    a line, contain an empty convex k-gon (k points in convex position with no point of the set in
+    the interior of their convex hull). The statement and the definitions are copied verbatim from
+    Google DeepMind's formal-conjectures repository, where the value is recorded as solved without
+    a formal proof. Upper bound: the five points are numbered and the orientation determinant D of
+    each of the 10 ordered triples is taken. The five linear identities
+    D(b,c,d) - D(a,c,d) + D(a,b,d) - D(a,b,c) = 0 rule out all but 544 of the 1024 sign patterns,
+    and for each of those `decide +kernel` finds a point m whose removal leaves an empty convex
+    quadrilateral, together with half-plane witnesses: each vertex lies strictly outside a line
+    that keeps the other three vertices on one side, m lies strictly outside a line that keeps the
+    four vertices on the other side, and each vertex has a supporting line through it with the
+    quadrilateral on one closed side. Two lemmas turn these witnesses into `ConvexIndep` and into
+    the emptiness of the interior. Lower bound: the triangle (0,0), (4,0), (0,4) with (1,1) inside
+    has no convex quadrilateral, and fewer than four points have none at all.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 216"
+    id: "https://www.erdosproblems.com/216"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      The first reference formal-conjectures gives for the statement, which records that Erdős
+      observed g(4) = 5.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/216.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/ErdosProblems/216.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `Erdos216.erdos_216.variants.g4` and the definitions
+      `Erdos216.cardSet` and `Erdos216.g` verbatim at commit 30829e0ab, without the `@[category]`
+      attribute, together with `Set.Triplewise` from
+      FormalConjecturesForMathlib/Data/Set/Triplewise.lean and the notation `ℝ²`, its two
+      instances, `EuclideanGeometry.NonTrilinear`, `EuclideanGeometry.ConvexIndep` and
+      `EuclideanGeometry.HasEmptyConvexNGon` from FormalConjecturesForMathlib/Geometry/2d.lean.
+      The statement was added in formal-conjectures pull request 6775. Novelty is not claimed:
+      the value is classical, and the contribution of this entry is a checked Lean proof of the
+      formal-conjectures statement.
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "52C10"
+    - "52A10"
+
+status:
+  scope: >-
+    Proves `Erdos216.erdos_216.variants.g4 : (cardSet 4).Nonempty ∧ g 4 = 5`. No `native_decide`;
+    the finite check over sign patterns uses `decide +kernel`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos216.erdos_216.variants.g4"
+      file: "LeanAportes/Erdos216/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos216/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0); the port changed one step, the application of
+        `convexHull_min`, which now names the subset explicitly. The human maintainer chose the
+        target statement, directed the work and is responsible for the submission, but did not
+        write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.

@@ -102,6 +102,23 @@ of a 3-uniform hypergraph without Property B is 7.
   at commit `30829e0ab`, without the `@[category]` attribute; `Solution.lean` holds the same
   definitions and the proof. Axioms: `propext`, `Classical.choice` and `Quot.sound`.
 
+## Erdős problem 216: g(4) = 5
+
+`LeanAportes/Erdos216/` proves `Erdos216.erdos_216.variants.g4`: every five points in the plane,
+no three on a line, contain an empty convex quadrilateral, and four points need not.
+
+- Upper bound: with the five points numbered, the signs of the orientation determinant on the 10
+  ordered triples obey five linear four-point identities, which leave 544 sign patterns. For each
+  of them `decide +kernel` finds a point to drop and half-plane witnesses that the other four are
+  in convex position with no point inside; two lemmas on half-planes and convex hulls turn the
+  witnesses into the geometric statement.
+- Lower bound: the triangle (0,0), (4,0), (0,4) with (1,1) inside.
+- `Challenge.lean` copies `Set.Triplewise`, the notation `ℝ²` with its two instances,
+  `NonTrilinear`, `ConvexIndep`, `HasEmptyConvexNGon`, `cardSet`, `g` and the statement verbatim
+  from formal-conjectures at commit `30829e0ab`, without the `@[category]` attribute;
+  `Solution.lean` holds the same definitions and the proof. Axioms: `propext`,
+  `Classical.choice` and `Quot.sound`.
+
 ## Build
 
 ```bash
