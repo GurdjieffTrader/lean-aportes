@@ -63,10 +63,12 @@ that formal-conjectures records as solved without a formal proof: conjectures 21
   exhaustive path searches whose completeness is proved).
 - Conjecture 326 is a theorem with a general proof: the hypothesis 3 mu(G) <= |E(G[S])| forces G to
   be the triangle, following the argument in its docstring.
-- `Challenge.lean`: the 24 statements, copied verbatim from formal-conjectures at commit
-  `30829e0ab` without the `@[category]` attribute. `FormalConjecturesForMathlib/` holds verbatim
-  copies of the 13 formal-conjectures files that define the graph invariants or prove lemmas the
-  proofs use, since a Palomar challenge may depend only on Mathlib.
+- `Challenge.lean`: imports only Mathlib. It holds verbatim copies of the 12
+  `FormalConjecturesForMathlib/Combinatorics/SimpleGraph` files that define the graph invariants
+  the statements use, then the 24 statements, copied verbatim from formal-conjectures at commit
+  `30829e0ab` without the `@[category]` attribute.
+- `FormalConjecturesForMathlib/`: verbatim copies of those 12 files and of
+  `InducedTreeNeighborhood.lean`, whose lemmas some proofs use; the proofs import them.
 - `ConjN.lean`: the proof of conjecture N; `Solution.lean` imports them all.
 - `comparator.json`, `formalization.yaml`: Palomar submission metadata.
 
