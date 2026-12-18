@@ -71,7 +71,9 @@ that formal-conjectures records as solved without a formal proof: conjectures 21
 - `comparator.json`, `formalization.yaml`: Palomar submission metadata.
 
 The files are generated from the proofs written against formal-conjectures by
-`tools/lean/aportes/WOWII/gen/palomar.py` in the maintainer's working repository. Only the axioms
+a script in the maintainer's private working repository. They were first compiled against
+formal-conjectures (Lean 4.34.1) and compile here unchanged on Lean 4.36.0, the version Palomar
+accepts. Only the axioms
 `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
 
 Conjectures 269 and 422c, which the same work also proved, are left out: they were registered
@@ -83,5 +85,5 @@ first in Palomar as part of PALOMAR-2026-12-18-000057 (ChironTheCentaur/formal-c
 lake exe cache get && lake build
 ```
 
-Lean 4.34.1 and Mathlib v4.34.1, the versions formal-conjectures uses. Licence: Apache-2.0 (the copied definitions and statements are
+Lean 4.36.0, Mathlib v4.36.0. Licence: Apache-2.0 (the copied definitions and statements are
 © The Formal Conjectures Authors, Apache-2.0).

@@ -125,7 +125,7 @@ automation:
       tool_setup: >-
         The proofs were written by Claude Opus 5.5 in Claude Code, compiled against the
         formal-conjectures statements (Lean 4.34.1) and then ported to this standalone
-        Mathlib-only project (first on Lean 4.36.0, now on Lean 4.34.1 like formal-conjectures). The human maintainer chose the target statements,
+        Mathlib-only project (Lean 4.36.0). The human maintainer chose the target statements,
         directed the work and is responsible for the submission, but did not write the Lean code.
 
 review:

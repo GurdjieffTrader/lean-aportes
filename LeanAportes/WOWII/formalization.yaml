@@ -205,9 +205,9 @@ automation:
       framework: "Claude Code"
       tool_setup: >-
         The proofs were written by Claude Opus 5.5 in Claude Code against the formal-conjectures
-        statements (Lean 4.34.1, Mathlib at the revision formal-conjectures pins) and then moved
-        to this Mathlib-only project with the same toolchain by a script that replaces each
-        `sorry` with the proof. The human maintainer chose the target statements, directed the
+        statements (Lean 4.34.1) and then moved to this Mathlib-only project (Lean 4.36.0, since
+        Palomar needs 4.35.0-rc2 or later) by a script that replaces each `sorry` with the proof;
+        they compiled unchanged. The human maintainer chose the target statements, directed the
         work and is responsible for the submission, but did not write the Lean code.
 
 review:
