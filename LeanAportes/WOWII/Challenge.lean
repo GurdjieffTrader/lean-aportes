@@ -18,15 +18,12 @@ module
 
 public import Mathlib
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Connectivity.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Connectivity.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {V : Type*} {G : SimpleGraph V}
 open Finset List
 
-/-- The vertex connectivity of a finite graph: the minimum number of vertices whose removal
-leaves a disconnected graph, with the complete-graph convention of $|V| - 1$.
-Graphs with at most one vertex have vertex connectivity zero. -/
 noncomputable def vertexConnectivity {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=
   open scoped Classical in
   if Fintype.card V ≤ 1 then 0
@@ -39,12 +36,11 @@ end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/VertexDistance.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/VertexDistance.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- Average distance of `G`. -/
 noncomputable def averageDistance (G : SimpleGraph α) : ℝ :=
   if Fintype.card α > 1 then
     (∑ u ∈ Finset.univ, ∑ v ∈ Finset.univ, (G.dist u v : ℝ)) /
@@ -52,94 +48,76 @@ noncomputable def averageDistance (G : SimpleGraph α) : ℝ :=
   else
     0
 
-/-- Check if a list of vertices forms an induced path in `G`. -/
 def isInducedPath (G : SimpleGraph α) (l : List α) : Prop :=
   l.Nodup ∧ ∀ i j : Fin l.length, G.Adj (l.get i) (l.get j) ↔ i.val + 1 = j.val ∨ j.val + 1 = i.val
 
-/-- The path number of a graph: The number of vertices of a largest induced path of the graph. -/
 noncomputable def path (G : SimpleGraph α) : ℕ :=
   open scoped Classical in
   let induced_paths := Finset.univ.filter (fun s : Finset α =>
     ∃ l : List α, l.toFinset = s ∧ isInducedPath G l)
   (induced_paths.image Finset.card).max.getD 0
 
-/-- `distEven G v` counts the vertices at even distance from `v` in `G`. This is
-DeLaVina's `dist_even(v)` invariant appearing in several WOWII conjectures.
-Distance zero is even, so `v` itself is always counted. -/
 noncomputable def distEven (G : SimpleGraph α) (v : α) : ℕ :=
   (Finset.univ.filter fun w => Even (G.dist v w)).card
 end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Eccentricity.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Eccentricity.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- The set of vertices of maximum eccentricity. -/
 noncomputable def maxEccentricityVertices (G : SimpleGraph α) : Set α :=
   {v : α | G.eccent v = G.ediam}
 end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Induced.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Induced.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- `largestInducedForestSize G` is the size of a largest induced forest of `G`. -/
 noncomputable def largestInducedForestSize (G : SimpleGraph α) : ℕ :=
   sSup { n | ∃ s : Finset α, (G.induce s).IsAcyclic ∧ s.card = n }
 
-/-- `largestInducedBipartiteSubgraphSize G` is the size of a largest induced
-bipartite subgraph of `G`. -/
 noncomputable def largestInducedBipartiteSubgraphSize (G : SimpleGraph α) : ℕ :=
   sSup { n | ∃ s : Finset α, (G.induce s).IsBipartite ∧ s.card = n }
 
-/-- `b G` is the number of vertices of a largest induced bipartite subgraph of `G`.
-Returned as a real number. -/
 noncomputable def b (G : SimpleGraph α) : ℝ :=
   (largestInducedBipartiteSubgraphSize G : ℝ)
 end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/LargestInducedTree.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/LargestInducedTree.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- `largestInducedTreeSize G` is the number of vertices in a largest induced subtree of `G`.
-A tree is a connected acyclic graph; an induced tree is an induced subgraph that is a tree. -/
 noncomputable def largestInducedTreeSize (G : SimpleGraph α) : ℕ :=
   sSup { n | ∃ s : Finset α, s.card = n ∧ (G.induce (s : Set α)).IsTree }
 end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Independence.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Independence.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 open Finset
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- Independence number of the neighbourhood of `v`. -/
 noncomputable def indepNeighborsCard (G : SimpleGraph α) (v : α) : ℕ :=
   (G.induce (G.neighborSet v)).indepNum
 
-/-- Edges of `G` whose two endpoints lie in `S`. -/
 def internalEdges (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) :
     Finset (Sym2 α) :=
   G.edgeFinset.filter fun e => e.toFinset ⊆ S
 
-/-- A vertex set is 2-independent when its induced graph has maximum degree
-at most one. -/
 def IsTwoIndependent (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) : Prop :=
   ∀ v ∈ S, (S.filter fun w => G.Adj v w).card ≤ 1
 
-/-- Maximum cardinality of a 2-independent vertex set. -/
 noncomputable def alphaTwo (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ :=
   by
     classical
@@ -148,29 +126,25 @@ end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Degrees.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Degrees.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- The multiset of degrees of a graph. -/
 def degreeMultiset (G : SimpleGraph α) [DecidableRel G.Adj] : Multiset ℕ :=
   Finset.univ.val.map fun v => G.degree v
 
-/-- The degree sequence of a graph, sorted in nondecreasing order. -/
 noncomputable def degreeSequence (G : SimpleGraph α) [DecidableRel G.Adj] : List ℕ :=
   (Finset.univ.val.map fun v : α => G.degree v).sort (· ≤ ·)
 end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/AnnihilationNumber.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/AnnihilationNumber.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- The annihilation number of a graph. This is the largest number of degrees that can be added
-together without going over the total number of edges of that graph. -/
 def annihilationNumber (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ :=
   -- Calculate the limit: The number of edges (Sum of degrees / 2)
   letI limit := G.edgeFinset.card
@@ -182,47 +156,38 @@ end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {α : Type*} {G : SimpleGraph α} [Fintype α] [DecidableEq α]
 
-/-- A set `D` is a dominating set for `G` if every vertex of `G` is either in
-`D` or adjacent to a vertex of `D`. -/
 def IsDominating (G : SimpleGraph α) (D : Set α) : Prop :=
   ∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w
 
-/-- An `n`-dominating set is a dominating set with `n` vertices. -/
 @[mk_iff]
 structure IsNDominatingSet (n : ℕ) (D : Finset α) : Prop where
   isDominating : G.IsDominating D
   card_eq : D.card = n
 
-/-- The domination number of a graph `G` is the minimum size of a dominating
-set. It is `0` if there are no vertices. -/
 noncomputable def dominationNumber (G : SimpleGraph α) : ℕ :=
   sInf {n | ∃ D : Finset α, G.IsNDominatingSet n D}
 
-/-- A set `D` is `k`-dominating for `G` if every vertex outside `D` has at least `k`
-neighbours in `D`. -/
 def IsKDominating (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) (D : Finset α) : Prop :=
   ∀ v ∉ D, k ≤ (D.filter (G.Adj v)).card
 
-/-- The `k`-domination number of `G`: the minimum size of a `k`-dominating set. -/
 noncomputable def kDominationNumber (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) : ℕ :=
   sInf {n | ∃ D : Finset α, G.IsKDominating k D ∧ D.card = n}
 end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Matching.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Matching.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 open Finset List
 
 open scoped Classical in
-/-- `matchingNumber G` is the size of a maximum matching of `G`. -/
 noncomputable def matchingNumber (G : SimpleGraph α) [DecidableRel G.Adj] : ℝ :=
   let matchings := { M : Subgraph G | M.IsMatching }
   sSup (Set.image (fun M => (M.edgeSet.toFinset.card : ℝ)) matchings)
@@ -230,19 +195,11 @@ end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Residue.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Residue.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/--
-Helper function: Performs one step of the Havel-Hakimi reduction on a degree sequence.
-Assumes the input list `s` is sorted descending.
-Removes the first element `d`, decrements the next `d` elements by 1, and re-sorts the list descending.
-
-Note: when `s` is the list of vertices arising from a simple graph, if the first index is `s` then
-the degree list always has length at least `s+1` so this makes sense.
--/
 def havelHakimiStep (s : List ℕ) : List ℕ :=
   match s with
   | [] => []
@@ -254,22 +211,10 @@ def havelHakimiStep (s : List ℕ) : List ℕ :=
     -- Combine and re-sort descending.
     (decremented ++ remaining).mergeSort (· ≥ ·)
 
-/--
-`havelHakimiStep` drops the list length by exactly one on a nonempty list:
-`(havelHakimiStep (d :: rest)).length = rest.length`. `splitAt` partitions `rest`,
-and `map`, `++`, and `mergeSort` all preserve the total length while the head `d`
-is dropped. This is the termination measure for the well-founded `residueAux` below.
--/
 theorem havelHakimiStep_length_cons (d : ℕ) (rest : List ℕ) :
     (havelHakimiStep (d :: rest)).length = rest.length := by
   grind [havelHakimiStep, List.length_mergeSort]
 
-/--
-Auxiliary function to calculate the residue recursively.
-Applies Havel-Hakimi steps until the sequence consists only of zeros or is empty.
-Defined by well-founded recursion on the list length (via `havelHakimiStep_length_cons`),
-so that it admits equational and inductive reasoning.
--/
 def residueAux : List ℕ → ℕ
   | [] => 0        -- Empty sequence, residue is 0.
   | 0 :: s => 1 + s.length -- If the largest degree is 0 (and the list is sorted), all are 0.
@@ -279,11 +224,6 @@ decreasing_by
   simp_wf
   rw [havelHakimiStep_length_cons]
 
-/--
-Computes the residue of a graph `G`, i.e. the number of zeros remaining after iteratively
-applying the Havel-Hakimi algorithm to the degree sequence until all remaining degrees are zero.
-Starts with the descending degree sequence and applies the Havel-Hakimi process.
--/
 noncomputable def residue (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ :=
   -- Get the degree sequence sorted in descending order and apply `residueAux`.
   residueAux ((Finset.univ.val.map fun v => G.degree v).sort (· ≥ ·))
@@ -291,23 +231,18 @@ end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/WellTotallyDominated.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context. -/
+/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/WellTotallyDominated.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
 @[expose] public section
 namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- A set `S` is a total dominating set of `G` if every vertex has a neighbor in `S`. -/
 def IsTotalDominatingSet (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) : Prop :=
   ∀ v : α, ∃ w ∈ S, G.Adj v w
 
-/-- A total dominating set `S` is minimal if no proper subset of `S` is also a
-total dominating set. -/
 def IsMinimalTotalDominatingSet (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) : Prop :=
   IsTotalDominatingSet G S ∧
   ∀ T : Finset α, T ⊂ S → ¬IsTotalDominatingSet G T
 
-/-- A graph `G` is well totally dominated if every minimal total dominating set
-has the same cardinality. -/
 def IsWellTotallyDominated (G : SimpleGraph α) [DecidableRel G.Adj] : Prop :=
   ∀ S T : Finset α,
     IsMinimalTotalDominatingSet G S →

@@ -64,7 +64,8 @@ that formal-conjectures records as solved without a formal proof: conjectures 21
 - Conjecture 326 is a theorem with a general proof: the hypothesis 3 mu(G) <= |E(G[S])| forces G to
   be the triangle, following the argument in its docstring.
 - `Challenge.lean`: imports only Mathlib. It holds the declarations the statements use (the graph
-  invariants and one lemma for a termination proof), copied verbatim with their context from 12
+  invariants and one lemma for a termination proof), copied verbatim with their context, but
+  without their docstrings (Palomar caps a challenge at 1,000 lines), from 12
   `FormalConjecturesForMathlib/Combinatorics/SimpleGraph` files, then the 24 statements, copied verbatim from formal-conjectures at commit
   `30829e0ab` without the `@[category]` attribute.
 - `FormalConjecturesForMathlib/`: verbatim copies of those 12 whole files and of
