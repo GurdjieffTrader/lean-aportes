@@ -14,20 +14,24 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated
+module
+
+public import Mathlib
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated
+
+@[expose] public section
 
 /-! WOWII 105 es falsa en el grafo del docstring: dos vértices adyacentes 0 y 1, cinco hojas en
 cada uno y seis vecinos comunes (18 vértices). α = 16, γ ≤ 2 por {0, 1}, y un árbol inducido tiene a lo

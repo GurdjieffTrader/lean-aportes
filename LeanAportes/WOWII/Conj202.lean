@@ -14,20 +14,24 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated
+module
+
+public import Mathlib
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated
+
+@[expose] public section
 
 /-! WOWII 202 es falsa en el grafo del docstring: dos copias del 8-ciclo u0..u7 con las cuerdas u1u7 y u3u5 ({0..7} y {8..15}),
 con las copias de u0 unidas por el camino 0-16-8 y las de u4 por 4-17-12 (18 vértices). Todo vértice tiene λ = 2 y el grafo
