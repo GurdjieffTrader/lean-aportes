@@ -119,6 +119,22 @@ no three on a line, contain an empty convex quadrilateral, and four points need 
   `Solution.lean` holds the same definitions and the proof. Axioms: `propext`,
   `Classical.choice` and `Quot.sound`.
 
+## Erdős problem 222: gaps between sums of two squares
+
+`LeanAportes/Erdos222/` proves three statements about the gaps between consecutive sums of two
+squares: the explicit Bambah–Chowla bound `sumTwoSq_gap_le`, its big-O form
+`sumTwoSq_gap_isBigO`, and `sumTwoSq_gap_unbounded`.
+
+- Upper bound: for `x = n_k + 1`, with `a = ⌊√x⌋`, `r = x - a²` and `c = ⌊√r⌋`, one of
+  `a² + c²` and `a² + (c + 1)²` lies in `[x, x + 2c]`, and `(2c)⁴ ≤ 64x`.
+- Unboundedness: the Chinese remainder theorem and Dirichlet's theorem give `L` consecutive
+  integers, each congruent to `p` modulo `p²` for its own prime `p ≡ 3 (mod 4)`, so none is a sum
+  of two squares.
+- `Challenge.lean` copies `IsSumTwoSq`, `sumTwoSq` and the three statements verbatim from
+  formal-conjectures at commit `30829e0ab`, without the `@[category]` attribute; `Solution.lean`
+  holds the same definitions and the proofs. Axioms: `propext`, `Classical.choice` and
+  `Quot.sound`.
+
 ## Build
 
 ```bash

@@ -1,0 +1,106 @@
+version: "v0.4"
+
+project:
+  name: "Gaps between sums of two squares (Erdős problem 222): Bambah–Chowla bounds and unboundedness"
+  description: >-
+    Proves three statements about the gaps n_{k+1} - n_k between consecutive sums of two squares
+    n_0 < n_1 < ..., as recorded in Google DeepMind's formal-conjectures repository, where they
+    are marked solved without a formal proof. The explicit Bambah–Chowla bound
+    n_{k+1} - n_k <= 2 + (64(n_k + 1))^{1/4}: for x = n_k + 1 let a = floor(sqrt x),
+    r = x - a^2 <= 2a and c = floor(sqrt r); then a^2 + c^2 or a^2 + (c + 1)^2 is a sum of two
+    squares in [x, x + 2c], and (2c)^4 <= 16 r^2 <= 64 a^2 <= 64 x. The big-O form follows from it
+    once n_k >= 1. Unboundedness: by the Chinese remainder theorem and Dirichlet's theorem (from
+    Mathlib) there are L consecutive integers m + i with m + i congruent to p_i modulo p_i^2 for
+    distinct primes p_i congruent to 3 modulo 4; such a number is not a sum of two squares,
+    because p_i dividing a^2 + b^2 forces p_i to divide a and b, and so the gap around the block
+    is at least L + 1.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 222"
+    id: "https://www.erdosproblems.com/222"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      The first reference formal-conjectures gives for the statements.
+  - title: "On numbers which can be expressed as a sum of two squares"
+    id: "R. P. Bambah and S. Chowla, Proc. Nat. Inst. Sci. India (1947), 101-103"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      The upper bound n_{k+1} - n_k << n_k^{1/4}, cited by formal-conjectures as [BaCh47].
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/222.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/ErdosProblems/222.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `Erdos222.IsSumTwoSq` and `Erdos222.sumTwoSq` and the statements
+      `Erdos222.sumTwoSq_gap_le`, `Erdos222.sumTwoSq_gap_isBigO` and
+      `Erdos222.sumTwoSq_gap_unbounded` verbatim at commit 30829e0ab, without the `@[category]`
+      attribute. The statements were added in formal-conjectures pull request 6785. Novelty is
+      not claimed: the results are classical, and the contribution of this entry is a checked
+      Lean proof of the formal-conjectures statements.
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11E25"
+    - "11N25"
+
+status:
+  scope: >-
+    Proves `Erdos222.sumTwoSq_gap_le`, `Erdos222.sumTwoSq_gap_isBigO` and
+    `Erdos222.sumTwoSq_gap_unbounded`. The other statements of the file (Richards' lower bound and
+    the open problem) are not addressed. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos222.sumTwoSq_gap_le"
+      file: "LeanAportes/Erdos222/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos222/comparator.json"
+    - declaration: "Erdos222.sumTwoSq_gap_isBigO"
+      file: "LeanAportes/Erdos222/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos222/comparator.json"
+    - declaration: "Erdos222.sumTwoSq_gap_unbounded"
+      file: "LeanAportes/Erdos222/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos222/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proofs were written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statements (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0) without changes to the proofs. The human maintainer
+        chose the target statements, directed the work and is responsible for the submission,
+        but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proofs beyond the maintainer's direction.
+    Correctness rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also
+    confirmed that the proved types are those of the formal-conjectures statements.
