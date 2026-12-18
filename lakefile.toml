@@ -1,6 +1,6 @@
 name = "lean_aportes"
 version = "0.1.0"
-defaultTargets = ["LeanAportes"]
+defaultTargets = ["LeanAportes", "FormalConjecturesForMathlib"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -15,4 +15,11 @@ globs = ["LeanAportes.+"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0"
+rev = "v4.34.1"
+
+# Copia literal de 13 archivos de google-deepmind/formal-conjectures (Apache-2.0), commit 30829e0ab:
+# las definiciones de los invariantes de grafos que usan los enunciados de WrittenOnTheWallII.
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+srcDir = "."
+globs = ["FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated"]
