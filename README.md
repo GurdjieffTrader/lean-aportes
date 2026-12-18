@@ -135,6 +135,19 @@ squares: the explicit Bambah–Chowla bound `sumTwoSq_gap_le`, its big-O form
   holds the same definitions and the proofs. Axioms: `propext`, `Classical.choice` and
   `Quot.sound`.
 
+## Erdős problem 112: the Erdős–Rado bound
+
+`LeanAportes/Erdos112/` proves `Erdos112.erdos_112.variants.erdos_rado`: every directed graph on
+`(2^(m-1)(n-1)^m + n - 2)/(2n - 3)` vertices has an independent set of size `n` or a transitive
+tournament of size `m`.
+
+- Induction on `m` with `F(m+1) = 2(n-1)(F(m) - 1) + n`: a vertex with `F(m)` out-neighbours
+  (or in-neighbours) extends the tournament found among them; otherwise the degree is at most
+  `2(F(m) - 1)` and a greedy choice gives `n` independent vertices.
+- `Challenge.lean` copies the four definitions and the statement verbatim from formal-conjectures
+  at commit `30829e0ab`, without the `@[category]` attribute; `Solution.lean` holds the same
+  definitions and the proof. Axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Build
 
 ```bash

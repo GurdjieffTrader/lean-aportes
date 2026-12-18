@@ -1,0 +1,95 @@
+version: "v0.4"
+
+project:
+  name: "The Erdős–Rado bound for independent sets and transitive tournaments (Erdős problem 112)"
+  description: >-
+    Proves the Erdős–Rado bound k(n,m) <= (2^{m-1}(n-1)^m + n - 2)/(2n - 3), where k(n,m) is the
+    least N such that every directed graph on N vertices contains an independent set of size n or
+    a transitive tournament of size m. The statement and the definitions are copied verbatim from
+    Google DeepMind's formal-conjectures repository, where the bound is recorded as solved without
+    a formal proof. With F(1) = 1 and F(m+1) = 2(n-1)(F(m) - 1) + n, every vertex set of size at
+    least F(m) contains one of the two: if some vertex has F(m) out-neighbours (or in-neighbours)
+    in the set, induction inside them gives an independent set or a tournament, which the vertex
+    extends at the front (or at the back); otherwise the underlying graph has degree at most
+    2(F(m) - 1) and a greedy choice gives n pairwise non-adjacent vertices. Then
+    (2n - 3) F(m) = 2^{m-1}(n-1)^m + n - 2. The case m = 0 holds because the empty list is a
+    transitive tournament.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 112"
+    id: "https://www.erdosproblems.com/112"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      The first reference formal-conjectures gives for the statement.
+  - title: "Partition relations and transitivity domains of binary relations"
+    id: "https://users.renyi.hu/~p_erdos/1967-19.pdf"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      P. Erdős and R. Rado, J. London Math. Soc. (1967), 624-633, cited by formal-conjectures as
+      [ErRa67] for this bound.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/112.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/ErdosProblems/112.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `Erdos112.erdos_112.variants.erdos_rado` and the definitions
+      `Erdos112.IsIndep`, `Erdos112.IsTransTournament`, `Erdos112.ErdosRadoProperty` and
+      `Erdos112.dirRamsey` verbatim at commit 30829e0ab, without the `@[category]` attribute. The
+      statement was added in formal-conjectures pull request 6648. Novelty is not claimed: the
+      bound is classical, and the contribution of this entry is a checked Lean proof of the
+      formal-conjectures statement.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C55"
+    - "05C20"
+
+status:
+  scope: >-
+    Proves `Erdos112.erdos_112.variants.erdos_rado`. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos112.erdos_112.variants.erdos_rado"
+      file: "LeanAportes/Erdos112/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos112/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0) without changes to the proof. The human maintainer
+        chose the target statement, directed the work and is responsible for the submission, but
+        did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.
