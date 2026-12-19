@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.Erdos223.Challenge",
+  "solution_module": "LeanAportes.Erdos223.Solution",
+  "theorem_names": [
+    "Erdos223.erdos_223.variants.planar"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

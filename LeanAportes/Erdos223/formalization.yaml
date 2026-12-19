@@ -1,0 +1,91 @@
+version: "v0.4"
+
+project:
+  name: "Diameter pairs in the plane (Erdős problem 223, planar case, Hopf and Pannwitz)"
+  description: >-
+    Proves that for n >= 3 the maximum number of pairs at distance equal to the diameter among n
+    points in the plane is n. The statement and the definitions are copied verbatim from Google
+    DeepMind's formal-conjectures repository, where the planar case is recorded as solved without
+    a formal proof. Upper bound, by induction on the number of points with all distances at most
+    1: if a point v has three neighbours a, b, c at distance 1, one of them, say b, lies in the
+    cone spanned by the other two as seen from v (in the plane the three determinants are nonzero
+    and one has the opposite sign of the other two), and then v is the only point at distance 1
+    from b. So either some point lies in at most one pair and is removed, or every point lies in
+    exactly two pairs and double counting gives 2 * pairs <= 2n. Lower bound: the centre 0 and
+    n - 1 points of a 60 degree arc of the unit circle whose end points are at distance 1, which
+    give n - 1 pairs with the centre and one between the end points.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Unit distances and diameters in Euclidean spaces"
+    id: "https://arxiv.org/abs/0707.0213"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      K. J. Swanepoel, section 1.2, which attributes the planar result to Erdős. The proof here is
+      the classical argument; the cone lemma is proved with determinants and inner products.
+  - title: "Erdős Problem 223"
+    id: "https://www.erdosproblems.com/223"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/223.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/ErdosProblems/223.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `Erdos223.erdos_223.variants.planar`, the definitions up to `extremal`
+      and the lemmas proved there up to `extremal_eq_iff` verbatim at commit 30829e0ab, without
+      the `@[category]` attribute. Novelty is not claimed: the theorem is classical, and the
+      contribution of this entry is a checked Lean proof of the formal-conjectures statement.
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CO"
+  msc2020:
+    - "52C10"
+    - "05C10"
+
+status:
+  scope: >-
+    Proves `Erdos223.erdos_223.variants.planar`. No `decide` and no `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos223.erdos_223.variants.planar"
+      file: "LeanAportes/Erdos223/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos223/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer chose the target statement,
+        directed the work and is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.
