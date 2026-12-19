@@ -3,8 +3,8 @@ version: "v0.4"
 project:
   name: "The Erdős–Rado bound for independent sets and transitive tournaments (Erdős problem 112)"
   description: >-
-    Proves the Erdős–Rado bound k(n,m) <= (2^{m-1}(n-1)^m + n - 2)/(2n - 3), where k(n,m) is the
-    least N such that every directed graph on N vertices contains an independent set of size n or
+    Proves, for n >= 2, the Erdős–Rado bound k(n,m) <= (2^{m-1}(n-1)^m + n - 2)/(2n - 3), where
+    k(n,m) is the least N such that every directed graph on N vertices contains an independent set of size n or
     a transitive tournament of size m. The statement and the definitions are copied verbatim from
     Google DeepMind's formal-conjectures repository, where the bound is recorded as solved without
     a formal proof. With F(1) = 1 and F(m+1) = 2(n-1)(F(m) - 1) + n, every vertex set of size at
