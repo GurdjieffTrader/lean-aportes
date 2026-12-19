@@ -1,0 +1,135 @@
+version: "v0.4"
+
+project:
+  name: "Rota's basis conjecture over characteristic zero in dimension p - 1 (Glynn, Huang and Rota)"
+  description: >-
+    Let p be a prime and let B_1, ..., B_{p-1} be bases of a vector space of dimension p - 1 over a
+    field of characteristic zero. Proves that each basis can be reordered so that, when the bases
+    are written as the rows of a (p - 1) x (p - 1) array, every column is also a basis. The
+    statement is copied verbatim from Google DeepMind's formal-conjectures repository, where the
+    result is recorded as solved without a formal proof. The proof has three steps. First, Onn's
+    determinantal identity: the signed sum, over all reorderings of the rows, of the products of the
+    column determinants equals L times the product of the row determinants, where L counts the Latin
+    squares of order n with the product of their row and column signs. Second, the row, column and
+    symbol signs of a Latin square multiply to a constant that depends only on n, so L is, up to
+    sign, the number of Latin squares counted with their row signs. Third, for n = p - 1 that count
+    is nonzero modulo p: the sum of det(X)^(p-1) times the product of the x_ij^(p-2) over all
+    matrices X with entries in Z/p is computed in two ways, once by expanding the determinant and
+    once by writing (-1)^(p-1) det(X)^(p-1) as the sum over y of the product of the (Xy)_i^(p-1).
+
+    Research context: Rota's basis conjecture of 1989 is open for matroids and also for vector
+    spaces. Huang and Rota linked the vector space version in even dimension n, over a field of
+    characteristic zero, to the Alon-Tarsi conjecture, that the numbers of even and odd Latin
+    squares of order n differ. Glynn proved that conjecture for n = p - 1 with p an odd prime, which
+    gives the infinite family of dimensions covered here. The audience is researchers in
+    combinatorics, matroid theory and linear algebra who work on Rota's conjecture or on Latin
+    squares. For them the formal proof gives two lemmas that are separate from the final theorem:
+    Onn's identity over any commutative ring and any finite index type (`RotaGlynn.onn`), and the
+    nonvanishing of the signed count of Latin squares of order p - 1 (`RotaGlynn.L_ne`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The conjectures of Alon-Tarsi and Rota in dimension prime minus one"
+    authors:
+      - "David G. Glynn"
+    id: "https://doi.org/10.1137/090773751"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      SIAM J. Discrete Math. 24 (2010), 394-399. The paper where the result was proved. The proof
+      here was written independently, without following the text of the paper, and covers only the
+      consequence for Rota's basis conjecture.
+  - title: "On the relations of various conjectures on Latin squares and straightening coefficients"
+    authors:
+      - "Rosa Huang"
+      - "Gian-Carlo Rota"
+    id: "https://doi.org/10.1016/0012-365X(94)90114-7"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Discrete Math. 128 (1994), 225-236. Conjecture 4 is the vector space version of Rota's basis
+      conjecture.
+  - title: "A colorful determinantal identity, a conjecture of Rota, and Latin squares"
+    authors:
+      - "Shmuel Onn"
+    id: "https://doi.org/10.1080/00029890.1997.11990616"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Amer. Math. Monthly 104 (1997), 156-159. Source of the idea of the determinantal identity
+      `RotaGlynn.onn`.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/RotaBasisConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/Wikipedia/RotaBasisConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `RotaBasisConjecture.rota_basis_conjecture.variants.prime_sub_one`
+      verbatim at commit 30829e0ab, without the `@[category]` attribute. Novelty is not claimed: the
+      theorem is from 2010, and the contribution of this entry is a checked Lean proof of the
+      formal-conjectures statement.
+  - title: "PALOMAR-2026-12-16-000060: Rota's basis conjecture for matroids of rank at most 3, among other results"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000060"
+    relationship: "independent"
+    note: >-
+      Covers every matroid of rank at most 3. The two results overlap only for vector spaces of
+      dimension 1 and 2. PALOMAR-2026-12-19-000093 covers the same rank at most 3 case.
+  - title: "PALOMAR-2026-11-29-000004: congruences for the Alon-Tarsi conjecture on Latin squares"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000004"
+    relationship: "independent"
+    note: >-
+      Studies which congruences can prove the Alon-Tarsi conjecture. It does not state Rota's basis
+      conjecture.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B15"
+    - "05B35"
+    - "15A15"
+
+status:
+  scope: >-
+    Proves `RotaBasisConjecture.rota_basis_conjecture.variants.prime_sub_one`. No `decide` and no
+    `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "RotaBasisConjecture.rota_basis_conjecture.variants.prime_sub_one"
+      file: "LeanAportes/RotaGlynn/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/RotaGlynn/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.

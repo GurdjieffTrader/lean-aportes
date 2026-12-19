@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.RotaGlynn.Challenge",
+  "solution_module": "LeanAportes.RotaGlynn.Solution",
+  "theorem_names": [
+    "RotaBasisConjecture.rota_basis_conjecture.variants.prime_sub_one"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
