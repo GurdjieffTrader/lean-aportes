@@ -28,7 +28,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
-      request_id: preflightw24
+      request_id: preflightw23
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/WOWII/comparator.json","formalization_metadata_path":"LeanAportes/WOWII/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

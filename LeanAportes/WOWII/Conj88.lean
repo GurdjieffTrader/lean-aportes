@@ -29,7 +29,6 @@ public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInduc
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
-public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated
 
 @[expose] public section
 

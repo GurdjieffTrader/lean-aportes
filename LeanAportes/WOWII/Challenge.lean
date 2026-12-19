@@ -111,10 +111,6 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 noncomputable def indepNeighborsCard (G : SimpleGraph α) (v : α) : ℕ :=
   (G.induce (G.neighborSet v)).indepNum
 
-def internalEdges (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) :
-    Finset (Sym2 α) :=
-  G.edgeFinset.filter fun e => e.toFinset ⊆ S
-
 def IsTwoIndependent (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) : Prop :=
   ∀ v ∈ S, (S.filter fun w => G.Adj v w).card ≤ 1
 
@@ -232,30 +228,287 @@ end SimpleGraph
 
 end
 
-/-! From FormalConjecturesForMathlib/Combinatorics/SimpleGraph/WellTotallyDominated.lean in google-deepmind/formal-conjectures: the declarations the statements use, copied verbatim with their context and without their docstrings. -/
-@[expose] public section
-namespace SimpleGraph
-variable {α : Type*} [Fintype α] [DecidableEq α]
-
-def IsTotalDominatingSet (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) : Prop :=
-  ∀ v : α, ∃ w ∈ S, G.Adj v w
-
-def IsMinimalTotalDominatingSet (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) : Prop :=
-  IsTotalDominatingSet G S ∧
-  ∀ T : Finset α, T ⊂ S → ¬IsTotalDominatingSet G T
-
-def IsWellTotallyDominated (G : SimpleGraph α) [DecidableRel G.Adj] : Prop :=
-  ∀ S T : Finset α,
-    IsMinimalTotalDominatingSet G S →
-    IsMinimalTotalDominatingSet G T →
-    S.card = T.card
-end SimpleGraph
-
-end
-
 @[expose] public section
 
-/-! WrittenOnTheWallII statements copied verbatim from google-deepmind/formal-conjectures (commit 30829e0ab), without the `@[category]` attribute. -/
+/-! WrittenOnTheWallII statements copied verbatim from google-deepmind/formal-conjectures (commit c22ff4f30), without the `@[category]` attribute. -/
+
+namespace WrittenOnTheWallII.GraphConjecture21
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 21](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$,
+$$b(G) \ge \left\lceil 2 \, \mathrm{dist}_{\mathrm{avg}}(B, V) \right\rceil,$$
+where $b(G)$ is the order of a largest induced bipartite subgraph, $B$ is the periphery (the
+vertices of largest eccentricity) and $\mathrm{dist}_{\mathrm{avg}}(B, V)$ is the average of the
+positive distances $d(b, v)$ over ordered pairs with $b \in B$. The register writes the bound as
+$b(G) \ge b(G) \ge \lceil 2 \, \mathrm{dist}_{\mathrm{avg}}(B, V) \rceil$.
+
+The claim is false. Take the vertices $0, \dots, 9$ and the edges $0\text{-}4$, $0\text{-}7$,
+$0\text{-}9$, $1\text{-}5$, $1\text{-}8$, $2\text{-}6$, $2\text{-}8$, $3\text{-}7$, $4\text{-}7$,
+$4\text{-}9$, $5\text{-}8$, $6\text{-}9$ and $7\text{-}9$. Here $b = 7$, $B = \{1, 3, 5\}$ and
+$\mathrm{dist}_{\mathrm{avg}}(B, V) = 95/27$, so the right side is $8$.
+-/
+theorem conjecture21 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected →
+      let B := Finset.univ.filter fun v => v ∈ G.maxEccentricityVertices
+      let PB := (B ×ˢ Finset.univ).filter fun p => 0 < G.dist p.1 p.2
+      let avgB := (∑ p ∈ PB, (G.dist p.1 p.2 : ℝ)) / PB.card
+      ⌈2 * avgB⌉ ≤ (G.largestInducedBipartiteSubgraphSize : ℤ) := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture21
+
+namespace WrittenOnTheWallII.GraphConjecture22
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 22](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$,
+$$\left\lceil 2 \, \mathrm{dist}_{\mathrm{avg}}(B, V) \right\rceil \ge
+\left\lceil 2 \, \mathrm{dist}_{\mathrm{avg}}(V) \right\rceil,$$
+where $B$ is the periphery (the vertices of largest eccentricity) and
+$\mathrm{dist}_{\mathrm{avg}}(B, V)$ is the average of the positive distances $d(b, v)$ over ordered
+pairs with $b \in B$, and $\mathrm{dist}_{\mathrm{avg}}(V)$ is the average distance between two
+distinct vertices. The register writes the first term as $\mathrm{dist}(B, V)$ and links it to the
+definition of $\mathrm{dist}_{\mathrm{avg}}(B, V)$.
+
+The claim is false. Take the vertices $0, \dots, 41$. The vertices $2, \dots, 6$ form a clique, $0$
+is adjacent to $2, \dots, 6$, and $1$ is adjacent to $7, \dots, 11$. For $0 \le j \le 29$ and
+$i = j \bmod 5$, the vertex $12 + j$ is adjacent to $2 + i$ and $7 + i$. Here $B = \{0, 1\}$,
+$\mathrm{dist}_{\mathrm{avg}}(B, V) = 84/41$ and $\mathrm{dist}_{\mathrm{avg}}(V) = 718/287$, so the
+left side is $5$ and the right side is $6$. If the pair $\{0, 1\}$ counts once, the average from $B$
+is $164/81$ and the left side is still $5$.
+-/
+theorem conjecture22 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected →
+      let B := Finset.univ.filter fun v => v ∈ G.maxEccentricityVertices
+      let PB := (B ×ˢ Finset.univ).filter fun p => 0 < G.dist p.1 p.2
+      let avgB := (∑ p ∈ PB, (G.dist p.1 p.2 : ℝ)) / PB.card
+      ⌈2 * G.averageDistance⌉ ≤ ⌈2 * avgB⌉ := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture22
+
+namespace WrittenOnTheWallII.GraphConjecture26
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 26](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$,
+$$b(G) \ge \left\lceil 1 + \mathrm{dd}(G)^{1/4} \right\rceil,$$
+where $b(G)$ is the order of a largest induced bipartite subgraph and $\mathrm{dd}(G)$ is the number
+of distinct vertex degrees. The statement assumes two vertices, since $K_1$ gives $1 \ge 2$.
+
+The claim is false. Take two cliques, on $A = \{0, \dots, 81\}$ and on $\{82, \dots, 162\}$, and
+join $i \in A$ to $82 + j$ exactly when $j < i$. The vertex $i \in A$ has degree $81 + i$ and the
+vertex $82 + j$ has degree $161 - j$, so $\mathrm{dd} = 82$ and the right side is
+$\lceil 1 + 82^{1/4} \rceil = 5$. An induced bipartite subgraph has at most two vertices in each
+clique, so $b = 4$.
+-/
+theorem conjecture26 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
+      (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected →
+      ⌈1 + ((Finset.univ.image fun v => G.degree v).card : ℝ) ^ (1 / 4 : ℝ)⌉ ≤
+        (G.largestInducedBipartiteSubgraphSize : ℤ) := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture26
+
+namespace WrittenOnTheWallII.GraphConjecture28
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 28](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$,
+$$b(G) \ge \mathrm{dist}_{\min}(A) + \mathrm{dist}_{\min}(M)^{1/4},$$
+where $b(G)$ is the order of a largest induced bipartite subgraph, $A$ and $M$ are the sets of
+vertices of minimum and maximum degree, and $\mathrm{dist}_{\min}(X)$ is the smallest distance
+between two distinct vertices of $X$ ($0$ if $X$ has fewer than two vertices).
+
+The claim is false. Take the vertices $0, \dots, 7$ and the edges $02, 04, 06, 07, 13, 15, 16, 17,
+24, 26, 27, 35, 36, 37, 46, 57$. Here $b = 4$, $A = \{4, 5\}$ at distance $3$ and $M = \{6, 7\}$ at
+distance $2$, so the right side is $3 + 2^{1/4} > 4$.
+-/
+theorem conjecture28 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected →
+      let A := Finset.univ.filter fun v => G.degree v = G.minDegree
+      let M := Finset.univ.filter fun v => G.degree v = G.maxDegree
+      let dA := sInf {d | ∃ u ∈ A, ∃ v ∈ A, u ≠ v ∧ G.dist u v = d}
+      let dM := sInf {d | ∃ u ∈ M, ∃ v ∈ M, u ≠ v ∧ G.dist u v = d}
+      (dA : ℝ) + (dM : ℝ) ^ (1 / 4 : ℝ) ≤ G.b := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture28
+
+namespace WrittenOnTheWallII.GraphConjecture60
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 60](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$,
+$$f(G) \ge \gamma(G) + \left\lfloor \tfrac{1}{2} \, \mathrm{tree}(G) \right\rfloor,$$
+where $f(G)$ is the order of a largest induced forest, $\gamma(G)$ is the domination number, and
+$\mathrm{tree}(G)$ is the order of a largest induced tree.
+
+The claim is false. Take the vertices $0, \dots, 9$ and the edges $0\text{-}4$, $0\text{-}7$,
+$0\text{-}8$, $0\text{-}9$, $1\text{-}5$, $1\text{-}6$, $1\text{-}9$, $2\text{-}5$, $2\text{-}6$,
+$2\text{-}9$, $3\text{-}7$, $3\text{-}8$, $4\text{-}7$, $4\text{-}8$ and $5\text{-}9$. Here $f = 6$,
+$\gamma = 4$ and $\mathrm{tree} = 6$, so the right side is $7$.
+-/
+theorem conjecture60 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected →
+      G.dominationNumber + G.largestInducedTreeSize / 2 ≤ G.largestInducedForestSize := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture60
+
+namespace WrittenOnTheWallII.GraphConjecture62
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 62](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$,
+$$f(G) \ge \gamma(G) + \lambda_{\max}(G) - 1,$$
+where $f(G)$ is the order of a largest induced forest, $\gamma(G)$ is the domination number, and
+$\lambda_{\max}(G)$ is the largest $\lambda(v)$, where $\lambda(v)$ is the independence number of
+the subgraph induced by the neighbours of $v$.
+
+The claim is false. Take the vertices $0, \dots, 8$ and the edges $03, 04, 06, 07, 15, 16, 17, 18,
+25, 26, 27, 28, 34, 36, 38, 47, 48$. Here $f = 5$, $\gamma = 3$ and $\lambda_{\max} = 4$, so the
+right side is $6$.
+-/
+theorem conjecture62 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected →
+      (G.dominationNumber + Finset.univ.sup (fun v => indepNeighborsCard G v) : ℤ) - 1 ≤
+        G.largestInducedForestSize := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture62
+
+namespace WrittenOnTheWallII.GraphConjecture87
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 87](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$,
+$$b(G) \le 1 + \lambda_{\min}(G) + \Delta(\overline{G}),$$
+where $b(G)$ is the order of a largest induced bipartite subgraph, $\lambda_{\min}(G)$ is the
+smallest $\lambda(v)$, where $\lambda(v)$ is the independence number of the subgraph induced by the
+neighbours of $v$, and $\Delta(\overline{G})$ is the maximum degree of the complement. Equivalently,
+every vertex $v$ satisfies the bound with $\lambda(v)$ in place of $\lambda_{\min}(G)$.
+
+The claim is false. Take the vertices $0, \dots, 8$ and the edges $04, 05, 06, 07, 08, 14, 15, 16,
+18, 25, 26, 27, 28, 35, 36, 37, 38, 47, 48$. Here $b = 8$, $\lambda_{\min} = 2$ and
+$\Delta(\overline{G}) = 4$, so the right side is $7$ at vertex $4$, where $\lambda(4) = 2$.
+-/
+theorem conjecture87 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected →
+      ∀ v, G.b ≤ 1 + indepNeighborsCard G v + Gᶜ.maxDegree := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture87
+
+namespace WrittenOnTheWallII.GraphConjecture88
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 88](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$ on $n$ vertices,
+$$b(G) \le 1 + \lambda_{\mathrm{avg}}(G) + \deg_{\mathrm{avg}}(\overline{G}),$$
+where $b(G)$ is the order of a largest induced bipartite subgraph, $\lambda_{\mathrm{avg}}(G)$ is
+the average of $\lambda(v)$, where $\lambda(v)$ is the independence number of the subgraph induced
+by the neighbours of $v$, and $\deg_{\mathrm{avg}}(\overline{G})$ is the average degree of the
+complement.
+
+The claim is false already for the butterfly (two triangles sharing a vertex, $5$ vertices): $b =
+4$, while $\lambda_{\mathrm{avg}} = 6/5$ and $\deg_{\mathrm{avg}}(\overline{G}) = 8/5$, so the right
+side is $19/5$.
+-/
+theorem conjecture88 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected →
+      G.b ≤ 1 + (∑ v, (indepNeighborsCard G v : ℝ)) / Fintype.card α +
+        (∑ v, (Gᶜ.degree v : ℝ)) / Fintype.card α := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture88
+
+namespace WrittenOnTheWallII.GraphConjecture90
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 90](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$ on $n$ vertices,
+$$b(G) \le \tfrac{1}{2} f(G) \left\lfloor 2^{\lambda_{\mathrm{avg}}(G)} \right\rfloor,$$
+where $b(G)$ is the order of a largest induced bipartite subgraph, $f(G)$ is the order of a largest
+induced forest, and $\lambda_{\mathrm{avg}}(G)$ is the average of $\lambda(v)$, where $\lambda(v)$
+is the independence number of the subgraph induced by the neighbours of $v$. The statement
+assumes $n \ge 2$, since for $K_1$ the right side is $1/2$.
+
+The claim is false. Take the vertices $0, \dots, 8$ and the edges $03, 04, 07, 08, 15, 16, 18, 25,
+26, 34, 37, 38, 47, 48, 58, 78$. Here $b = 6$ and $f = 5$, while $\lambda_{\mathrm{avg}} = 14/9$, so
+$\lfloor 2^{14/9} \rfloor = 2$ and the right side is $5$.
+-/
+theorem conjecture90 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α)
+      [DecidableRel G.Adj], G.Connected →
+      let lamAvg := (∑ v, (indepNeighborsCard G v : ℝ)) / Fintype.card α
+      G.b ≤ G.largestInducedForestSize * ⌊(2 : ℝ) ^ lamAvg⌋ / 2 := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture90
+
+namespace WrittenOnTheWallII.GraphConjecture95
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 95](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$,
+$$\alpha(G) \le \left\lceil f(G) - \ln \mathrm{path}(G) \right\rceil,$$
+where $\alpha(G)$ is the independence number, $f(G)$ is the order of a largest induced forest, and
+$\mathrm{path}(G)$ is the order of a largest induced path.
+
+The claim is false. Take the vertices $0, \dots, 10$ and the edges $0\text{-}6$, $0\text{-}7$,
+$1\text{-}6$, $1\text{-}7$, $1\text{-}8$, $1\text{-}9$, $2\text{-}7$, $2\text{-}8$, $3\text{-}8$,
+$3\text{-}9$, $4\text{-}8$, $4\text{-}9$, $5\text{-}9$, $6\text{-}10$, $7\text{-}10$, $8\text{-}10$
+and $9\text{-}10$. Here $\alpha = 7$, $f = 8$ and $\mathrm{path} = 8$, so the right side is
+$\lceil 8 - \ln 8 \rceil = 6$.
+-/
+theorem conjecture95 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected →
+      (G.indepNum : ℤ) ≤ ⌈(G.largestInducedForestSize : ℝ) - Real.log G.path⌉ := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture95
 
 namespace WrittenOnTheWallII.GraphConjecture104
 
@@ -526,36 +779,6 @@ theorem conjecture204 :
 
 end WrittenOnTheWallII.GraphConjecture204
 
-namespace WrittenOnTheWallII.GraphConjecture21
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII [Conjecture 21](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
-claims that for a simple connected graph $G$,
-$$b(G) \ge \left\lceil 2 \, \mathrm{dist}_{\mathrm{avg}}(B, V) \right\rceil,$$
-where $b(G)$ is the order of a largest induced bipartite subgraph, $B$ is the periphery (the
-vertices of largest eccentricity) and $\mathrm{dist}_{\mathrm{avg}}(B, V)$ is the average of the
-positive distances $d(b, v)$ over ordered pairs with $b \in B$. The register writes the bound as
-$b(G) \ge b(G) \ge \lceil 2 \, \mathrm{dist}_{\mathrm{avg}}(B, V) \rceil$.
-
-The claim is false. Take the vertices $0, \dots, 9$ and the edges $0\text{-}4$, $0\text{-}7$,
-$0\text{-}9$, $1\text{-}5$, $1\text{-}8$, $2\text{-}6$, $2\text{-}8$, $3\text{-}7$, $4\text{-}7$,
-$4\text{-}9$, $5\text{-}8$, $6\text{-}9$ and $7\text{-}9$. Here $b = 7$, $B = \{1, 3, 5\}$ and
-$\mathrm{dist}_{\mathrm{avg}}(B, V) = 95/27$, so the right side is $8$.
--/
-theorem conjecture21 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      let B := Finset.univ.filter fun v => v ∈ G.maxEccentricityVertices
-      let PB := (B ×ˢ Finset.univ).filter fun p => 0 < G.dist p.1 p.2
-      let avgB := (∑ p ∈ PB, (G.dist p.1 p.2 : ℝ)) / PB.card
-      ⌈2 * avgB⌉ ≤ (G.largestInducedBipartiteSubgraphSize : ℤ) := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture21
-
 namespace WrittenOnTheWallII.GraphConjecture210
 
 open SimpleGraph
@@ -646,127 +869,6 @@ theorem conjecture214 :
 
 end WrittenOnTheWallII.GraphConjecture214
 
-namespace WrittenOnTheWallII.GraphConjecture22
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII [Conjecture 22](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
-claims that for a simple connected graph $G$,
-$$\left\lceil 2 \, \mathrm{dist}_{\mathrm{avg}}(B, V) \right\rceil \ge
-\left\lceil 2 \, \mathrm{dist}_{\mathrm{avg}}(V) \right\rceil,$$
-where $B$ is the periphery (the vertices of largest eccentricity) and
-$\mathrm{dist}_{\mathrm{avg}}(B, V)$ is the average of the positive distances $d(b, v)$ over ordered
-pairs with $b \in B$, and $\mathrm{dist}_{\mathrm{avg}}(V)$ is the average distance between two
-distinct vertices. The register writes the first term as $\mathrm{dist}(B, V)$ and links it to the
-definition of $\mathrm{dist}_{\mathrm{avg}}(B, V)$.
-
-The claim is false. Take the vertices $0, \dots, 41$. The vertices $2, \dots, 6$ form a clique, $0$
-is adjacent to $2, \dots, 6$, and $1$ is adjacent to $7, \dots, 11$. For $0 \le j \le 29$ and
-$i = j \bmod 5$, the vertex $12 + j$ is adjacent to $2 + i$ and $7 + i$. Here $B = \{0, 1\}$,
-$\mathrm{dist}_{\mathrm{avg}}(B, V) = 84/41$ and $\mathrm{dist}_{\mathrm{avg}}(V) = 718/287$, so the
-left side is $5$ and the right side is $6$. If the pair $\{0, 1\}$ counts once, the average from $B$
-is $164/81$ and the left side is still $5$.
--/
-theorem conjecture22 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      let B := Finset.univ.filter fun v => v ∈ G.maxEccentricityVertices
-      let PB := (B ×ˢ Finset.univ).filter fun p => 0 < G.dist p.1 p.2
-      let avgB := (∑ p ∈ PB, (G.dist p.1 p.2 : ℝ)) / PB.card
-      ⌈2 * G.averageDistance⌉ ≤ ⌈2 * avgB⌉ := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture22
-
-namespace WrittenOnTheWallII.GraphConjecture26
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII [Conjecture 26](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
-claims that for a simple connected graph $G$,
-$$b(G) \ge \left\lceil 1 + \mathrm{dd}(G)^{1/4} \right\rceil,$$
-where $b(G)$ is the order of a largest induced bipartite subgraph and $\mathrm{dd}(G)$ is the number
-of distinct vertex degrees. The statement assumes two vertices, since $K_1$ gives $1 \ge 2$.
-
-The claim is false. Take two cliques, on $A = \{0, \dots, 81\}$ and on $\{82, \dots, 162\}$, and
-join $i \in A$ to $82 + j$ exactly when $j < i$. The vertex $i \in A$ has degree $81 + i$ and the
-vertex $82 + j$ has degree $161 - j$, so $\mathrm{dd} = 82$ and the right side is
-$\lceil 1 + 82^{1/4} \rceil = 5$. An induced bipartite subgraph has at most two vertices in each
-clique, so $b = 4$.
--/
-theorem conjecture26 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
-      (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      ⌈1 + ((Finset.univ.image fun v => G.degree v).card : ℝ) ^ (1 / 4 : ℝ)⌉ ≤
-        (G.largestInducedBipartiteSubgraphSize : ℤ) := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture26
-
-namespace WrittenOnTheWallII.GraphConjecture28
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII [Conjecture 28](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
-claims that for a simple connected graph $G$,
-$$b(G) \ge \mathrm{dist}_{\min}(A) + \mathrm{dist}_{\min}(M)^{1/4},$$
-where $b(G)$ is the order of a largest induced bipartite subgraph, $A$ and $M$ are the sets of
-vertices of minimum and maximum degree, and $\mathrm{dist}_{\min}(X)$ is the smallest distance
-between two distinct vertices of $X$ ($0$ if $X$ has fewer than two vertices).
-
-The claim is false. Take the vertices $0, \dots, 7$ and the edges $02, 04, 06, 07, 13, 15, 16, 17,
-24, 26, 27, 35, 36, 37, 46, 57$. Here $b = 4$, $A = \{4, 5\}$ at distance $3$ and $M = \{6, 7\}$ at
-distance $2$, so the right side is $3 + 2^{1/4} > 4$.
--/
-theorem conjecture28 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      let A := Finset.univ.filter fun v => G.degree v = G.minDegree
-      let M := Finset.univ.filter fun v => G.degree v = G.maxDegree
-      let dA := sInf {d | ∃ u ∈ A, ∃ v ∈ A, u ≠ v ∧ G.dist u v = d}
-      let dM := sInf {d | ∃ u ∈ M, ∃ v ∈ M, u ≠ v ∧ G.dist u v = d}
-      (dA : ℝ) + (dM : ℝ) ^ (1 / 4 : ℝ) ≤ G.b := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture28
-
-namespace WrittenOnTheWallII.GraphConjecture326
-
-open SimpleGraph
-
-variable {α : Type*} [Fintype α] [DecidableEq α]
-
-/--
-WOWII [Conjecture 326](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
-
-Let $G$ be a simple connected graph on $n > 1$ vertices, and let $S$ be the set of vertices of
-degree 2. If
-$$3 \mu(G) \le |E(G[S])|,$$
-then $G$ is well totally dominated. Here $\mu(G)$ is the matching number, and $G$ is well totally
-dominated if all its minimal total dominating sets have the same size.
-
-The hypothesis holds only for the triangle $K_3$. Every component $K$ of $H = G[S]$ is a path
-or a cycle, so $|E(K)| \le 3\mu(K)$, with equality only for isolated vertices and triangles.
-Hence $|E(H)| \le 3\mu(H) \le 3\mu(G)$, and the hypothesis forces equality. As $\mu(G) \ge 1$,
-$H$ contains a triangle whose vertices have degree $2$ in $G$, so $G = K_3$. All minimal total
-dominating sets of $K_3$ have size $2$.
--/
-theorem conjecture326 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
-    (hn : 1 < Fintype.card α)
-    (hG : 3 * G.matchingNumber ≤
-      ((internalEdges G (Finset.univ.filter fun v => G.degree v = 2)).card : ℝ)) :
-    IsWellTotallyDominated G := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture326
-
 namespace WrittenOnTheWallII.GraphConjecture447b
 
 open SimpleGraph
@@ -788,160 +890,3 @@ theorem conjecture447b :
   sorry
 
 end WrittenOnTheWallII.GraphConjecture447b
-
-namespace WrittenOnTheWallII.GraphConjecture60
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII [Conjecture 60](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
-claims that for a simple connected graph $G$,
-$$f(G) \ge \gamma(G) + \left\lfloor \tfrac{1}{2} \, \mathrm{tree}(G) \right\rfloor,$$
-where $f(G)$ is the order of a largest induced forest, $\gamma(G)$ is the domination number, and
-$\mathrm{tree}(G)$ is the order of a largest induced tree.
-
-The claim is false. Take the vertices $0, \dots, 9$ and the edges $0\text{-}4$, $0\text{-}7$,
-$0\text{-}8$, $0\text{-}9$, $1\text{-}5$, $1\text{-}6$, $1\text{-}9$, $2\text{-}5$, $2\text{-}6$,
-$2\text{-}9$, $3\text{-}7$, $3\text{-}8$, $4\text{-}7$, $4\text{-}8$ and $5\text{-}9$. Here $f = 6$,
-$\gamma = 4$ and $\mathrm{tree} = 6$, so the right side is $7$.
--/
-theorem conjecture60 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      G.dominationNumber + G.largestInducedTreeSize / 2 ≤ G.largestInducedForestSize := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture60
-
-namespace WrittenOnTheWallII.GraphConjecture62
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII [Conjecture 62](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
-claims that for a simple connected graph $G$,
-$$f(G) \ge \gamma(G) + \lambda_{\max}(G) - 1,$$
-where $f(G)$ is the order of a largest induced forest, $\gamma(G)$ is the domination number, and
-$\lambda_{\max}(G)$ is the largest $\lambda(v)$, where $\lambda(v)$ is the independence number of
-the subgraph induced by the neighbours of $v$.
-
-The claim is false. Take the vertices $0, \dots, 8$ and the edges $03, 04, 06, 07, 15, 16, 17, 18,
-25, 26, 27, 28, 34, 36, 38, 47, 48$. Here $f = 5$, $\gamma = 3$ and $\lambda_{\max} = 4$, so the
-right side is $6$.
--/
-theorem conjecture62 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      (G.dominationNumber + Finset.univ.sup (fun v => indepNeighborsCard G v) : ℤ) - 1 ≤
-        G.largestInducedForestSize := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture62
-
-namespace WrittenOnTheWallII.GraphConjecture87
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII [Conjecture 87](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
-claims that for a simple connected graph $G$,
-$$b(G) \le 1 + \lambda_{\min}(G) + \Delta(\overline{G}),$$
-where $b(G)$ is the order of a largest induced bipartite subgraph, $\lambda_{\min}(G)$ is the
-smallest $\lambda(v)$, where $\lambda(v)$ is the independence number of the subgraph induced by the
-neighbours of $v$, and $\Delta(\overline{G})$ is the maximum degree of the complement. Equivalently,
-every vertex $v$ satisfies the bound with $\lambda(v)$ in place of $\lambda_{\min}(G)$.
-
-The claim is false. Take the vertices $0, \dots, 8$ and the edges $04, 05, 06, 07, 08, 14, 15, 16,
-18, 25, 26, 27, 28, 35, 36, 37, 38, 47, 48$. Here $b = 8$, $\lambda_{\min} = 2$ and
-$\Delta(\overline{G}) = 4$, so the right side is $7$ at vertex $4$, where $\lambda(4) = 2$.
--/
-theorem conjecture87 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      ∀ v, G.b ≤ 1 + indepNeighborsCard G v + Gᶜ.maxDegree := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture87
-
-namespace WrittenOnTheWallII.GraphConjecture88
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII [Conjecture 88](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
-claims that for a simple connected graph $G$ on $n$ vertices,
-$$b(G) \le 1 + \lambda_{\mathrm{avg}}(G) + \deg_{\mathrm{avg}}(\overline{G}),$$
-where $b(G)$ is the order of a largest induced bipartite subgraph, $\lambda_{\mathrm{avg}}(G)$ is
-the average of $\lambda(v)$, where $\lambda(v)$ is the independence number of the subgraph induced
-by the neighbours of $v$, and $\deg_{\mathrm{avg}}(\overline{G})$ is the average degree of the
-complement.
-
-The claim is false already for the butterfly (two triangles sharing a vertex, $5$ vertices): $b =
-4$, while $\lambda_{\mathrm{avg}} = 6/5$ and $\deg_{\mathrm{avg}}(\overline{G}) = 8/5$, so the right
-side is $19/5$.
--/
-theorem conjecture88 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      G.b ≤ 1 + (∑ v, (indepNeighborsCard G v : ℝ)) / Fintype.card α +
-        (∑ v, (Gᶜ.degree v : ℝ)) / Fintype.card α := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture88
-
-namespace WrittenOnTheWallII.GraphConjecture90
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII [Conjecture 90](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
-claims that for a simple connected graph $G$ on $n$ vertices,
-$$b(G) \le \tfrac{1}{2} f(G) \left\lfloor 2^{\lambda_{\mathrm{avg}}(G)} \right\rfloor,$$
-where $b(G)$ is the order of a largest induced bipartite subgraph, $f(G)$ is the order of a largest
-induced forest, and $\lambda_{\mathrm{avg}}(G)$ is the average of $\lambda(v)$, where $\lambda(v)$
-is the independence number of the subgraph induced by the neighbours of $v$. The statement
-assumes $n \ge 2$, since for $K_1$ the right side is $1/2$.
-
-The claim is false. Take the vertices $0, \dots, 8$ and the edges $03, 04, 07, 08, 15, 16, 18, 25,
-26, 34, 37, 38, 47, 48, 58, 78$. Here $b = 6$ and $f = 5$, while $\lambda_{\mathrm{avg}} = 14/9$, so
-$\lfloor 2^{14/9} \rfloor = 2$ and the right side is $5$.
--/
-theorem conjecture90 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α)
-      [DecidableRel G.Adj], G.Connected →
-      let lamAvg := (∑ v, (indepNeighborsCard G v : ℝ)) / Fintype.card α
-      G.b ≤ G.largestInducedForestSize * ⌊(2 : ℝ) ^ lamAvg⌋ / 2 := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture90
-
-namespace WrittenOnTheWallII.GraphConjecture95
-
-open SimpleGraph
-
-open scoped Classical in
-/--
-WOWII [Conjecture 95](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
-claims that for a simple connected graph $G$,
-$$\alpha(G) \le \left\lceil f(G) - \ln \mathrm{path}(G) \right\rceil,$$
-where $\alpha(G)$ is the independence number, $f(G)$ is the order of a largest induced forest, and
-$\mathrm{path}(G)$ is the order of a largest induced path.
-
-The claim is false. Take the vertices $0, \dots, 10$ and the edges $0\text{-}6$, $0\text{-}7$,
-$1\text{-}6$, $1\text{-}7$, $1\text{-}8$, $1\text{-}9$, $2\text{-}7$, $2\text{-}8$, $3\text{-}8$,
-$3\text{-}9$, $4\text{-}8$, $4\text{-}9$, $5\text{-}9$, $6\text{-}10$, $7\text{-}10$, $8\text{-}10$
-and $9\text{-}10$. Here $\alpha = 7$, $f = 8$ and $\mathrm{path} = 8$, so the right side is
-$\lceil 8 - \ln 8 \rceil = 6$.
--/
-theorem conjecture95 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
-      (G.indepNum : ℤ) ≤ ⌈(G.largestInducedForestSize : ℝ) - Real.log G.path⌉ := by
-  sorry
-
-end WrittenOnTheWallII.GraphConjecture95
