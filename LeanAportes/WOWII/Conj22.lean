@@ -29,6 +29,8 @@ public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInduc
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
+-- Not used here: it makes lake build these files one at a time, which bounds memory.
+import LeanAportes.WOWII.Conj21
 
 @[expose] public section
 
