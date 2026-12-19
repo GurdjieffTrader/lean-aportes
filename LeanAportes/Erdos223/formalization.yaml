@@ -14,6 +14,19 @@ project:
     exactly two pairs and double counting gives 2 * pairs <= 2n. Lower bound: the centre 0 and
     n - 1 points of a 60 degree arc of the unit circle whose end points are at distance 1, which
     give n - 1 pairs with the centre and one between the end points.
+
+    Research context: this is the planar case of the maximum number of diameters M_d(n) of n points
+    in d-dimensional Euclidean space, a standard extremal function of discrete geometry studied
+    next to the unit distance problem. M_2(n) = n is the base of that theory: M_3(n) = 2n - 2 was
+    conjectured by Vázsonyi and proved independently by Grünbaum, Heppes and Straszewicz; for
+    d >= 4 the growth is quadratic and Swanepoel determined M_d(n) for all large n. The planar
+    bound is also the case d = 2 of Schur's conjecture, that a diameter graph on n vertices in
+    R^d has at most n cliques of size d, proved for every d by Kupavskii and Polyanskii. The
+    audience is researchers in discrete and combinatorial geometry who work on diameter graphs,
+    distance problems and geometric graph theory. For them the formal proof isolates a lemma that
+    holds in every real inner product space: if b - v is a nonnegative combination of a - v and
+    c - v, with a, b, c distinct and at distance 1 from v, then v is the only point at distance 1
+    from b and at most 1 from a and c.
   authors:
     - "Gonzalo Olivares Velázquez"
   responsible_maintainers:
@@ -29,6 +42,17 @@ sources:
     note: >-
       K. J. Swanepoel, section 1.2, which attributes the planar result to Erdős. The proof here is
       the classical argument; the cone lemma is proved with determinants and inner products.
+  - title: "Proof of Schur's conjecture in R^d"
+    authors:
+      - "Andrey B. Kupavskii"
+      - "Alexandr Polyanskii"
+    id: "https://arxiv.org/abs/1402.3694"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Places the planar bound in the theory of diameter graphs: it is the case d = 2 of the
+      theorem. The proof here does not use this paper.
   - title: "Erdős Problem 223"
     id: "https://www.erdosproblems.com/223"
     type: "other"

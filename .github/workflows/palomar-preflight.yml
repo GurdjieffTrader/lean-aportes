@@ -2,9 +2,14 @@ name: palomar-preflight
 
 on:
   workflow_dispatch:
+    inputs:
+      solo:
+        description: Run only this job (empty runs all)
+        default: ''
 
 jobs:
   ramsey:
+    if: ${{ inputs.solo == '' || inputs.solo == 'ramsey' }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: ${{ github.repository }}
@@ -17,6 +22,7 @@ jobs:
       options: '{"comparator_config_path":"LeanAportes/Ramsey/comparator.json","formalization_metadata_path":"LeanAportes/Ramsey/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
 
   wowii:
+    if: ${{ inputs.solo == '' || inputs.solo == 'wowii' }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: ${{ github.repository }}
@@ -28,6 +34,7 @@ jobs:
       options: '{"comparator_config_path":"LeanAportes/WOWII/comparator.json","formalization_metadata_path":"LeanAportes/WOWII/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
 
   propertyb:
+    if: ${{ inputs.solo == '' || inputs.solo == 'propertyb' }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: ${{ github.repository }}
@@ -38,6 +45,7 @@ jobs:
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/PropertyB/comparator.json","formalization_metadata_path":"LeanAportes/PropertyB/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
   erdos216:
+    if: ${{ inputs.solo == '' || inputs.solo == 'erdos216' }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: ${{ github.repository }}
@@ -48,6 +56,7 @@ jobs:
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/Erdos216/comparator.json","formalization_metadata_path":"LeanAportes/Erdos216/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
   erdos222:
+    if: ${{ inputs.solo == '' || inputs.solo == 'erdos222' }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: ${{ github.repository }}
@@ -58,6 +67,7 @@ jobs:
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/Erdos222/comparator.json","formalization_metadata_path":"LeanAportes/Erdos222/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
   erdos112:
+    if: ${{ inputs.solo == '' || inputs.solo == 'erdos112' }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: ${{ github.repository }}
@@ -68,6 +78,7 @@ jobs:
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/Erdos112/comparator.json","formalization_metadata_path":"LeanAportes/Erdos112/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
   erdos635:
+    if: ${{ inputs.solo == '' || inputs.solo == 'erdos635' }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: ${{ github.repository }}
@@ -78,6 +89,7 @@ jobs:
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/Erdos635/comparator.json","formalization_metadata_path":"LeanAportes/Erdos635/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
   erdos811:
+    if: ${{ inputs.solo == '' || inputs.solo == 'erdos811' }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: ${{ github.repository }}
@@ -88,6 +100,7 @@ jobs:
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/Erdos811/comparator.json","formalization_metadata_path":"LeanAportes/Erdos811/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
   erdos223:
+    if: ${{ inputs.solo == '' || inputs.solo == 'erdos223' }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: ${{ github.repository }}
