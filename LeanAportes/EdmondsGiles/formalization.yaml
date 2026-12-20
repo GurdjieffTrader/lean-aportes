@@ -1,0 +1,128 @@
+version: "v0.4"
+
+project:
+  name: "A counterexample to the Edmonds-Giles conjecture (Schrijver)"
+  description: >-
+    A dicut of a digraph is the set of arcs leaving a proper nonempty vertex set that no arc enters,
+    and a dijoin is a set of arcs meeting every dicut. Proves that there are a finite digraph and a
+    set S of its arcs such that every dicut has at least two arcs in S, while S does not contain two
+    disjoint dijoins. This refutes the conjecture of Edmonds and Giles for weights 0 and 1. The
+    statement is copied verbatim from Google DeepMind's formal-conjectures repository, where it is
+    recorded as solved without a formal proof. The witness is a digraph with 12 vertices and 21 arcs,
+    with a symmetry of order three, in which S is the union of three paths with three arcs each. It
+    was found by a computer search over digraphs of that form, and it is not claimed to be the
+    digraph drawn in Schrijver's paper. Ten dicuts decide the argument: six of them force the two
+    dijoins to alternate along each path, and the other four exclude the eight remaining cases.
+
+    Research context: Edmonds and Giles conjectured in 1977 that, for arcs with integer weights, the
+    least weight of a dicut equals the largest size of a packing of dijoins. Schrijver refuted it in
+    1980, and the case where all weights are 1, Woodall's conjecture, is still open. A proof of
+    Woodall's conjecture has to use a property that fails in the weighted case, and the
+    counterexample shows which arguments cannot be enough. The audience is researchers in
+    combinatorial optimisation who work on dijoins and ideal clutters, and Lean users who need the
+    example as data: the digraph (`EdmondsGiles.G`), the set of arcs (`EdmondsGiles.S`) and its two
+    properties (`EdmondsGiles.two_le` and `EdmondsGiles.not_two_dijoins`) are separate declarations.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A counterexample to a conjecture of Edmonds and Giles"
+    authors:
+      - "Alexander Schrijver"
+    id: "https://doi.org/10.1016/0012-365X(80)90057-6"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Discrete Math. 32 (1980), no. 2, 213-214. The theorem proved here is the existence statement;
+      the witness comes from our own search.
+  - title: "A Min-Max Relation for Submodular Functions on Graphs"
+    authors:
+      - "Jack Edmonds"
+      - "Rick Giles"
+    id: "https://doi.org/10.1016/S0167-5060(08)70734-9"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Annals of Discrete Mathematics (1977), Studies in Integer Programming, 185-204. Origin of the
+      conjecture.
+  - title: "Disjoint dijoins"
+    authors:
+      - "Maria Chudnovsky"
+      - "Katherine Edwards"
+      - "Ringi Kim"
+      - "Alex Scott"
+      - "Paul Seymour"
+    id: "https://doi.org/10.1016/j.jctb.2016.04.002"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. B 120 (2016), 18-35; arXiv:1412.1415. Studies when the weighted
+      statement holds.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/WoodallConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Other/WoodallConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `IsDicutShore`, `outArcs` and `IsDijoin` and the statement
+      `woodall_conjecture.variants.edmonds_giles_false` verbatim at commit e688457d9, without the
+      `@[category]` attribute. Novelty is not claimed: the theorem is from 1980, and the contribution
+      of this entry is a checked Lean proof of the formal-conjectures statement.
+  - title: "formal-papers: PaperLib/Combinatorics/Digraph/Dicut.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Digraph/Dicut.lean"
+    relationship: "independent"
+    note: >-
+      States the Edmonds-Giles conjecture (`Digraph.EdmondsGilesConjecture`) and mentions Schrijver's
+      counterexample in its documentation, without a proof. No code was taken from it.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "90C27"
+
+status:
+  scope: >-
+    Proves `WoodallConjecture.woodall_conjecture.variants.edmonds_giles_false`. The finite
+    checks use `decide +kernel`, the largest one over the 4096 vertex subsets; there is no
+    `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WoodallConjecture.woodall_conjecture.variants.edmonds_giles_false"
+      file: "LeanAportes/EdmondsGiles/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/EdmondsGiles/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.

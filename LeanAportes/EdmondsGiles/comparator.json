@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.EdmondsGiles.Challenge",
+  "solution_module": "LeanAportes.EdmondsGiles.Solution",
+  "theorem_names": [
+    "WoodallConjecture.woodall_conjecture.variants.edmonds_giles_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
