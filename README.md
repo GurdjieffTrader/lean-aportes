@@ -163,6 +163,59 @@ construction: the odd numbers up to `N` together with `2^k`, `k` odd, `2^k <= N`
   commit `30829e0ab`, without the `@[category]` attribute. Axioms: `propext`, `Classical.choice`
   and `Quot.sound`.
 
+## Verstraete and Wilson: independent sets in locally sparse hypergraphs
+
+`LeanAportes/VerstraeteWilson/` proves `LeanAportes.VerstraeteWilson.uniform_locallySparse_indep`:
+for every `r >= 1` there are `c > 0` and `D0` such that every linear `(r+1)`-uniform hypergraph
+without triangles (3-cycles), with `n` vertices and all degrees at most `d >= D0`, has an independent
+set of size at least `c (log d / d)^(1/r) n`. The proof gives `c = 1/(16 r^2 (r+3))` and
+`D0 = max(16 e r^2 (r+3), 4 (2 r^2 2^r)^(2r))`.
+
+This is the theorem of Verstraete and Wilson, which extends the bound of Ajtai, Komlós, Pintz,
+Spencer and Szemerédi for hypergraphs of girth at least 5 to locally sparse hypergraphs; for `r = 1`
+it is the bound of Ajtai, Komlós and Szemerédi for triangle-free graphs, with a smaller constant than
+Shearer's. It is not a formal-conjectures statement and has no Palomar submission. It is the first
+piece of a planned proof of `Erdos1208.erdos_1208.lower_bound_plane` (distinct distances in the
+plane, Clemen, Führer and Roche-Newton), and it also gives the independence bound behind Füredi's
+lower bound in Erdős problem 589.
+
+- `Defs.lean`: `USystem V k`, a finite `k`-uniform hypergraph given by its edges, with `IsIndep`,
+  `IsLinear`, `HasTriangle` and `degree`.
+- `Weights.lean`: the weight `phi r δ j` of an edge that meets the set in `j` vertices
+  (`exp (-gW r δ j)` for `j <= r`, zero for `j = r + 1`) and the statistic `psi r δ j`. In a linear
+  hypergraph each `k`-shadow lies in one edge, so the sums of the paper over `k`-shadows become these
+  sums over edges.
+- `Powerset.lean`: sums over the subsets of a disjoint union factorize.
+- `Local.lean`: an edge that avoids a vertex `v` meets at most one set `e \ {v}` with `v` in `e`
+  (linearity and no triangles), so the weight of `J ∪ T ∪ {v}` factorizes over the edges through
+  `v`. With the one-variable inequality of `Tower.lean`, the weighted mean of the statistic of `v` is
+  at least `log D / (16 r)` (Claims 3 to 5 of the paper).
+- `Upper.lean`: Claim 1 by double counting, the entropy bound for the Gibbs measure (it replaces the
+  tail estimate in Claim 2), and the count of independent sets of size at most `m`.
+- `Main.lean`: the parameters `δ = (log d / d)^(1/r)` and `D = d^(1/r)` and the final comparison.
+
+The constants are explicit, without `o(1)` terms. Claim 4 is replaced by `W0 <= 4 W1`, which only
+uses that the edge weight is nonincreasing, and the greedy lower bound on the independence number is
+not needed. Axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
+Mathematical source: J. Verstraete and C. Wilson, *Independent sets in hypergraphs*, Random
+Structures & Algorithms 68 (2026), arXiv:2409.19908.
+
+### Authorship and AI involvement
+
+The Lean proofs were written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by
+Gonzalo Olivares Velázquez, who chose the target and is responsible for the repository. There was
+no separate human review of the proofs; their correctness rests on the Lean kernel.
+
+### Earlier formalizations
+
+plby/lean-proofs (commit `8822f7dd`, `src/latest/ErdosProblems/Erdos1024/`) proves the lower bound
+of Phelps and Rödl for linear triple systems through Lemma 5 of Kostochka, Mubayi and Verstraete on
+triangle-free linear triple systems, which is close to the case `r = 2` here; Left to Solve ports it.
+Shearer's bound for triangle-free graphs is in mathlib4 pull request 27155 (open). We found no Lean
+proof for general `r`. This package was written from the paper of Verstraete and Wilson without
+using that code, and claims no novelty for the mathematics.
+
 ## Build
 
 ```bash
