@@ -1,0 +1,126 @@
+version: "v0.4"
+
+project:
+  name: "Halfway to Rota's basis conjecture (Bucić, Kwan, Pokrovskiy and Sudakov)"
+  description: >-
+    Let B_1, ..., B_n be pairwise disjoint bases of a matroid of rank n. Proves that for every
+    epsilon > 0 and every large enough n there are at least (1/2 - epsilon) n pairwise disjoint
+    bases that each meet every B_j in exactly one element. The statement is copied verbatim from
+    Google DeepMind's formal-conjectures repository, where the result is recorded as solved without
+    a formal proof. The proof follows the strategy of the paper, cascades of simple swaps in a
+    family of disjoint rainbow independent sets of maximal total size, with three changes. Cascades
+    are described by the modified family and not by a sequence of elements. The number of reachable
+    elements is bounded below by a linear function of the length of the cascade, which replaces the
+    exponential recurrence of the paper. The step that creates a set missing many colours uses a
+    potential, the sum of W^(number of missing colours), so that one star of transfers at a time is
+    enough.
+
+    Research context: Rota conjectured in 1989 that n disjoint transversal bases always exist, and
+    the conjecture is open for matroids of rank at least 4 in general. The theorem proved here is
+    the result of Bucić, Kwan, Pokrovskiy and Sudakov that half of them, up to a lower-order term,
+    can always be found in every matroid. The audience is researchers in matroid theory and extremal
+    combinatorics who work on Rota's conjecture or on rainbow structures. For them the formal proof
+    gives an explicit finite statement that is separate from the final theorem
+    (`HalfwayRota.exists_many_full`), the injective basis exchange lemma
+    (`HalfwayRota.exists_matching`), and the swap lemmas for finite independent sets of a matroid.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Halfway to Rota's basis conjecture"
+    authors:
+      - "Matija Bucić"
+      - "Matthew Kwan"
+      - "Alexey Pokrovskiy"
+      - "Benny Sudakov"
+    id: "https://doi.org/10.1093/imrn/rnaa004"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Int. Math. Res. Not. IMRN 2020, no. 21, 8007-8026; arXiv:1810.07462. The paper where the
+      result was proved. The proof here follows its strategy with the changes listed in the
+      description.
+  - title: "On the relations of various conjectures on Latin squares and straightening coefficients"
+    authors:
+      - "Rosa Huang"
+      - "Gian-Carlo Rota"
+    id: "https://doi.org/10.1016/0012-365X(94)90114-7"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Discrete Math. 128 (1994), 225-236. First publication of Rota's basis conjecture.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/RotaBasisConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/Wikipedia/RotaBasisConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `RotaBasisConjecture.rota_basis_conjecture.variants.halfway` verbatim at
+      commit 30829e0ab, without the `@[category]` attribute. Novelty is not claimed: the theorem is
+      from 2020, and the contribution of this entry is a checked Lean proof of the
+      formal-conjectures statement.
+  - title: "PALOMAR-2026-12-16-000060: Rota's basis conjecture for matroids of rank at most 3, among other results"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000060"
+    relationship: "independent"
+    note: >-
+      Proves the full conjecture for every matroid of rank at most 3. The theorem of this entry is
+      asymptotic in the rank and does not cover any fixed rank. PALOMAR-2026-12-19-000093 covers the
+      same rank at most 3 case.
+  - title: "lean-aportes: Rota's basis conjecture in dimension p - 1 over characteristic zero"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/ece1dbf/LeanAportes/RotaGlynn"
+    relationship: "independent"
+    note: >-
+      Another package of this repository. It proves the full conjecture for vector spaces of
+      dimension p - 1 over a field of characteristic zero, with a different method.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B35"
+    - "05D15"
+
+status:
+  scope: >-
+    Proves `RotaBasisConjecture.rota_basis_conjecture.variants.halfway`. No `decide` and no
+    `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "RotaBasisConjecture.rota_basis_conjecture.variants.halfway"
+      file: "LeanAportes/RotaHalfway/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/RotaHalfway/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.
