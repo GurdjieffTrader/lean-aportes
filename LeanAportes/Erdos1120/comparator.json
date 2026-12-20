@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.Erdos1120.Challenge",
+  "solution_module": "LeanAportes.Erdos1120.Solution",
+  "theorem_names": [
+    "Erdos1120.erdos_1120.variants.exists_path"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

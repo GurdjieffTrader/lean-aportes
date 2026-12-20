@@ -1,0 +1,109 @@
+version: "v0.4"
+
+project:
+  name: "Erdős problem 1120: a path from 0 to the unit circle where |f| <= 1"
+  description: >-
+    Let f be a monic complex polynomial with all its roots in the closed unit disc. Proves that the set
+    where |f| is at most 1 contains a path that joins 0 to the unit circle, a result that Hayman
+    attributes to a personal communication of Clunie and Netanyahu. The statement is copied verbatim
+    from Google DeepMind's formal-conjectures repository, where it is recorded as solved without a
+    formal proof. The proof compares f with the product g of the factors 1 - conj(a) z over the roots a
+    of f, which satisfies |f| <= |g| on the closed disc, g(0) = 1, and has no zero in the open disc.
+    The maximum principle for 1/g shows that a component of the set where |g| < 1 reaches the unit
+    circle.
+
+    Research context: Erdős problem 1120 asks for the shortest length of such a path in the worst
+    case, and whether it tends to infinity with the degree. The existence of the path is what makes
+    the question meaningful. The length is not addressed here. The audience is researchers in the
+    geometry of polynomials and Lean users who need the maximum principle on components of sublevel
+    sets. For them the file states the result for any entire function with value 1 at 0 and
+    without zeros in the open disc (`Erdos1120Path.exists_path`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Research problems in function theory: new problems"
+    authors:
+      - "W. K. Hayman"
+    id: "https://doi.org/10.1017/CBO9780511662263.034"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Proceedings of the Symposium on Complex Analysis (Canterbury, 1973), London Math. Soc. Lecture
+      Note Ser. 12 (1974), 155-180. Problem 4.22, which reports the result of Clunie and Netanyahu, as
+      cited by formal-conjectures. The text was not consulted and the proof was written for this
+      entry.
+  - title: "Erdős problem 1120"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/1120"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      The web page of the problem, cited by formal-conjectures.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1120.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/1120.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `erdos_1120.variants.exists_path` verbatim at commit eba4bb653, without the
+      `@[category]` attribute. Novelty is not claimed: the result was reported in 1974, and the
+      contribution of this entry is a checked Lean proof of the formal-conjectures statement.
+  - title: "Left to Solve: erdos-1120.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/e3c95a0259ce1b72a42d5b68696d5f46aeeaadec/proofs/erdos-1120.lean"
+    relationship: "independent"
+    note: >-
+      Proves another variant of the same file, `tendsto_top`, on the growth of the worst-case length. It
+      does not contain the existence of the path. Nothing from it is used here.
+
+classification:
+  arxiv:
+    - "math.CV"
+  msc2020:
+    - "30C10"
+    - "30C80"
+
+status:
+  scope: >-
+    Proves `Erdos1120.erdos_1120.variants.exists_path`. The shortest length of the path, its worst case
+    over polynomials of a given degree and the growth of that quantity are neither stated nor proved.
+    No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos1120.erdos_1120.variants.exists_path"
+      file: "LeanAportes/Erdos1120/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos1120/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.
