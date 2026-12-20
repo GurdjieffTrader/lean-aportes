@@ -1,0 +1,140 @@
+version: "v0.4"
+
+project:
+  name: "Approximately packing dijoins (Cornuéjols, Liu and Ravi)"
+  description: >-
+    A dicut of a digraph is the set of arcs leaving a proper nonempty vertex set that no arc enters,
+    and a dijoin is a set of arcs meeting every dicut. Proves that if every dicut of a finite digraph
+    has at least k arcs, then there are floor(k/6) pairwise disjoint dijoins, and in particular three
+    of them as soon as every dicut has 18 arcs. Both statements are copied verbatim from Google
+    DeepMind's formal-conjectures repository, where they are recorded as solved without a formal
+    proof. The proof follows the paper: a nowhere-zero 6-flow of the underlying graph splits the arcs
+    into two classes, each with at least a sixth of every dicut, and each class is packed on one side
+    of a fixed root by Lovász's argument for Edmonds' disjoint arborescences. Seymour's 6-flow
+    theorem is proved here, as it is not in Mathlib. That part is not new in Lean: another proof is
+    listed below, and none of its code is used.
+
+    Research context: Woodall conjectured in 1976 that k disjoint dijoins always exist under this
+    hypothesis, and the conjecture is open. The paper gave a bound linear in k for all digraphs, when
+    it was not known whether large dicuts force even three disjoint dijoins, the question on the
+    Open Problem Garden page. The audience is researchers
+    in combinatorial optimisation who work on dijoins, arborescence packing and integer flows, and
+    Lean users in graph theory. For them the formal proof gives three reusable statements on finite
+    multigraphs: a feasibility theorem for unit capacities (`DijoinPacking.gale`), Seymour's theorem
+    in terms of cuts (`DijoinPacking.six_flow`), and the packing theorem for sets of arcs covering
+    the shores that contain a root (`DijoinPacking.pack`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Approximately Packing Dijoins via Nowhere-Zero Flows"
+    authors:
+      - "Gérard Cornuéjols"
+      - "Siyue Liu"
+      - "R. Ravi"
+    id: "https://doi.org/10.1007/s00493-025-00159-x"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 45 (2025), no. 3, article 32; arXiv:2311.04337. Theorem 1, the bound floor(k/6)
+      for unweighted digraphs. The second theorem of the paper, for 6p-edge-connected underlying
+      graphs, is not formalized.
+  - title: "Nowhere-zero 6-flows"
+    authors:
+      - "P. D. Seymour"
+    id: "https://doi.org/10.1016/0095-8956(81)90058-7"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. B 30 (1981), 130-135. The 6-flow theorem, proved here for connected
+      bridgeless multigraphs along the lines of the original argument.
+  - title: "On two minimax theorems in graph"
+    authors:
+      - "L. Lovász"
+    id: "https://doi.org/10.1016/0095-8956(76)90049-6"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. B 21 (1976), 96-103. Source of the short proof of Edmonds' theorem on
+      disjoint arborescences that `DijoinPacking.pack_one` adapts to shores of dicuts.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/WoodallConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Other/WoodallConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `IsDicutShore`, `outArcs` and `IsDijoin` and the statements
+      `woodall_conjecture.variants.div_six` and `woodall_conjecture.variants.three_dijoins` verbatim
+      at commit e688457d9, without the `@[category]` attribute. Novelty is not claimed: the theorem
+      is from the 2025 paper, and the contribution of this entry is a checked Lean proof of the
+      formal-conjectures statements.
+  - title: "formal-papers: PaperLib/Combinatorics/NowhereZeroFlow/SixFlow.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/NowhereZeroFlow/SixFlow.lean"
+    relationship: "independent"
+    note: >-
+      Another proof of Seymour's 6-flow theorem. No code was taken from it.
+  - title: "formal-papers: PaperLib/Combinatorics/Digraph/Dicut.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Digraph/Dicut.lean"
+    relationship: "independent"
+    note: >-
+      Definitions and basic properties of dicuts and dijoins, with the statements of the conjectures
+      of Woodall and of Edmonds and Giles. It does not contain the bound proved here. No code was
+      taken from it.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C21"
+    - "05C70"
+
+status:
+  scope: >-
+    Proves `WoodallConjecture.woodall_conjecture.variants.div_six` and
+    `WoodallConjecture.woodall_conjecture.variants.three_dijoins`. No `native_decide`; the only
+    `decide` calls are over `ZMod 2` and `ZMod 3`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WoodallConjecture.woodall_conjecture.variants.div_six"
+      file: "LeanAportes/DijoinsSix/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/DijoinsSix/comparator.json"
+    - declaration: "WoodallConjecture.woodall_conjecture.variants.three_dijoins"
+      file: "LeanAportes/DijoinsSix/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/DijoinsSix/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statements (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved types are those of the formal-conjectures statements.

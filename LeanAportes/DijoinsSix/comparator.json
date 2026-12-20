@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LeanAportes.DijoinsSix.Challenge",
+  "solution_module": "LeanAportes.DijoinsSix.Solution",
+  "theorem_names": [
+    "WoodallConjecture.woodall_conjecture.variants.div_six",
+    "WoodallConjecture.woodall_conjecture.variants.three_dijoins"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
