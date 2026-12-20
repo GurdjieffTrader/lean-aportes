@@ -1,0 +1,126 @@
+version: "v0.4"
+
+project:
+  name: "Progression-free subsets of arbitrary sets of integers (Komlós, Sulyok and Szemerédi; Erdős Problem 201)"
+  description: >-
+    Let R_k(N) be the largest size of a subset of {1, ..., N} without a k-term arithmetic
+    progression, and let G_k(N) be the largest m such that every set of N integers contains a
+    subset of size m without a k-term arithmetic progression. Proves that R_k(N) = O(G_k(N)) for
+    every k >= 2. The statement is copied verbatim from Google DeepMind's formal-conjectures
+    repository, where the result is recorded as solved without a formal proof. The proof gives
+    R_k(N) <= 64 G_k(N) for every k and every N >= 1, so the constant does not depend on k. Let A
+    be a set of N integers and S a subset of {1, ..., N} without a k-term progression. For a large
+    prime p and a random affine map x -> tx + s modulo p, cut [0, p) into blocks of equal length
+    and keep the elements of A that fall in the first quarter of a block whose index lies in S and
+    are alone in their block. On the kept elements the block index maps progressions to
+    progressions injectively, so the kept set has no k-term progression. A count over all pairs
+    (t, s) shows that for some pair at least |S|/64 elements are kept.
+
+    Research context: Riddell asked in 1969 how G_k(N) compares with R_k(N). Trivially G_k(N) is at
+    most R_k(N), and the two can differ: G_3(5) = 3 and R_3(5) = 4. Komlós, Sulyok and Szemerédi
+    proved in 1975 that they have the same order of magnitude for each k. It is still open whether
+    R_3(N)/G_3(N) tends to 1 (Erdős Problem 201). The theorem says that, up to a constant factor, an
+    interval is the set of N integers with the smallest progression-free subsets, so lower bounds
+    for R_k(N), such as Behrend's, pass to every finite set of integers. The audience is researchers
+    in additive combinatorics. For them the formal proof gives a reusable lemma for a single set,
+    `Erdos201KSS.extract`, and the bound with an explicit constant, `Erdos201KSS.R_le_G`.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Linear problems in combinatorial number theory"
+    authors:
+      - "J. Komlós"
+      - "M. Sulyok"
+      - "E. Szemerédi"
+    id: "https://doi.org/10.1007/BF01895954"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Acta Math. Acad. Sci. Hungar. 26 (1975), 113-121. The paper where the comparison was proved,
+      as recorded on the page of Erdős problem 201. The proof here was written independently,
+      without following the text of the paper, and covers only this consequence.
+  - title: "Erdős Problem 201"
+    id: "https://www.erdosproblems.com/201"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Covers the comparison R_k(N) << G_k(N). The question whether R_3(N)/G_3(N) tends to 1 is open
+      and is not addressed.
+  - title: "On sets of numbers containing no l terms in arithmetic progression"
+    authors:
+      - "J. Riddell"
+    id: "https://www.erdosproblems.com/bibs/Ri69"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Nieuw Arch. Wisk. (3) (1969), 204-209, MR 257023. First study of G_k(N), as recorded on the
+      page of Erdős problem 201.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/201.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/ErdosProblems/201.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `Erdos201.erdos_201.variants.comparison`, the definitions `R` and `G` and
+      the definitions of progression-free sets verbatim at commit 30829e0ab, without the
+      `@[category]` attribute. Novelty is not claimed: the theorem is from 1975, and the
+      contribution of this entry is a checked Lean proof of the formal-conjectures statement.
+  - title: "Formal Papers: PaperLib/Combinatorics/Additive/SidonExtraction.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Additive/SidonExtraction.lean"
+    relationship: "independent"
+    note: >-
+      Proves the Sidon set case of the theorem of Komlós, Sulyok and Szemerédi, also with a random
+      affine map. It does not treat arithmetic progressions. Its header and theorem statements were seen
+      before the proof here was written; no code from it was used.
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "11B25"
+    - "05D40"
+
+status:
+  scope: >-
+    Proves `Erdos201.erdos_201.variants.comparison`. No `decide` and no `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos201.erdos_201.variants.comparison"
+      file: "LeanAportes/Erdos201/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos201/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.

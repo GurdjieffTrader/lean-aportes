@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.Erdos201.Challenge",
+  "solution_module": "LeanAportes.Erdos201.Solution",
+  "theorem_names": [
+    "Erdos201.erdos_201.variants.comparison"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
