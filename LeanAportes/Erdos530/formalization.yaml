@@ -63,6 +63,14 @@ related_formalizations:
       definition `IsSidon` verbatim at commit 30829e0ab, without the `@[category]` attribute.
       Novelty is not claimed: the theorem is from 1975, and the contribution of this entry is a
       checked Lean proof of the formal-conjectures statement.
+  - title: "Formal Papers: PaperLib/Combinatorics/Additive/SidonDensityPillar.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Additive/SidonDensityPillar.lean"
+    relationship: "independent"
+    note: >-
+      `Real.komlos_sulyok_szemeredi_addSidon` proves the lower bound of order sqrt(N) for every
+      finite set of reals, and predates this entry. The proof here was written without knowledge of
+      it. The statement proved here also includes the matching upper bound, in the form of the
+      formal-conjectures definition of `ell`.
 
 classification:
   arxiv:
