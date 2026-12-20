@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.AhmesPair.Challenge",
+  "solution_module": "LeanAportes.AhmesPair.Solution",
+  "theorem_names": [
+    "Erdos265.erdos_265.variants.kovac_tao"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

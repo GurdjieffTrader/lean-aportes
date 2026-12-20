@@ -1,0 +1,121 @@
+version: "v0.4"
+
+project:
+  name: "Two rational Ahmes series with doubly exponential denominators (Kovač and Tao)"
+  description: >-
+    Erdős and Graham asked how fast an increasing sequence of positive integers a_n can grow if the sums
+    of 1/a_n and of 1/(a_n - 1) are both rational. Proves a theorem of Kovač and Tao: there are a number
+    b > 1 and such a sequence for which a_n^(1/b^n) tends to infinity. The statement is copied verbatim
+    from Google DeepMind's formal-conjectures repository, where it is recorded as solved without a
+    formal proof. The terms come in pairs close to m^2 and 2m^2, where m is a power of 2 that grows
+    from one pair to the next. Small integer changes in a pair correct the error left in the two sums by
+    the pairs before it, so the attainable pairs of sums fill a rectangle, which contains a rational
+    point.
+
+    Research context: this is part of Erdős problem 265, whose general question on the attainable
+    growth is open. The sequence of the proof satisfies the statement with b = 41/40; no attempt was
+    made to find the largest b. The audience is researchers in number theory who work on the
+    irrationality of series, and Lean users who need sequences with prescribed sums. For them the file
+    states the correction of an error by one pair (`AhmesPair.step`) and the existence of a sequence for
+    every pair of sums in a rectangle (`AhmesPair.exists_seq`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On several irrationality problems for Ahmes series"
+    authors:
+      - "Vjekoslav Kovač"
+      - "Terence Tao"
+    id: "https://doi.org/10.1007/s10474-025-01528-0"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Acta Math. Hungar. 175 (2025), 572-608, arXiv:2406.17593. Proves the result for any number of
+      consecutive shifts (Section 2.2 and its proof). The proof here follows that one in dimension two,
+      with explicit constants, and sizes that are powers of 4.
+  - title: "Erdős problem 265"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/265"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      The web page of the problem, cited by formal-conjectures.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/265.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/265.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definition `IsRationalPairSequence` and the statement `erdos_265.variants.kovac_tao`
+      verbatim at commit eba4bb653, without the `@[category]` attribute. Novelty is not claimed: the
+      theorem is due to Kovač and Tao, and the contribution of this entry is a checked Lean proof of the
+      formal-conjectures statement.
+  - title: "erdos266: the Kovač-Tao disproof of Stolarsky's conjecture"
+    authors:
+      - "Ben Keene"
+    id: "https://github.com/benkeene/erdos266/blob/2ebe2b590d85c2f12b003a7a038cdfa65750e216/Challenge.lean"
+    relationship: "independent"
+    note: >-
+      Formalizes another theorem of the same paper: an increasing sequence for which the sums of
+      1/(a_n + t) are rational for all admissible rational t. Its statement says nothing about the growth
+      of the sequence. Nothing from it is used here.
+  - title: "erdos-265-lean"
+    authors:
+      - "Kenta Kitamura"
+    id: "https://github.com/KitaKen1/erdos-265-lean/tree/16db9f29ad68a861552f74b8c2fe2148433c3e80"
+    relationship: "independent"
+    note: >-
+      Treats the opposite direction of the problem, an upper bound for the growth of such sequences, as
+      described in the port of that work in the Left to Solve repository (proofs/erdos-265.lean).
+      Nothing from it is used here.
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11J72"
+    - "11D68"
+
+status:
+  scope: >-
+    Proves `Erdos265.erdos_265.variants.kovac_tao`. The determination of all attainable growth rates and
+    the upper bounds for the growth are neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos265.erdos_265.variants.kovac_tao"
+      file: "LeanAportes/AhmesPair/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/AhmesPair/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.
