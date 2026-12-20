@@ -5,10 +5,12 @@ project:
   description: >-
     A dicut of a digraph is the set of arcs leaving a proper nonempty vertex set that no arc enters,
     and a dijoin is a set of arcs meeting every dicut. Proves that if every dicut of a finite digraph
-    has at least k arcs, then there are floor(k/6) pairwise disjoint dijoins, and in particular three
-    of them as soon as every dicut has 18 arcs. Both statements are copied verbatim from Google
-    DeepMind's formal-conjectures repository, where they are recorded as solved without a formal
-    proof. The proof follows the paper: a nowhere-zero 6-flow of the underlying graph splits the arcs
+    with at most one arc from any vertex to another has at least k arcs, then there are floor(k/6)
+    pairwise disjoint dijoins, and in particular three of them as soon as every dicut has 18 arcs.
+    Both statements are copied verbatim from Google DeepMind's formal-conjectures repository, where
+    they are recorded as solved without a formal proof. There an arc is an ordered pair of vertices,
+    so parallel arcs cannot occur: the paper allows them, and what is formalized is its Theorem 1 for
+    digraphs without parallel arcs. The proof follows the paper: a nowhere-zero 6-flow of the underlying graph splits the arcs
     into two classes, each with at least a sixth of every dicut, and each class is packed on one side
     of a fixed root by Lovász's argument for Edmonds' disjoint arborescences. Seymour's 6-flow
     theorem is proved here, as it is not in Mathlib. That part is not new in Lean: another proof is
