@@ -1,0 +1,117 @@
+version: "v0.4"
+
+project:
+  name: "Cycles in dense digraphs: feedback arcs and non-adjacent pairs (Chudnovsky, Seymour and Sullivan)"
+  description: >-
+    A digraph is 3-free if it has no directed cycle of length at most three. Proves that every finite
+    3-free digraph can be made acyclic by deleting at most as many arcs as there are unordered pairs
+    of distinct non-adjacent vertices; in the notation of the paper, beta(G) is at most gamma(G). The
+    statement is copied verbatim from Google DeepMind's formal-conjectures repository, where it is
+    recorded as solved without a formal proof. The proof follows the paper: counting induced
+    two-arc paths by their middle and by their end gives a vertex whose out-neighbours send few arcs
+    to the remaining vertices, the digraph is split there, and induction is applied to the two
+    parts. Acyclic orderings are represented by rank functions to the natural numbers.
+
+    Research context: the paper conjectures that half of this bound already suffices, and that
+    conjecture is not addressed here. The authors were led to the problem by the
+    Caccetta-Häggkvist conjecture on short directed cycles, and Hamburger, Haxell and Kostochka used
+    a result of the paper to improve two bounds related to it. The audience is
+    researchers in graph theory who work on short cycles and feedback arc sets in digraphs, and Lean
+    users who need a feedback arc bound for `Digraph`. For them the file gives the induction in a
+    reusable form, for an arbitrary relation and an arbitrary finite set of vertices
+    (`CyclesDense.good`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Cycles in dense digraphs"
+    authors:
+      - "Maria Chudnovsky"
+      - "Paul Seymour"
+      - "Blair D. Sullivan"
+    id: "https://doi.org/10.1007/s00493-008-2331-z"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 28 (2008), 1-18; arXiv:math/0702147. Theorem 1.1. The results of the paper on
+      special classes of digraphs, where the stronger bound gamma(G)/2 is proved, are not
+      formalized.
+  - title: "On Directed Triangles in Digraphs"
+    authors:
+      - "Peter Hamburger"
+      - "Penny Haxell"
+      - "Alexandr Kostochka"
+    id: "https://doi.org/10.37236/1020"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Electron. J. Combin. 14 (2007), N19. Uses a result of Chudnovsky, Seymour and Sullivan for two
+      bounds related to the Caccetta-Häggkvist conjecture. Nothing from it is formalized here.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/ChudnovskySeymourSullivan.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f4da7a28d1c1e446fdac72de88fb380fd80a55f0/FormalConjectures/Other/ChudnovskySeymourSullivan.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `IsThreeFree`, `IsAcyclic`, `nonEdgeCount` and `deleteArcs` and the
+      statement `chudnovsky_seymour_sullivan.variants.le_gamma` verbatim at commit f4da7a28d, without
+      the `@[category]` attribute. Novelty is not claimed: the theorem is from the 2008 paper, and
+      the contribution of this entry is a checked Lean proof of the formal-conjectures statement.
+  - title: "Left to Solve: proofs/opg-non-edges-vs-feedback-edge-sets-in-digraphs.R1.H1.lean and five more files"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/d5e4adf1fede6dec549971dde178ad8c1ce6114d/proofs/opg-non-edges-vs-feedback-edge-sets-in-digraphs.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Six files of that repository (R1.H1, R2.H1, R3.H2, R3.H3, R4.H1.R1.H1 and R4.H2) treat special
+      cases related to the conjectured bound gamma(G)/2. They were read for this entry, but not
+      compiled or reviewed. None of them contains the bound gamma(G) for every 3-free digraph.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C35"
+    - "05C38"
+
+status:
+  scope: >-
+    Proves `ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.le_gamma`. The
+    conjectured bound gamma(G)/2 is neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.le_gamma"
+      file: "LeanAportes/CyclesDense/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/CyclesDense/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statements (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved types are those of the formal-conjectures statements.

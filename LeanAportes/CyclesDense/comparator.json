@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.CyclesDense.Challenge",
+  "solution_module": "LeanAportes.CyclesDense.Solution",
+  "theorem_names": [
+    "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.le_gamma"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
