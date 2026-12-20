@@ -38,7 +38,7 @@ sources:
       - "David G. Glynn"
     id: "https://doi.org/10.1137/090773751"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "independently-proves"
     author_endorsement: "n/a"
     note: >-
       SIAM J. Discrete Math. 24 (2010), 394-399. The paper where the result was proved. The proof

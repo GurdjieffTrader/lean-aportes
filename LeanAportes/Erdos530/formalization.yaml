@@ -42,7 +42,7 @@ sources:
       - "E. Szemerédi"
     id: "https://doi.org/10.1007/BF01895954"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "independently-proves"
     author_endorsement: "n/a"
     note: >-
       Acta Math. Acad. Sci. Hungar. 26 (1975), 113-121. The paper where the lower bound of order
