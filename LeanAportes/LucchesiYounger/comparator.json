@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.LucchesiYounger.Challenge",
+  "solution_module": "LeanAportes.LucchesiYounger.Solution",
+  "theorem_names": [
+    "WoodallConjecture.woodall_conjecture.variants.lucchesi_younger"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,124 @@
+version: "v0.4"
+
+project:
+  name: "The Lucchesi-Younger theorem: dijoins and disjoint directed cuts"
+  description: >-
+    A directed cut of a digraph is the set of arcs leaving a nonempty proper set of vertices that no
+    arc enters, and a dijoin is a set of arcs that meets every directed cut. Proves the theorem of
+    Lucchesi and Younger in its hard direction: if every dijoin of a finite digraph has at least k
+    arcs, then there are k directed cuts with pairwise disjoint arc sets. The statement is copied
+    verbatim from Google DeepMind's formal-conjectures repository, where it is recorded as solved
+    without a formal proof. The proof follows the plan of Lovász's short proof, an induction that
+    contracts an arc and combines two families of directed cuts. The step that extracts half of the
+    combined family is done by uncrossing it and giving signs to its members that add up to -1, 0 or
+    1 on the cuts that contain any given arc.
+
+    Research context: the theorem is the min-max relation for contracting a digraph to a strongly
+    connected one with as few arcs as possible. The submodular flows of Edmonds and Giles generalize
+    it. Woodall's conjecture, which exchanges the roles of directed cuts and
+    dijoins, is not addressed here. The audience is
+    researchers in combinatorial optimization and Lean users who need uncrossing for families of
+    directed cuts. For them the file states the theorem for an arbitrary relation that restricts the
+    shores and an arbitrary set of counted arcs (`LucchesiYounger.ly`), and the halving step for
+    arbitrary capacities (`LucchesiYounger.halve`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A Minimax Theorem for Directed Graphs"
+    authors:
+      - "C. L. Lucchesi"
+      - "D. H. Younger"
+    id: "https://doi.org/10.1112/jlms/s2-17.3.369"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      J. London Math. Soc. (2) 17 (1978), 369-374. Proves the theorem of this paper. The proof does
+      not follow the one of the paper, whose text was not consulted.
+  - title: "On two minimax theorems in graph"
+    authors:
+      - "L. Lovász"
+    id: "https://doi.org/10.1016/0095-8956(76)90049-6"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. B 21 (1976), 96-103. The plan of the proof (contraction of an arc, a
+      maximal set of arcs that may be used twice, and half of a cross-free family of 2k + 1 directed
+      cuts) is Lovász's, known here through later expositions. The paper itself was not consulted.
+      The signs that halve the family were written for this entry.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/WoodallConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/738549022acb5eec82dd056bd0a4deb02ea8d4b8/FormalConjectures/Other/WoodallConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `IsDicutShore`, `outArcs` and `IsDijoin` and the statement
+      `woodall_conjecture.variants.lucchesi_younger` verbatim at commit 738549022, without the
+      `@[category]` attribute. Novelty is not claimed: the theorem is from 1978, and the contribution
+      of this entry is a checked Lean proof of the formal-conjectures statement.
+  - title: "Formal Papers: PaperLib/Combinatorics/Digraph/Dicut.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/642cfe616ff9cac7357068d0bb3f4043ef4a7be6/PaperLib/Combinatorics/Digraph/Dicut.lean"
+    relationship: "independent"
+    note: >-
+      A library file with definitions of directed cuts and dijoin packings, closure of the shores
+      under union and intersection, and the statement of Woodall's conjecture. It does not contain the
+      Lucchesi-Younger theorem. Nothing from it is used here.
+  - title: "lean-aportes: LeanAportes/DijoinsSix and LeanAportes/EdmondsGiles"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/blob/a9f2a2503ddb76c0ebfaeca35fe0a73b2897704d/LeanAportes/DijoinsSix/Solution.lean"
+    relationship: "other"
+    note: >-
+      Two entries by the same author on the same formal-conjectures file: packing of k/6 disjoint
+      dijoins, and the counterexample to the conjecture of Edmonds and Giles. The proofs are
+      independent of this one.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C70"
+    - "90C27"
+
+status:
+  scope: >-
+    Proves `WoodallConjecture.woodall_conjecture.variants.lucchesi_younger`. The easy inequality
+    (disjoint directed cuts need different arcs of a dijoin) is not stated. Woodall's conjecture is
+    neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WoodallConjecture.woodall_conjecture.variants.lucchesi_younger"
+      file: "LeanAportes/LucchesiYounger/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/LucchesiYounger/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statements (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved types are those of the formal-conjectures statements.
