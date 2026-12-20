@@ -1,0 +1,126 @@
+version: "v0.4"
+
+project:
+  name: "Every 7-connected line graph is Hamiltonian (Zhan)"
+  description: >-
+    The line graph of a graph G has the edges of G as vertices, and two of them are adjacent when they
+    share an endpoint. Proves Zhan's theorem: if G is a finite simple graph and its line graph is
+    7-connected, then the line graph has a Hamiltonian cycle. The statement is copied verbatim from
+    Google DeepMind's formal-conjectures repository, where it is recorded as solved without a formal
+    proof. The proof looks for a closed trail of G that meets every edge. It works on the set W of
+    vertices of degree at least 4. Counting the edges in the cuts of G shows that every partition of W
+    into m parts is crossed by at least 2m members of the family formed by the edges inside W and the
+    neighbourhoods of the vertices outside W. A packing theorem for that family then gives a connected
+    choice of pairs with even degrees, which is turned into the closed trail.
+
+    Research context: this is a solved case of Thomassen's conjecture, which asks the same for
+    4-connected line graphs and is open. Kaiser and Vrána proved it for 5-connected line graphs of
+    minimum degree at least 6, and neither of those statements is addressed here. The audience is
+    researchers in graph theory and Lean users who work with Hamiltonian cycles or with packings of
+    spanning trees. For them the file proves the partition condition for an even connected choice of
+    pairs (`ZhanLineGraph.exists_even_connected`) and the easy half of the theorem of Harary and
+    Nash-Williams (`ZhanLineGraph.hamiltonian_of_trail`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On hamiltonian line graphs and connectivity"
+    authors:
+      - "Siming Zhan"
+    id: "https://doi.org/10.1016/0012-365X(91)90401-M"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Discrete Math. 89 (1991), 89-95. Proves the theorem of this paper. The text of the paper was not
+      consulted, and the proof given here may differ from it.
+  - title: "On Eulerian and Hamiltonian graphs and line graphs"
+    authors:
+      - "Frank Harary"
+      - "C. St. J. A. Nash-Williams"
+    id: "https://doi.org/10.4153/CMB-1965-051-3"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Canad. Math. Bull. 8 (1965), 701-709. Source of the link between closed trails that meet every
+      edge and Hamiltonian cycles of the line graph. Only that direction is proved here. The paper
+      itself was not consulted.
+  - title: "Edge-disjoint spanning trees of finite graphs"
+    authors:
+      - "C. St. J. A. Nash-Williams"
+    id: "https://doi.org/10.1112/jlms/s1-36.1.445"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      J. London Math. Soc. 36 (1961), 445-450. The packing lemma of this entry is a version for
+      families of finite sets of the partition condition for two disjoint spanning trees, proved by
+      exchanges of vectors over the field with two elements. The paper itself was not consulted.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/ThomassenLineGraphConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/Other/ThomassenLineGraphConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definition `SimpleGraph.IsKConnected` and the statement
+      `thomassen_line_graph_conjecture.variants.seven_connected` verbatim at commit eba4bb653, without
+      the `@[category]` attribute. Novelty is not claimed: the theorem is from 1991, and the
+      contribution of this entry is a checked Lean proof of the formal-conjectures statement.
+  - title: "Left to Solve: opg-hamiltonian-cycles-in-line-graphs.R1.H1.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/e3c95a0259ce1b72a42d5b68696d5f46aeeaadec/proofs/opg-hamiltonian-cycles-in-line-graphs.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Proves that a closed trail that meets every edge gives a Hamiltonian cycle of the line graph, an
+      auxiliary step of this entry. It does not contain the theorem on 7-connected line graphs.
+      Nothing from it is used here.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C45"
+    - "05C40"
+    - "05C76"
+
+status:
+  scope: >-
+    Proves `ThomassenLineGraphConjecture.thomassen_line_graph_conjecture.variants.seven_connected`.
+    Thomassen's conjecture, the Matthews-Sumner conjecture and the theorem of Kaiser and Vrána are
+    neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ThomassenLineGraphConjecture.thomassen_line_graph_conjecture.variants.seven_connected"
+      file: "LeanAportes/ZhanLineGraph/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/ZhanLineGraph/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.

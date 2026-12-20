@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.ZhanLineGraph.Challenge",
+  "solution_module": "LeanAportes.ZhanLineGraph.Solution",
+  "theorem_names": [
+    "ThomassenLineGraphConjecture.thomassen_line_graph_conjecture.variants.seven_connected"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
