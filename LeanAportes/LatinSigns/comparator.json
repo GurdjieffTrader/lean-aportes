@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.LatinSigns.Challenge",
+  "solution_module": "LeanAportes.LatinSigns.Solution",
+  "theorem_names": [
+    "EvenOddLatinSquares.alon_tarsi.variants.square_root_cancellation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,133 @@
+version: "v0.4"
+
+project:
+  name: "Square-root cancellation for the signs of Latin squares (Alpoge)"
+  description: >-
+    The sign of a Latin square is the product of the signs of its rows and columns, read as
+    permutations. Proves Alpoge's theorem: for every positive real number c, if n is large, the numbers
+    of even and odd Latin squares of order n differ by at most L(n)^(1/2 + c), where L(n) is the number
+    of all Latin squares of order n. The statement is copied verbatim from Google DeepMind's
+    formal-conjectures repository, where it is recorded as solved without a formal proof. The proof has
+    two halves. First, up to sign, the difference is the average over all n x n matrices with entries 1
+    and -1 of the n-th power of the determinant times the product of the entries, and Hadamard's
+    inequality bounds it by n^(n^2/2). Second, L(n) is at least (n/e^2)^(n^2), because the permanent of
+    a doubly stochastic matrix of order n is at least e^(-n). That weak form of van der Waerden's
+    conjecture is proved with the capacity of stable polynomials, after Gurvits.
+
+    Research context: the conjecture of Alon and Tarsi says that the two numbers differ for every
+    positive even n. It is open and is not addressed here. This theorem says that the difference, zero
+    or not, is small next to the number of squares. The audience is researchers in combinatorics who
+    work on Latin squares, and Lean users who need lower bounds for permanents. For them the file
+    states the bound on the difference for every n (`LatinSigns.abs_signed_le`), the lower bound for
+    permanents (`LatinSigns.permanent_ge`) and the capacity inequality for stable homogeneous
+    polynomials (`LatinSigns.coeff_ge`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Square-root cancellation for the signs of Latin squares"
+    authors:
+      - "Levent Alpoge"
+    id: "https://doi.org/10.1007/s00493-015-3373-7"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 37 (2017), 137-142, arXiv:1412.7574. Proves the theorem of this entry with integrals
+      over SU(n). Only the abstract was consulted. The average over matrices with entries 1 and -1
+      used here was written for this entry.
+  - title: "Van der Waerden/Schrijver-Valiant like Conjectures and Stable (aka Hyperbolic) Homogeneous Polynomials: One Theorem for all"
+    authors:
+      - "Leonid Gurvits"
+    id: "https://doi.org/10.37236/790"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Electron. J. Combin. 15 (2008), R66. Source of the induction on the capacity of a stable
+      polynomial, known here through later expositions. Only the factor e per variable is proved, which
+      gives e^(-n) in place of the sharp bound n!/n^n. The paper itself was not consulted.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/EvenOddLatinSquares.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/Other/EvenOddLatinSquares.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions of the signs and of the two counts, and the statement
+      `alon_tarsi.variants.square_root_cancellation`, verbatim at commit eba4bb653, without the
+      `@[category]` attribute. The structure `LatinSquare` comes from
+      FormalConjecturesForMathlib/Combinatorics/LatinSquare.lean at the same commit. Novelty is not
+      claimed: the theorem is from 2017, and the contribution of this entry is a checked Lean proof of
+      the formal-conjectures statement.
+  - title: "Left to Solve: opg-even-vs-odd-latin-squares.R1.H1.lean and R1.H2.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/1ace010df6fc0a8c419ae94b7b54ed31d7cfbd28/proofs/opg-even-vs-odd-latin-squares.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Two files on the Alon-Tarsi conjecture, for the orders p + 1 (Drisko) and p - 1 (Glynn) with p an
+      odd prime. They do not contain the bound of this entry. Nothing from them is used here.
+  - title: "FormalBook: FormalBook/Chapter_24.lean"
+    id: "https://github.com/mo271/FormalBook/blob/4e276c1f93ff74fa6e35b9da2295be12c5ecd9c8/FormalBook/Chapter_24.lean"
+    relationship: "independent"
+    note: >-
+      Proves van der Waerden's conjecture with the sharp constant n!/n^n and its equality case, which is
+      stronger than the bound for permanents in this entry. Nothing from it is used here.
+  - title: "RealRooted: RealRooted/Gurvits/Capacity.lean"
+    id: "https://github.com/PerAlexandersson/RealRooted/blob/f524e7aa21395b76da00248183d14a9b5ef2f50d/RealRooted/Gurvits/Capacity.lean"
+    relationship: "independent"
+    note: >-
+      Lemmas on the capacity of polynomials in the manner of Gurvits. Nothing from it is used here.
+  - title: "lean-aportes: LeanAportes/RotaGlynn"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/blob/c9cf1509b7949a1b38cd7e725f3fb496a75573af/LeanAportes/RotaGlynn/Solution.lean"
+    relationship: "other"
+    note: >-
+      An entry by the same author on Rota's basis conjecture, which uses that the two numbers differ for
+      order p - 1. The relation between the signs of rows, columns and symbols is proved in both.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B15"
+    - "15A15"
+    - "05A16"
+
+status:
+  scope: >-
+    Proves `EvenOddLatinSquares.alon_tarsi.variants.square_root_cancellation`. The Alon-Tarsi
+    conjecture and its known cases are neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "EvenOddLatinSquares.alon_tarsi.variants.square_root_cancellation"
+      file: "LeanAportes/LatinSigns/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/LatinSigns/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.
