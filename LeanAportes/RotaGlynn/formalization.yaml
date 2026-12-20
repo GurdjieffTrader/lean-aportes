@@ -89,6 +89,15 @@ related_formalizations:
     note: >-
       Studies which congruences can prove the Alon-Tarsi conjecture. It does not state Rota's basis
       conjecture.
+  - title: "Left to Solve: opg-even-vs-odd-latin-squares.R1.H2.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/1ace010df6fc0a8c419ae94b7b54ed31d7cfbd28/proofs/opg-even-vs-odd-latin-squares.R1.H2.lean"
+    relationship: "independent"
+    note: >-
+      Proves Glynn's theorem on the Alon-Tarsi conjecture for order p - 1, in terms of the numbers of
+      even and odd reduced Latin squares. That theorem is the main ingredient of this entry, where it
+      appears as `RotaGlynn.L_ne`, and both proofs use Glynn's computation modulo p. The file does not
+      state Rota's basis conjecture. Only its statement and outline were read, it was not compiled for
+      this entry, and nothing from it is used here.
 
 classification:
   arxiv:
