@@ -1,0 +1,122 @@
+version: "v0.4"
+
+project:
+  name: "Two orbits of Aut(F2) on the normal subgroups with quotient A5 (Neumann and Neumann)"
+  description: >-
+    Wiegold's conjecture says that for n at least 3 the automorphism group of the free group of rank n
+    acts transitively on the normal subgroups whose quotient is a given finite simple group. Proves
+    that the statement fails for n = 2 and the alternating group A5, a result of B. H. Neumann and
+    H. Neumann: there are two normal subgroups of the free group of rank two with quotient A5 that no
+    automorphism carries to each other. The statement is copied verbatim from Google DeepMind's
+    formal-conjectures repository, where it is recorded as solved without a formal proof. The proof
+    uses a theorem of Nielsen, also proved here: if x and y generate the free group of rank two, then
+    their commutator is conjugate to the commutator of the generators or to its inverse. Two pairs of
+    generators of A5 whose commutators have orders 3 and 5 give the two subgroups.
+
+    Research context: the conjecture is Problem 21.81 of the Kourovka Notebook, proposed by
+    A. Lubotzky and due to J. Wiegold. It is open for n at least 3 and is not addressed here; this
+    entry shows that the bound on n cannot be lowered to 2. The audience is researchers in
+    combinatorial group theory and Lean users who work with generating pairs of free groups. For them
+    the file proves Nielsen's theorem (`NielsenRankTwo.commutator_equiv`) and the bound on
+    cancellation in products of a minimal pair that gives it (`NielsenRankTwo.chain`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Zwei Klassen charakteristischer Untergruppen und ihre Faktorgruppen"
+    authors:
+      - "Bernhard H. Neumann"
+      - "Hanna Neumann"
+    id: "https://doi.org/10.1002/mana.19500040112"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Math. Nachr. 4 (1951), 106-125. Source of the counterexample, as cited by formal-conjectures.
+      The text of the paper was not consulted, and the two pairs of generators used here were found by
+      computation for this entry.
+  - title: "Die Isomorphismen der allgemeinen, unendlichen Gruppe mit zwei Erzeugenden"
+    authors:
+      - "J. Nielsen"
+    id: "https://doi.org/10.1007/BF01457113"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Math. Ann. 78 (1917), 385-397. Source of the theorem on the commutator of a generating pair. The
+      proof here takes a pair of minimal total length, in the manner of Nielsen reduction. The paper
+      itself was not consulted.
+  - title: "Finite simple characteristic quotients of the free group of rank 2"
+    authors:
+      - "William Y. Chen"
+      - "Alexander Lubotzky"
+      - "Pham Huu Tiep"
+    id: "https://arxiv.org/abs/2308.14302"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Recalls the result of Neumann and Neumann and the role of the commutator as an invariant in rank
+      two. Consulted for context.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Kourovka/21_81.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/Kourovka/21_81.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definition `NormalSubgroupsWithQuotient` and the statement
+      `kourovka_21_81.variants.rank_two` verbatim at commit eba4bb653, without the `@[category]`
+      attribute. Novelty is not claimed: the result is from 1951, and the contribution of this entry is
+      a checked Lean proof of the formal-conjectures statement.
+
+classification:
+  arxiv:
+    - "math.GR"
+  msc2020:
+    - "20E05"
+    - "20F28"
+    - "20D06"
+
+status:
+  scope: >-
+    Proves `Kourovka.«21.81».kourovka_21_81.variants.rank_two`. The comparator lists the same
+    statement as `Kourovka.kourovka_21_81_variants_rank_two`, a name without quoted components; both
+    are in the file, with the same proof. The statement gives two subgroups in different orbits; that
+    there are exactly two orbits is not proved. Wiegold's conjecture for n at least 3 is neither stated
+    nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Kourovka.kourovka_21_81_variants_rank_two"
+      file: "LeanAportes/NielsenRankTwo/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/NielsenRankTwo/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.

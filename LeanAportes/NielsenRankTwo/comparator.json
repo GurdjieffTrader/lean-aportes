@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.NielsenRankTwo.Challenge",
+  "solution_module": "LeanAportes.NielsenRankTwo.Solution",
+  "theorem_names": [
+    "Kourovka.kourovka_21_81_variants_rank_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
