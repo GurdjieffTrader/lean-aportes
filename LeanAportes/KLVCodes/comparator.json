@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.KLVCodes.Challenge",
+  "solution_module": "LeanAportes.KLVCodes.Solution",
+  "theorem_names": [
+    "OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

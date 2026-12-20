@@ -1,0 +1,141 @@
+version: "v0.4"
+
+project:
+  name: "Quantum codes for arbitrary error models (Knill, Laflamme and Viola)"
+  description: >-
+    Let E be a linear space of operators on the n-dimensional complex Hilbert space, of dimension e
+    and containing the identity. Proves that some subspace C of dimension at least
+    n / (e^2 (e^2 + 1)) satisfies the Knill-Laflamme condition for E: for all A, B in E the
+    compression of A* B to C is a scalar. The statement is copied verbatim from Google DeepMind's
+    formal-conjectures repository, where the result is recorded as solved without a formal proof.
+    The proof follows the idea of the paper. A greedy choice gives vectors whose images under the
+    error operators are mutually orthogonal, and Tverberg's theorem, applied to the points given by
+    the matrix elements of the products A* B, groups them into code basis vectors with equal
+    expectation values. Tverberg's theorem is proved here from the colourful Caratheodory theorem
+    with Sarkaria's tensor argument, as it is not in Mathlib. That part is not new in Lean: other
+    proofs are listed below, and none of their code is used.
+
+    Research context: the theorem guarantees a code for every error model of bounded dimension,
+    with no assumption on the structure of the errors such as independence between qubits. Problem
+    14 of the list of open quantum problems asks for the error models where this guarantee is far
+    from or close to optimal. The audience is researchers in quantum error correction and in
+    noiseless subsystems, and Lean users who need the Knill-Laflamme condition for general operator
+    spaces. For them the formal proof gives the orthogonal images lemma
+    (`KLVCodes.exists_orthogonal_images`) and the existence theorem
+    (`KLVCodes.lower_bound`) as separate statements.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Theory of Quantum Error Correction for General Noise"
+    authors:
+      - "Emanuel Knill"
+      - "Raymond Laflamme"
+      - "Lorenza Viola"
+    id: "https://doi.org/10.1103/PhysRevLett.84.2525"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Phys. Rev. Lett. 84 (2000), no. 11, 2525-2528; arXiv:quant-ph/9908066. The existence theorem
+      for codes correcting a given error model, cited as Theorem 4 in formal-conjectures.
+  - title: "A Generalization of Radon's Theorem"
+    authors:
+      - "H. Tverberg"
+    id: "https://doi.org/10.1112/jlms/s1-41.1.123"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      J. London Math. Soc. 41 (1966), 123-128. The partition theorem used to equalise the
+      expectation values.
+  - title: "Tverberg's theorem via number fields"
+    authors:
+      - "K. S. Sarkaria"
+    id: "https://doi.org/10.1007/BF02808223"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Israel J. Math. 79 (1992), 317-320. Source of the tensor argument that derives Tverberg's
+      theorem from the colourful Caratheodory theorem.
+  - title: "A generalization of Carathéodory's theorem"
+    authors:
+      - "Imre Bárány"
+    id: "https://doi.org/10.1016/0012-365X(82)90115-7"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Discrete Math. 40 (1982), 141-152. The colourful Caratheodory theorem.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/OpenQuantumProblems/14.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/30829e0ab3611a81fb9afb810cbdc73e812d78f6/FormalConjectures/OpenQuantumProblems/14.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions and the statement
+      `OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem` verbatim at commit
+      30829e0ab, without the `@[category]` attribute. Novelty is not claimed: the theorem is from
+      2000, and the contribution of this entry is a checked Lean proof of the formal-conjectures
+      statement.
+  - title: "formal-papers: PaperLib/Geometry/Convex/Tverberg.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Geometry/Convex/Tverberg.lean"
+    relationship: "independent"
+    note: >-
+      Contains Tverberg's theorem and the colourful Caratheodory theorem. No code was taken from it.
+  - title: "atlas-lean: library/MathlibExt/Geometry/Convex/Tverberg.lean"
+    id: "https://github.com/facebookresearch/atlas-lean/blob/830f29dacd4d686874bb7f1b977636cc1fb3fa63/library/MathlibExt/Geometry/Convex/Tverberg.lean"
+    relationship: "independent"
+    note: >-
+      Another proof of Tverberg's theorem. No code was taken from it.
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "math.CO"
+  msc2020:
+    - "81P73"
+    - "52A35"
+
+status:
+  scope: >-
+    Proves `OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem`. No `decide`
+    over large instances and no `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem"
+      file: "LeanAportes/KLVCodes/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/KLVCodes/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
