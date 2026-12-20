@@ -1,0 +1,139 @@
+version: "v0.4"
+
+project:
+  name: "Small products of 1 - z^a on the unit circle (Belov and Konyagin)"
+  description: >-
+    Erdős and Szekeres asked how small the maximum of |(1 - z^a_1)...(1 - z^a_n)| on the unit circle can
+    be when the a_i are positive integers, with repetitions allowed. Let f(n) be the least possible
+    maximum. Proves the bound log f(n) = O((log n)^4) of Belov and Konyagin, and the earlier bound
+    log f(n) = O(n^(1/3) (log n)^(4/3)) of Odlyzko, which follows from it. Both statements are copied
+    verbatim from Google DeepMind's formal-conjectures repository, where they are recorded as solved
+    without a formal proof. The proof has two parts. Schwarz's lemma turns a lower bound -c for the sum
+    of the cosines cos(a_i t) into the bound 1 + 2c log(a_1 + ... + a_n + 1) for the logarithm of the
+    product. Exponents with c = O((log n)^3) are then found by a random choice of intervals [1, l] at
+    the scales 1, 2, 4, 8 and so on, compared with the Fejér kernels that are their means.
+
+    Research context: Erdős problem 256 asks whether log f(n) grows at least like a power of n. The
+    bound of Belov and Konyagin shows that it does not. The true size of f(n) is open, and the constants
+    here are not optimized. The audience is researchers in harmonic analysis and number theory who work
+    on cosine sums with integer coefficients. For them the file also states the passage from cosine sums
+    to products (`BelovKonyagin.prod_norm_le`) and the existence of n positive integers whose cosine sum
+    is at least -C (log n)^3 (`BelovKonyagin.free_term`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "An estimate of the constant term of a nonnegative trigonometric polynomial with integer coefficients"
+    authors:
+      - "A. S. Belov"
+      - "S. V. Konyagin"
+    id: "https://doi.org/10.1007/BF02308695"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Math. Notes 59 (1996), 451-453, translated from Mat. Zametki 59 (1996), 627-629. The source that
+      formal-conjectures cites for the first statement. The paper itself was not consulted: the proof
+      here was written independently and may differ from the original one.
+  - title: "Minima of cosine sums and maxima of polynomials on the unit circle"
+    authors:
+      - "A. M. Odlyzko"
+    id: "https://doi.org/10.1112/jlms/s2-26.3.412"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      J. London Math. Soc. (2) 26 (1982), 412-420. The source that formal-conjectures cites for the
+      second statement. The paper was not consulted: here the statement is deduced from the stronger
+      bound of Belov and Konyagin.
+  - title: "Erdős problem 256"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/256"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      The web page of the problem, cited by formal-conjectures.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/256.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/256.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `supNorm` and `f` and the statements `erdos_256.variants.belov_konyagin` and
+      `erdos_256.variants.odlyzko` verbatim at commit eba4bb653, without the `@[category]` attributes.
+      Novelty is not claimed: the theorems are due to Belov and Konyagin and to Odlyzko, and the
+      contribution of this entry is a checked Lean proof of the formal-conjectures statements.
+  - title: "Left to Solve: erdos-256.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/1ace010df6fc0a8c419ae94b7b54ed31d7cfbd28/proofs/erdos-256.lean"
+    relationship: "independent"
+    note: >-
+      Answers the question of the problem in the negative: for every c > 0, log f(n) is below any constant
+      multiple of n^c along a sequence of values of n. It uses a deterministic choice of the exponents
+      and a Poisson kernel. The bounds for all large n proved here are not stated there. That file was
+      read before this proof was written, which also goes from cosine sums to products, by another
+      argument. No code from it is used here, and it was not compiled for this entry.
+  - title: "formal-conjectures-proofs: ErdosProblems/Erdos256"
+    id: "https://github.com/shaivsaga/formal-conjectures-proofs/blob/442ec5f27e219eab8c67ec065e629d26c4c5089b/proofs/ErdosProblems/Erdos256/Solution.lean"
+    relationship: "independent"
+    note: >-
+      Proves the bound O((n log n)^(1/2)) for the analogue of log f(n) with distinct exponents, and with it
+      the bound of Bourgain and Chang. Its statement and parts of its proof were read. Nothing from it
+      is used here.
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.NT"
+  msc2020:
+    - "42A05"
+    - "11C08"
+    - "30C10"
+
+status:
+  scope: >-
+    Proves `Erdos256.erdos_256.variants.belov_konyagin` and `Erdos256.erdos_256.variants.odlyzko`. Lower
+    bounds for f(n) and the analogue with distinct exponents are neither stated nor proved. No
+    `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos256.erdos_256.variants.belov_konyagin"
+      file: "LeanAportes/BelovKonyagin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/BelovKonyagin/comparator.json"
+    - declaration: "Erdos256.erdos_256.variants.odlyzko"
+      file: "LeanAportes/BelovKonyagin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/BelovKonyagin/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statements (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved types are those of the formal-conjectures statements.

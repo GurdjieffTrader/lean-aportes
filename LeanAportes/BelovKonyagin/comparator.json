@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LeanAportes.BelovKonyagin.Challenge",
+  "solution_module": "LeanAportes.BelovKonyagin.Solution",
+  "theorem_names": [
+    "Erdos256.erdos_256.variants.belov_konyagin",
+    "Erdos256.erdos_256.variants.odlyzko"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
