@@ -73,6 +73,13 @@ related_formalizations:
       `kourovka_21_81.variants.rank_two` verbatim at commit eba4bb653, without the `@[category]`
       attribute. Novelty is not claimed: the result is from 1951, and the contribution of this entry is
       a checked Lean proof of the formal-conjectures statement.
+  - title: "Formal Papers: PaperLib/Dynamics/Surface/RankTwoAut.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Dynamics/Surface/RankTwoAut.lean"
+    relationship: "independent"
+    note: >-
+      Contains an earlier Lean proof of Nielsen's theorem on the commutator for special automorphisms of
+      the free group of rank two (`FreeGroup.exists_conj_cornerWordTwo`). The counterexample for A5 was
+      not found there. Nothing from it is used here.
 
 classification:
   arxiv:

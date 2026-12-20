@@ -77,6 +77,14 @@ related_formalizations:
       Two entries by the same author on the same formal-conjectures file: packing of k/6 disjoint
       dijoins, and the counterexample to the conjecture of Edmonds and Giles. The proofs are
       independent of this one.
+  - title: "multiagent-comparator-jones: topology/ArborescentTopology/LucchesiYounger.lean"
+    id: "https://github.com/fuglede/multiagent-comparator-jones/blob/2cce3ddebb1c33992ab12aab68471c1d27efd107/topology/ArborescentTopology/LucchesiYounger.lean"
+    relationship: "independent"
+    note: >-
+      An earlier Lean proof of the Lucchesi-Younger theorem, `Digraph.lucchesi_younger`, published
+      before this entry. It gives both directions of the min-max relation and allows a set of arcs that
+      may not be used, so it is more general than the statement proved here. It was not compiled for
+      this entry, and nothing from it is used here.
 
 classification:
   arxiv:
