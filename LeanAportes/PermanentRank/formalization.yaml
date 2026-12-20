@@ -1,0 +1,129 @@
+version: "v0.4"
+
+project:
+  name: "The permanent rank of a matrix (Yu)"
+  description: >-
+    The permanent rank of a matrix is the size of its largest square submatrix with nonzero
+    permanent. Proves two theorems of Yu over an arbitrary field: a nonsingular n by n matrix has
+    permanent rank at least n/2, and for nonsingular n by n matrices A and B the n by 2n matrix [A B]
+    has permanent rank at least 3n/4. The statements are copied verbatim from Google DeepMind's
+    formal-conjectures repository, where they are recorded as solved without a formal proof. The
+    proof is the exchange argument of the paper, stated once (`PermanentRank.extend`): a submatrix
+    with nonzero permanent that is smaller than the number of independent columns outside it can be
+    enlarged by one row and one of those columns.
+
+    Research context: Kahn conjectured that [A A] has permanent rank n for every nonsingular A,
+    which implies the Alon-Jaeger-Tarsi conjecture on nowhere-zero points of linear maps. Over the
+    field with three elements, the same statement for [A B] is a conjecture of Alon, Linial and
+    Meshulam, related to additive bases of vector spaces. None of these conjectures is addressed
+    here. The audience is researchers who use
+    permanents in combinatorics and Lean users who need to extend a submatrix with nonzero permanent.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The Permanent Rank of a Matrix"
+    authors:
+      - "Yang Yu"
+    id: "https://doi.org/10.1006/jcta.1998.2904"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. A 85 (1999), 237-242. Theorems 1.3 and 2.3 in the numbering of the
+      preprint, DIMACS Technical Report 98-42. The preprint assumes characteristic different from 2;
+      the proof here does not need that assumption. The other results of the paper are not formalized.
+  - title: "A nowhere-zero point in linear mappings"
+    authors:
+      - "Noga Alon"
+      - "Michael Tarsi"
+    id: "https://doi.org/10.1007/BF02125351"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 9 (1989), 393-395. Origin of the conjecture that motivates the permanent rank.
+      Nothing from it is formalized here.
+  - title: "Additive bases of vector spaces over prime fields"
+    authors:
+      - "Noga Alon"
+      - "Nathan Linial"
+      - "Roy Meshulam"
+    id: "https://doi.org/10.1016/0097-3165(91)90045-I"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. A 57 (1991), 203-210. Cited by formal-conjectures for the conjecture on
+      [A B] over the field with three elements. Nothing from it is formalized here.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/KahnPermanentConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/cadec7f0d6c642a1f53ac59231f04a944b3e7fd8/FormalConjectures/Other/KahnPermanentConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statements `kahn_permanent_conjecture.variants.half` and
+      `kahn_permanent_conjecture.variants.three_quarters` verbatim at commit cadec7f0d, without the
+      `@[category]` attribute. Novelty is not claimed: the theorems are from the 1999 paper, and the
+      contribution of this entry is a checked Lean proof of the formal-conjectures statements.
+  - title: "Left to Solve: proofs/opg-the-permanent-conjecture.R2.H1.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/d5e4adf1fede6dec549971dde178ad8c1ce6114d/proofs/opg-the-permanent-conjecture.R2.H1.lean"
+    relationship: "independent"
+    note: >-
+      Treats a conditional case of Kahn's conjecture. It was read for this entry, but not compiled or
+      reviewed. It does not contain the bounds n/2 and 3n/4 proved here.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "15A15"
+    - "15A03"
+    - "05B20"
+
+status:
+  scope: >-
+    Proves `KahnPermanentConjecture.kahn_permanent_conjecture.variants.half` and
+    `KahnPermanentConjecture.kahn_permanent_conjecture.variants.three_quarters`. Kahn's conjecture
+    is neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "KahnPermanentConjecture.kahn_permanent_conjecture.variants.half"
+      file: "LeanAportes/PermanentRank/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/PermanentRank/comparator.json"
+    - declaration: "KahnPermanentConjecture.kahn_permanent_conjecture.variants.three_quarters"
+      file: "LeanAportes/PermanentRank/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/PermanentRank/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statements (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved types are those of the formal-conjectures statements.

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LeanAportes.PermanentRank.Challenge",
+  "solution_module": "LeanAportes.PermanentRank.Solution",
+  "theorem_names": [
+    "KahnPermanentConjecture.kahn_permanent_conjecture.variants.half",
+    "KahnPermanentConjecture.kahn_permanent_conjecture.variants.three_quarters"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
