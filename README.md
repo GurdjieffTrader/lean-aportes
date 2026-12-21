@@ -303,6 +303,37 @@ the crossing lemma and the semialgebraic dimension of TauCeti.
 
 Axioms: `propext`, `Classical.choice` and `Quot.sound`.
 
+## Chudnovsky, Seymour and Sullivan: dense digraphs covered by two cliques
+
+`LeanAportes/TwoCliques/` proves `chudnovsky_seymour_sullivan.variants.two_cliques` from
+`FormalConjectures/Other/ChudnovskySeymourSullivan.lean`: a finite digraph without directed cycles of
+length at most three whose vertex set is the union of two cliques becomes acyclic after deleting at
+most γ/2 arcs, where γ is the number of pairs of distinct vertices joined by no arc.
+
+- `Challenge.lean`: the definitions and the statement, copied verbatim from formal-conjectures at
+  commit `f4da7a28d` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the proof. An acyclic order that merges the two cliques is a set of pairs closed
+  upwards in both variables. The arcs between the cliques give a set U closed upwards in the first
+  variable and a set W closed upwards in the second one, and every pair in which they differ is
+  non-adjacent. Projecting the indicator of W onto the cone of functions monotone in the first
+  variable keeps monotonicity in the second one; the obtuse angle inequality for this projection and
+  for the symmetric one bounds the cost of one of the two by half the size of the symmetric
+  difference, and some superlevel set does at least as well.
+- `TwoCliques.exists_cross_arcs` is the full Theorem 3.1 of the paper, in which all the deleted arcs
+  join the two cliques. `TwoCliques.exists_grid_set` is the step about U and W, without digraphs.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: M. Chudnovsky, P. Seymour and B. Sullivan, *Cycles in dense digraphs*,
+Combinatorica 28 (2008), 1-18, [arXiv:math/0702147](https://arxiv.org/abs/math/0702147), Theorem 3.1.
+The proof in the paper is different: it uses König's theorem and an inequality related to the four
+functions theorem.
+
+The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed
+by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the Lean
+kernel and on Comparator.
+
 ## Build
 
 ```bash

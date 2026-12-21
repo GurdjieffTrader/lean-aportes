@@ -1,0 +1,122 @@
+version: "v0.4"
+
+project:
+  name: "Cycles in dense digraphs: the two cliques theorem of Chudnovsky, Seymour and Sullivan"
+  description: >-
+    A digraph is 3-free if it has no directed cycle of length at most three. Proves that a finite
+    3-free digraph whose vertex set is the union of two cliques (sets in which every two distinct
+    vertices are joined by an arc) can be made acyclic by deleting at most gamma(G)/2 arcs, where
+    gamma(G) is the number of unordered pairs of distinct vertices joined by no arc. The statement is
+    copied verbatim from Google DeepMind's formal-conjectures repository, where it is recorded as
+    solved without a formal proof. The file also proves the full form of the theorem in the paper, in
+    which every deleted arc joins the two cliques (`TwoCliques.exists_cross_arcs`).
+
+    The proof is not the one in the paper, which uses König's theorem and an inequality related to
+    the four functions theorem. Here the arcs between the cliques give two sets of pairs, U and W,
+    each closed upwards in one of the two variables, and the pairs in which U and W differ are
+    non-adjacent. The metric projection onto the cone of functions that are monotone in one variable
+    preserves monotonicity in the other one, so the obtuse angle inequality for the projection gives
+    a function that is monotone in both variables and costs at most half the size of the symmetric
+    difference of U and W; one of its superlevel sets is the order that is needed.
+
+    Research context: Chudnovsky, Seymour and Sullivan conjecture the bound gamma(G)/2 for every
+    3-free digraph and prove it for two classes, digraphs covered by two cliques and circular
+    interval digraphs. This entry treats the first class; the general conjecture is open and is not
+    addressed here. The constant 1/2 cannot be lowered even in this class, by the directed 4-cycle.
+    The authors were led to the problem by the Caccetta-Häggkvist conjecture on short directed
+    cycles. The audience is researchers in graph theory who work on short cycles and feedback arc
+    sets in digraphs. For them the file isolates a statement about two sets of pairs that does not
+    mention digraphs (`TwoCliques.exists_grid_set`), which is the step that produces the constant
+    1/2.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Cycles in dense digraphs"
+    authors:
+      - "Maria Chudnovsky"
+      - "Paul Seymour"
+      - "Blair D. Sullivan"
+    id: "https://doi.org/10.1007/s00493-008-2331-z"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 28 (2008), 1-18; arXiv:math/0702147. Source of Theorem 3.1. The proof here takes
+      from the paper that each clique is a transitive tournament and which pairs are non-adjacent; it
+      replaces König's theorem and Theorem 2.2 of the paper by projections onto cones of monotone
+      functions. The theorem on circular interval digraphs (5.1) is not formalized.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/ChudnovskySeymourSullivan.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f4da7a28d1c1e446fdac72de88fb380fd80a55f0/FormalConjectures/Other/ChudnovskySeymourSullivan.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `IsThreeFree`, `IsAcyclic`, `nonEdgeCount` and `deleteArcs` and the
+      statement `chudnovsky_seymour_sullivan.variants.two_cliques` verbatim at commit f4da7a28d,
+      without the `@[category]` attribute. The theorem is from the 2008 paper.
+  - title: "lean-aportes: LeanAportes/CyclesDense"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/2da8a33b0fae7b4f896e24e275fbebf557ee4403/LeanAportes/CyclesDense"
+    relationship: "independent"
+    note: >-
+      Proves the bound gamma(G), twice the bound of this entry, for every 3-free digraph (Theorem 1.1
+      of the same paper). Nothing from it is used here except the copied definitions.
+  - title: "Left to Solve: reductions/opg-non-edges-vs-feedback-edge-sets-in-digraphs.R2.H2.R1.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/fe537de6bca90fbcd8f3363503b1462a0746774e/reductions/opg-non-edges-vs-feedback-edge-sets-in-digraphs.R2.H2.R1.lean"
+    relationship: "independent"
+    note: >-
+      Reduces the general conjecture to three hypotheses, one of which (H1) is a form of the two
+      cliques theorem for digraphs with additional properties. No proof of H1 was found in that
+      repository on 2026-12-21. Its proved steps treat other cases. Read for this entry, not compiled
+      or reviewed.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C35"
+    - "05C38"
+
+status:
+  scope: >-
+    Proves `ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.two_cliques`. The general
+    conjecture and the theorem on circular interval digraphs are neither stated nor proved. No
+    `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.two_cliques"
+      file: "LeanAportes/TwoCliques/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/TwoCliques/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The argument by projections and the Lean proof were written by Claude Opus 5.6 in Claude Code,
+        in this standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work
+        and is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions and statement were compared as text with the formal-conjectures file.

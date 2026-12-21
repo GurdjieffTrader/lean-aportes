@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.TwoCliques.Challenge",
+  "solution_module": "LeanAportes.TwoCliques.Solution",
+  "theorem_names": [
+    "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.two_cliques"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
