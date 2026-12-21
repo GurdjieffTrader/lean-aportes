@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.Erdos1208.Challenge",
+  "solution_module": "LeanAportes.Erdos1208.Solution",
+  "theorem_names": [
+    "Erdos1208.erdos_1208.lower_bound_plane"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

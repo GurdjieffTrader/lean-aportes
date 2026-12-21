@@ -268,19 +268,16 @@ claimed for the mathematics.
 
 ## Erdős 1208: distinct distances in the plane, F_2(n) >> n^(1/3)
 
-The proof lives on the branch
-[`erdos1208-formal-papers`](https://github.com/GurdjieffTrader/lean-aportes/tree/erdos1208-formal-papers),
-not on master: its dependency `FormalPapers` brings cslib and TauCeti, which have no build cache, and
-building them from source took every Palomar verification of this repository past the memory or the
-time of the standard runner, even for packages that do not import them.
-
-On that branch, `LeanAportes/Erdos1208/` proves `Erdos1208.erdos_1208.lower_bound_plane` from
+`LeanAportes/Erdos1208/` proves `Erdos1208.erdos_1208.lower_bound_plane` from
 `FormalConjectures/ErdosProblems/1208.lean`: every set of `n` points in the plane contains at least
 `c n^(1/3)` points with pairwise distinct distances, for some `c > 0` and all large `n`. This is
-Theorem 1 of Clemen, Führer and Roche-Newton (arXiv:2606.05841). The project needs the Lake dependency
-`FormalPapers` (google-deepmind/formal-papers, commit 6fbdced1b) for Guth's polynomial partitioning,
-the crossing lemma and the semialgebraic dimension of TauCeti.
+Theorem 1 of Clemen, Führer and Roche-Newton (arXiv:2606.05841). Its only Lake dependency is Mathlib.
 
+- `Vendor/`: the declarations of formal-papers (google-deepmind/formal-papers, commit `6fbdced1b`, 18
+  modules) and Tau Ceti (TauCetiProject/TauCeti, commit `d91980bdc`, 393 modules) that the proof uses,
+  for Guth's polynomial partitioning, the crossing lemma and semialgebraic dimension. Both projects are
+  Apache-2.0. Each file keeps its copyright notice and says which file it comes from and what was
+  removed. These proofs are the work of their authors.
 - `Challenge.lean`: the definitions and the statement, copied verbatim from formal-conjectures at
   commit `e93ae72c2`. `Problem.lean` repeats the definitions without the statement, for the proof to
   import; `Solution.lean` states the theorem over them.
@@ -310,4 +307,5 @@ lake exe cache get && lake build
 ```
 
 Lean 4.36.0, Mathlib v4.36.0. Licence: Apache-2.0 (the copied definitions and statements are
-© The Formal Conjectures Authors, Apache-2.0).
+© The Formal Conjectures Authors, Apache-2.0; the files in `LeanAportes/Erdos1208/Vendor/` are © their
+authors, Apache-2.0).

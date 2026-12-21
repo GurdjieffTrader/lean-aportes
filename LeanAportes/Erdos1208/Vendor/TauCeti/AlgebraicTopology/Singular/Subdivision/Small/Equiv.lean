@@ -1,0 +1,115 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+/- Adapted for LeanAportes: the declarations of `TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv` that the proof of
+`Erdos1208.erdos_1208.lower_bound_plane` uses, copied from https://github.com/TauCetiProject/TauCeti
+(commit d91980bdc255e6e50506be147ad9bcb88eb9fcc0, file `TauCeti/AlgebraicTopology/Singular/Subdivision/Small/Equiv.lean`) under the Apache License 2.0; the other declarations were removed
+and the imports renamed. Module docstrings were removed too.
+
+References given in the original file:
+* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.21.
+ -/
+module
+
+public import Mathlib.Algebra.Homology.QuasiIso
+public import LeanAportes.Erdos1208.Vendor.TauCeti.AlgebraicTopology.SimplicialSet.Homology.DeformationRetract
+public import LeanAportes.Erdos1208.Vendor.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Chains
+
+set_option autoImplicit true
+set_option relaxedAutoImplicit true
+
+public section
+
+noncomputable section
+
+open CategoryTheory Limits Convexity Simplicial AlgebraicTopology
+
+universe w v u
+
+namespace TauCeti
+
+variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R : C)
+  {X : TopCat.{w}} {ι : Type*} (U : ι → Set X)
+
+variable {R} in
+/-- Barycentric subdivision preserves the chains of an affinely stable subcomplex, such as the
+chains subordinate to an open cover. -/
+lemma comp_singularSubdivisionX_mem_chainRange {T : (TopCat.toSSet.obj X).Subcomplex}
+    [T.IsAffineStable] {n : ℕ} {f : R ⟶ ((TopCat.toSSet.obj X).chainComplex R).X n}
+    (hf : f ∈ chainRange R T.ι n) :
+    f ≫ singularSubdivisionX R X n ∈ chainRange R T.ι n := by
+  obtain ⟨g, rfl⟩ := (mem_chainRange_iff _).1 hf
+  exact (mem_chainRange_iff _).2 ⟨g ≫ subcomplexSubdivisionX R T n, by simp⟩
+
+variable {R} in
+/-- The prism operator of barycentric subdivision preserves the chains of an affinely stable
+subcomplex, such as the chains subordinate to an open cover. -/
+lemma comp_singularPrismX_mem_chainRange {T : (TopCat.toSSet.obj X).Subcomplex}
+    [T.IsAffineStable] {n : ℕ} {f : R ⟶ ((TopCat.toSSet.obj X).chainComplex R).X n}
+    (hf : f ∈ chainRange R T.ι n) :
+    f ≫ singularPrismX R X n ∈ chainRange R T.ι (n + 1) := by
+  obtain ⟨g, rfl⟩ := (mem_chainRange_iff _).1 hf
+  exact (mem_chainRange_iff _).2 ⟨g ≫ subcomplexPrismX R T n, by simp⟩
+
+variable (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = Set.univ)
+
+include hU hcov
+
+/-- **Chains subordinate to an open cover are a deformation retract of all singular chains.**
+The inclusion of the chains subordinate to an open cover `U` into the singular chain complex is a
+chain homotopy equivalence, whose homotopy inverse is even a strict retraction. -/
+def smallSingularChainHomotopyEquiv :
+    HomotopyEquiv ((X.smallSingularSubcomplex U : SSet).chainComplex R)
+      ((TopCat.toSSet.obj X).chainComplex R) :=
+  chainComplexMapHomotopyEquivOfSubdivision (R := R) (i := (X.smallSingularSubcomplex U).ι)
+    (h := singularSubdivisionHomotopy R X)
+    (fun _ _ hf ↦ by
+      simpa only [singularSubdivisionChainMap_f] using comp_singularSubdivisionX_mem_chainRange hf)
+    (fun _ _ hf ↦ by
+      simpa only [singularSubdivisionHomotopy_hom] using comp_singularPrismX_mem_chainRange hf)
+    (fun _ σ ↦ by
+      obtain ⟨m, hm⟩ := exists_iterate_singularSubdivision_factor_small R U hU hcov σ
+      exact ⟨m, (mem_chainRange_iff _).2 (hm m le_rfl)⟩)
+
+/-- The forward map of the small-chain homotopy equivalence is the inclusion of the chains
+subordinate to the cover. -/
+@[simp]
+lemma smallSingularChainHomotopyEquiv_hom :
+    (smallSingularChainHomotopyEquiv R U hU hcov).hom =
+      SSet.chainComplexMap (X.smallSingularSubcomplex U).ι R :=
+  chainComplexMapHomotopyEquivOfSubdivision_hom _ _ _
+
+/-- The isomorphism on homology induced by the inclusion of the chains subordinate to an open
+cover.  Since the inclusion is natural in the covered space, so is this isomorphism, whereas the
+homotopy inverse underlying it is not. -/
+def smallSingularHomologyIso [CategoryWithHomology C] (n : ℕ) :
+    ((X.smallSingularSubcomplex U : SSet).chainComplex R).homology n ≅
+      ((TopCat.toSSet.obj X).chainComplex R).homology n :=
+  (smallSingularChainHomotopyEquiv R U hU hcov).toHomologyIso n
+
+@[simp]
+lemma smallSingularHomologyIso_hom [CategoryWithHomology C] (n : ℕ) :
+    (smallSingularHomologyIso R U hU hcov n).hom = HomologicalComplex.homologyMap
+      (SSet.chainComplexMap (X.smallSingularSubcomplex U).ι R) n := by
+  rw [← smallSingularChainHomotopyEquiv_hom R U hU hcov]
+  rfl
+
+/-- The small-chain homology isomorphism is natural under maps carrying members of one cover
+into members of another. -/
+lemma smallSingularHomologyIso_naturality [CategoryWithHomology C]
+    {κ : Type*} {Y : TopCat.{w}} (V : κ → Set Y) (f : X ⟶ Y) (r : ι → κ)
+    (hf : ∀ i, Set.MapsTo f (U i) (V (r i))) (hV : ∀ j, IsOpen (V j))
+    (hcovV : ⋃ j, V j = Set.univ) (n : ℕ) :
+    (smallSingularHomologyIso R U hU hcov n).hom ≫
+        HomologicalComplex.homologyMap
+          (SSet.chainComplexMap (TopCat.toSSet.map f) R) n =
+      HomologicalComplex.homologyMap
+          (SSet.chainComplexMap (X.smallSingularSubcomplexMap U V f r hf) R) n ≫
+        (smallSingularHomologyIso R V hV hcovV n).hom := by
+  rw [smallSingularHomologyIso_hom, smallSingularHomologyIso_hom,
+    ← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp,
+    ← Functor.map_comp, ← Functor.map_comp, TopCat.smallSingularSubcomplexMap_ι]
+
+end TauCeti

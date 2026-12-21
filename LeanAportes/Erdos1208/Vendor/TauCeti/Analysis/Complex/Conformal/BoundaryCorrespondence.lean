@@ -1,0 +1,202 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+/- Adapted for LeanAportes: the declarations of `TauCeti.Analysis.Complex.Conformal.BoundaryCorrespondence` that the proof of
+`Erdos1208.erdos_1208.lower_bound_plane` uses, copied from https://github.com/TauCetiProject/TauCeti
+(commit d91980bdc255e6e50506be147ad9bcb88eb9fcc0, file `TauCeti/Analysis/Complex/Conformal/BoundaryCorrespondence.lean`) under the Apache License 2.0; the other declarations were removed
+and the imports renamed. Module docstrings were removed too.
+
+References given in the original file:
+* C. Carathéodory, *Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung*,
+  Math. Ann. **73** (1913).
+* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. IX.
+* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2.
+ -/
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.MetricSpace.Bounded
+import LeanAportes.Erdos1208.Vendor.TauCeti.Analysis.Complex.Conformal.Biholomorph
+import LeanAportes.Erdos1208.Vendor.TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
+
+set_option autoImplicit true
+set_option relaxedAutoImplicit true
+
+public section
+
+namespace TauCeti
+
+open Filter Metric Set Topology
+
+variable {U K : Set ℂ} {f F : ℂ → ℂ}
+
+/-- **A conformal map is proper onto its image.** If `f` is holomorphic and injective on an open
+set `U` and `K ⊆ f '' U` is compact, then the part of the preimage of `K` lying in `U` is compact.
+
+Properness is what distinguishes `f '' U` as the *whole* image: the preimage cannot escape to the
+boundary of `U` while its image stays in a compact part of `f '' U`. -/
+theorem isCompact_inter_preimage_of_differentiableOn_of_injOn (hUo : IsOpen U)
+    (hfd : DifferentiableOn ℂ f U) (hfi : InjOn f U) (hK : IsCompact K) (hKf : K ⊆ f '' U) :
+    IsCompact (U ∩ f ⁻¹' K) := by
+  -- In the packaging of `f` as an open partial homeomorphism onto its image, `U ∩ f ⁻¹' K` is the
+  -- image of `K` under the inverse, hence compact.
+  set e := DifferentiableOn.toOpenPartialHomeomorph hfd hUo hfi with he
+  have hKt : K ⊆ e.target := by
+    simpa only [he, DifferentiableOn.toOpenPartialHomeomorph_target] using hKf
+  have hset : e.symm '' K = U ∩ f ⁻¹' K := by
+    simpa only [he, DifferentiableOn.toOpenPartialHomeomorph_source,
+      DifferentiableOn.toOpenPartialHomeomorph_coe] using
+      e.symm_image_eq_source_inter_preimage hKt
+  exact hset ▸ hK.image_of_continuousOn (e.continuousOn_symm.mono hKt)
+
+/-- **A conformal map carries a family converging out of `U` out of every compact subset of the
+image.** If `z i ∈ U` eventually, `z i → w` and `w ∉ U`, then eventually `f (z i)` avoids any
+compact `K ⊆ f '' U`. -/
+theorem eventually_notMem_of_tendsto_of_notMem {ι : Type*} {l : Filter ι} {z : ι → ℂ} {w : ℂ}
+    (hUo : IsOpen U) (hfd : DifferentiableOn ℂ f U) (hfi : InjOn f U)
+    (hz : ∀ᶠ i in l, z i ∈ U) (hlim : Tendsto z l (𝓝 w)) (hwU : w ∉ U)
+    (hK : IsCompact K) (hKf : K ⊆ f '' U) :
+    ∀ᶠ i in l, f (z i) ∉ K := by
+  -- Otherwise `z i` frequently lies in the compact — hence closed — set `U ∩ f ⁻¹' K`, which would
+  -- therefore contain the limit `w`.
+  have hC := isCompact_inter_preimage_of_differentiableOn_of_injOn hUo hfd hfi hK hKf
+  by_contra hcon
+  rw [Filter.not_eventually] at hcon
+  simp only [not_not] at hcon
+  have hfreq : ∃ᶠ i in l, z i ∈ U ∩ f ⁻¹' K :=
+    (hcon.and_eventually hz).mono fun i hi => ⟨hi.2, hi.1⟩
+  exact hwU (hC.isClosed.mem_of_frequently_of_tendsto hfreq hlim).1
+
+/-- **A continuous extension of a conformal map sends the boundary off the image.** If `F` is
+continuous on `closure U` and agrees with `f` on `U`, then `F` maps no boundary point of `U` into
+the open set `f '' U`.
+
+For open `U` the hypothesis `w ∈ frontier U` is `w ∈ closure U` together with `w ∉ U`; both halves
+are used, the first to make the filter `𝓝[U] w` nontrivial and the second to invoke
+`TauCeti.eventually_notMem_of_tendsto_of_notMem`. -/
+theorem notMem_image_of_mem_frontier (hUo : IsOpen U) (hfd : DifferentiableOn ℂ f U)
+    (hfi : InjOn f U) (hFc : ContinuousOn F (closure U)) (hFf : EqOn F f U)
+    {w : ℂ} (hw : w ∈ frontier U) : F w ∉ f '' U := by
+  -- If `F w` were in the open set `f '' U`, a small closed ball `K` around it would be a compact
+  -- subset of `f '' U` that `f = F` both enters eventually along `𝓝[U] w`, by continuity of `F`
+  -- at `w`, and avoids eventually, by properness — impossible on a nontrivial filter.
+  intro hmem
+  have hVo : IsOpen (f '' U) := isOpen_image_of_differentiableOn_of_injOn hUo hfd hfi
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hVo _ hmem
+  have hwc : w ∈ closure U := frontier_subset_closure hw
+  have hwU : w ∉ U := (hUo.frontier_eq.subset hw).2
+  have : (𝓝[U] w).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hwc
+  have hδ2 : (0 : ℝ) < δ / 2 := by linarith
+  have hlim : Tendsto (fun x : ℂ => x) (𝓝[U] w) (𝓝 w) := tendsto_id.mono_left nhdsWithin_le_nhds
+  have hesc : ∀ᶠ x in 𝓝[U] w, f x ∉ closedBall (F w) (δ / 2) :=
+    eventually_notMem_of_tendsto_of_notMem hUo hfd hfi self_mem_nhdsWithin hlim hwU
+      (isCompact_closedBall _ _) ((closedBall_subset_ball (by linarith)).trans hball)
+  have hFlim : Tendsto F (𝓝[U] w) (𝓝 (F w)) := (hFc w hwc).mono subset_closure
+  have hnear : ∀ᶠ x in 𝓝[U] w, f x ∈ closedBall (F w) (δ / 2) := by
+    filter_upwards [hFlim.eventually_mem (closedBall_mem_nhds (F w) hδ2), self_mem_nhdsWithin]
+      with x hx hxU
+    rwa [← hFf hxU]
+  obtain ⟨x, hx1, hx2⟩ := (hesc.and hnear).exists
+  exact hx1 hx2
+
+/-- **A continuous extension of a conformal map carries the closure onto the closure of the
+image**, for a bounded `U`. Only boundedness and continuity are used; no holomorphy hypothesis
+appears. -/
+theorem image_closure_eq_closure_image (hUb : Bornology.IsBounded U)
+    (hFc : ContinuousOn F (closure U)) (hFf : EqOn F f U) :
+    F '' closure U = closure (f '' U) := by
+  rw [image_closure_of_isCompact hUb.isCompact_closure hFc, hFf.image_eq]
+
+/-- **A continuous extension of a conformal map carries the boundary into the boundary.** No
+boundedness is needed. -/
+theorem image_frontier_subset_frontier_image (hUo : IsOpen U) (hfd : DifferentiableOn ℂ f U)
+    (hfi : InjOn f U) (hFc : ContinuousOn F (closure U)) (hFf : EqOn F f U) :
+    F '' frontier U ⊆ frontier (f '' U) := by
+  -- A boundary point lands in `closure (f '' U)` by continuity and outside `f '' U` by
+  -- `TauCeti.notMem_image_of_mem_frontier`; `f '' U` is open, so its frontier is the difference.
+  have hcl : F '' closure U ⊆ closure (f '' U) := by
+    rw [← hFf.image_eq]
+    exact hFc.image_closure
+  rintro _ ⟨w, hw, rfl⟩
+  rw [(isOpen_image_of_differentiableOn_of_injOn hUo hfd hfi).frontier_eq]
+  exact ⟨hcl ⟨w, frontier_subset_closure hw, rfl⟩,
+    notMem_image_of_mem_frontier hUo hfd hfi hFc hFf hw⟩
+
+/-- **A continuous extension of a conformal map carries the boundary onto the boundary**, for a
+bounded `U`. No injectivity of the extension is needed, only the injectivity of `f` on `U` that
+makes it conformal: the inclusion of `TauCeti.image_frontier_subset_frontier_image` is an equality
+because a point of `frontier (f '' U)` lies in `closure (f '' U) = F '' closure U`, so it is `F z`
+for some `z ∈ closure U`, and `z ∈ U` is impossible — it would put `F z = f z` back inside the open
+set `f '' U`, which `frontier (f '' U)` avoids. -/
+theorem image_frontier_eq_frontier_image (hUo : IsOpen U) (hUb : Bornology.IsBounded U)
+    (hfd : DifferentiableOn ℂ f U) (hfi : InjOn f U) (hFc : ContinuousOn F (closure U))
+    (hFf : EqOn F f U) :
+    F '' frontier U = frontier (f '' U) := by
+  refine (image_frontier_subset_frontier_image hUo hfd hfi hFc hFf).antisymm fun w hw => ?_
+  rw [(isOpen_image_of_differentiableOn_of_injOn hUo hfd hfi).frontier_eq,
+    ← image_closure_eq_closure_image hUb hFc hFf] at hw
+  obtain ⟨⟨z, hz, rfl⟩, hwU⟩ := hw
+  exact ⟨z, hUo.frontier_eq ▸ ⟨hz, fun hzU => hwU ⟨z, hzU, (hFf hzU).symm⟩⟩, rfl⟩
+
+/-- **An injective continuous extension is a bijection of the closures.** If `F` is continuous on
+`closure U` for a bounded `U`, agrees with `f` on `U`, and is injective on `closure U`, then it maps
+`closure U` bijectively onto `closure (f '' U)`. The set-level form of
+`TauCeti.closureHomeomorph`: injectivity is the hypothesis, and surjectivity onto
+`closure (f '' U)` is `TauCeti.image_closure_eq_closure_image`. Neither holomorphy of `f` nor
+openness of `U` is needed; a conformal `f` is the intended application. -/
+theorem bijOn_closure_closure_image (hUb : Bornology.IsBounded U)
+    (hFc : ContinuousOn F (closure U)) (hFf : EqOn F f U) (hFi : InjOn F (closure U)) :
+    BijOn F (closure U) (closure (f '' U)) :=
+  (image_closure_eq_closure_image hUb hFc hFf) ▸ hFi.bijOn_image
+
+/-- **The homeomorphism of closures induced by an injective continuous extension.** If `F` is
+continuous on `closure U` for a bounded `U`, agrees with `f` on `U`, and is injective on
+`closure U`, then `F` is a homeomorphism of `closure U` onto `closure (f '' U)`. Neither holomorphy
+of `f` nor openness of `U` is assumed; the intended instance is a conformal map `f` on an open `U`
+together with a continuous extension `F`.
+
+For a Riemann map of a Jordan domain this is the conclusion of the Carathéodory correspondence; what
+that theorem adds is the *existence* of such an `F`, which is not proved here. Continuity of the
+inverse is free: `closure U` is compact and `ℂ` is Hausdorff.
+
+The definition is not exposed; `TauCeti.coe_closureHomeomorph_apply` and
+`TauCeti.coe_closureHomeomorph_symm_apply` are its characterizations. -/
+noncomputable def closureHomeomorph (hUb : Bornology.IsBounded U)
+    (hFc : ContinuousOn F (closure U)) (hFf : EqOn F f U) (hFi : InjOn F (closure U)) :
+    closure U ≃ₜ closure (f '' U) :=
+  haveI : CompactSpace (closure U) := isCompact_iff_compactSpace.mp hUb.isCompact_closure
+  Continuous.homeoOfEquivCompactToT2
+    (f := (bijOn_closure_closure_image hUb hFc hFf hFi).equiv F)
+    (hFc.mapsToRestrict (bijOn_closure_closure_image hUb hFc hFf hFi).mapsTo)
+
+/-- The boundary homeomorphism is the extension `F` itself. -/
+@[simp]
+lemma coe_closureHomeomorph_apply (hUb : Bornology.IsBounded U) (hFc : ContinuousOn F (closure U))
+    (hFf : EqOn F f U) (hFi : InjOn F (closure U)) (x : closure U) :
+    (closureHomeomorph hUb hFc hFf hFi x : ℂ) = F x := by
+  simp only [closureHomeomorph, ← Homeomorph.coe_toEquiv,
+    Continuous.toEquiv_homeoOfEquivCompactToT2, BijOn.equiv, Equiv.coe_ofBijective,
+    MapsTo.val_restrict_apply]
+
+section ClosedDisc
+
+variable {g : ℂ → ℂ} {Ω : Set ℂ}
+
+/-- A holomorphic bijection `g` of the open unit disc onto `Ω`, continuous on the closed disc and
+injective on the unit circle, is a bijection of the unit circle onto `frontier Ω`. -/
+theorem bijOn_sphere_frontier (hgc : ContinuousOn g (closedBall 0 1))
+    (hgd : DifferentiableOn ℂ g (ball 0 1)) (hgi : InjOn g (sphere 0 1))
+    (hgbij : BijOn g (ball 0 1) Ω) : BijOn g (sphere 0 1) (frontier Ω) := by
+  have hcl : closure (ball (0 : ℂ) 1) = closedBall 0 1 := closure_ball 0 one_ne_zero
+  have himg : g '' sphere 0 1 = frontier Ω := by
+    rw [← frontier_ball (0 : ℂ) one_ne_zero, image_frontier_eq_frontier_image isOpen_ball
+      isBounded_ball hgd hgbij.injOn (by rwa [hcl]) fun _ _ => rfl, hgbij.image_eq]
+  exact himg ▸ hgi.bijOn_image
+
+end ClosedDisc
+
+end TauCeti
