@@ -226,7 +226,13 @@ using that code, and claims no novelty for the mathematics.
 
 ## Erdős 1208: distinct distances in the plane, F_2(n) >> n^(1/3)
 
-`LeanAportes/Erdos1208/` proves `Erdos1208.erdos_1208.lower_bound_plane` from
+The proof lives on the branch
+[`erdos1208-formal-papers`](https://github.com/GurdjieffTrader/lean-aportes/tree/erdos1208-formal-papers),
+not on master: its dependency `FormalPapers` brings cslib and TauCeti, which have no build cache, and
+building them from source took every Palomar verification of this repository past the memory or the
+time of the standard runner, even for packages that do not import them.
+
+On that branch, `LeanAportes/Erdos1208/` proves `Erdos1208.erdos_1208.lower_bound_plane` from
 `FormalConjectures/ErdosProblems/1208.lean`: every set of `n` points in the plane contains at least
 `c n^(1/3)` points with pairwise distinct distances, for some `c > 0` and all large `n`. This is
 Theorem 1 of Clemen, Führer and Roche-Newton (arXiv:2606.05841). The project needs the Lake dependency

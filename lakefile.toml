@@ -23,10 +23,3 @@ rev = "v4.36.0"
 name = "FormalConjecturesForMathlib"
 srcDir = "."
 globs = ["FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance"]
-
-# Guth: partición polinomial por variedades, el lema del cruce y la dimensión semialgebraica de TauCeti
-# (Apache-2.0), para el 1208.
-[[require]]
-name = "FormalPapers"
-git = "https://github.com/google-deepmind/formal-papers"
-rev = "6fbdced1be1cb1154052f19f5ca64052e32dc819"
