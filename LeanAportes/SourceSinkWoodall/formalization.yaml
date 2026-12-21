@@ -24,7 +24,7 @@ project:
     adding a new arc and a new vertex.
 
     Research context: Woodall conjectured in 1976 that k disjoint dijoins always exist when every
-    directed cut has k arcs, and the conjecture is open. Its extension by Edmonds and Giles to a
+    directed cut has at least k arcs, and the conjecture is open. Its extension by Edmonds and Giles to a
     prescribed set of arcs is false in general, and source-sink connected digraphs are one of the
     classes where it holds. The audience is researchers in combinatorial optimization who work on
     dijoins and Lean users in graph theory. For them the file gives the theorem for an arbitrary
