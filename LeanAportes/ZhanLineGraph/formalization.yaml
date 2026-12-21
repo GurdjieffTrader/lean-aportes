@@ -9,7 +9,7 @@ project:
     Google DeepMind's formal-conjectures repository, where it is recorded as solved without a formal
     proof. The proof looks for a closed trail of G that meets every edge. It works on the set W of
     vertices of degree at least 4. Counting the edges in the cuts of G shows that every partition of W
-    into m parts is crossed by at least 2m members of the family formed by the edges inside W and the
+    into m ≥ 2 parts is crossed by at least 2m members of the family formed by the edges inside W and the
     neighbourhoods of the vertices outside W. A packing theorem for that family then gives a connected
     choice of pairs with even degrees, which is turned into the closed trail.
 
