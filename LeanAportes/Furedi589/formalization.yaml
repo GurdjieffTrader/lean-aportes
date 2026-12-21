@@ -63,7 +63,7 @@ sources:
       - "C. Wilson"
     id: "https://arxiv.org/abs/2409.19908"
     type: "paper"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "n/a"
     note: >-
       Random Structures & Algorithms 68 (2026). Its theorem for linear hypergraphs without triangles is

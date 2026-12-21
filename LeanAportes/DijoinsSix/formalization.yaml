@@ -51,7 +51,7 @@ sources:
       - "P. D. Seymour"
     id: "https://doi.org/10.1016/0095-8956(81)90058-7"
     type: "paper"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "n/a"
     note: >-
       J. Combin. Theory Ser. B 30 (1981), 130-135. The 6-flow theorem, proved here for connected
@@ -61,7 +61,7 @@ sources:
       - "L. Lovász"
     id: "https://doi.org/10.1016/0095-8956(76)90049-6"
     type: "paper"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "n/a"
     note: >-
       J. Combin. Theory Ser. B 21 (1976), 96-103. Source of the short proof of Edmonds' theorem on
