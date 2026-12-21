@@ -216,6 +216,37 @@ Shearer's bound for triangle-free graphs is in mathlib4 pull request 27155 (open
 proof for general `r`. This package was written from the paper of Verstraete and Wilson without
 using that code, and claims no novelty for the mathematics.
 
+## Erdős 1208: distinct distances in the plane, F_2(n) >> n^(1/3)
+
+`LeanAportes/Erdos1208/` proves `Erdos1208.erdos_1208.lower_bound_plane` from
+`FormalConjectures/ErdosProblems/1208.lean`: every set of `n` points in the plane contains at least
+`c n^(1/3)` points with pairwise distinct distances, for some `c > 0` and all large `n`. This is
+Theorem 1 of Clemen, Führer and Roche-Newton (arXiv:2606.05841). The project needs the Lake dependency
+`FormalPapers` (google-deepmind/formal-papers, commit 6fbdced1b) for Guth's polynomial partitioning,
+the crossing lemma and the semialgebraic dimension of TauCeti.
+
+- `Challenge.lean`: the definitions and the statement, copied verbatim from formal-conjectures at
+  commit `e93ae72c2`. `Problem.lean` repeats the definitions without the statement, for the proof to
+  import; `Solution.lean` states the theorem over them.
+- `Sample.lean`, `Sidon/Graph.lean`, `Sidon/Prune.lean`, `Sidon/Counts.lean`, `Sidon/Local.lean`: the
+  pruning of rich circles, the rank-4 system of distance coincidences, the random sample and the
+  deletion, with the theorem of Verstraete and Wilson (`LeanAportes/VerstraeteWilson/`) for the
+  independent set.
+- `Incidence/Guth.lean`, `Incidence/ThreeFifths.lean` and the files they import: the point-circle
+  incidence bound `I(P, C) << |P|^(3/5) |C|^(4/5) + |P| + |C|` by Guth's partitioning.
+- `GuthKatz.lean`, `Distances.lean`: the distance energy bound `O(n^3 log n)` of Guth and Katz, copied
+  with attribution from Left to Solve.
+- `Incidence/Depth.lean`, `RootCount.lean`, `Resultant.lean`, `Lift.lean`, `LiftArc.lean`, `SZCut.lean`
+  and `Sidon/SZBound.lean`: the cutting of `N` circles into pseudo-segments with `O(N^(5/3))` cuts by
+  the method of Sharir and Zahl (`Incidence.exists_cuttingBound`).
+- `Incidence/Cutting.lean`, `Incidence/Product.lean`, `Sidon/Rich.lean`: Székely's argument on the
+  cutting and the partition of the radii, which bound the pairs at rich distances (`Sidon.richSum_le`).
+  This replaces Lemma 1 of the paper.
+- `Sidon/Main.lean`, `Sidon/Final.lean`, `Plane.lean`: the parameters, at the scale `n^(1/3000)`, and
+  the passage to `=O[atTop]`.
+
+Axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Build
 
 ```bash

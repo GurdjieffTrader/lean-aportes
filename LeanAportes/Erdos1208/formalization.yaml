@@ -1,0 +1,188 @@
+version: "v0.4"
+
+project:
+  name: "Distinct distances in the plane: F_2(n) >> n^(1/3) (Clemen, Führer and Roche-Newton)"
+  description: >-
+    For a finite set P in the plane, a subset has distinct distances if equal distances between pairs of
+    distinct points come from the same unordered pair. F_2(n) is the least, over all n-point sets P, of
+    the largest size of such a subset of P. Proves F_2(n) >> n^(1/3), Theorem 1 of Clemen, Führer and
+    Roche-Newton, as the statement `Erdos1208.erdos_1208.lower_bound_plane` copied verbatim from Google
+    DeepMind's formal-conjectures repository, where it is recorded as solved without a formal proof.
+    The proof follows theirs. Points on circles with many points of P are pruned. The distance
+    coincidences (pairs at a distance repeated more than t times, isosceles triangles and pairs of pairs
+    at equal distances) form a hypergraph of rank 4, and a random sample of the points with the bad sets
+    deleted is sparse enough for the bound of Verstraete and Wilson on independent sets in locally
+    sparse hypergraphs, which replaces the theorem of Li and Postle used in the paper. The inputs are the
+    point-circle incidence bound I(P, C) << |P|^(3/5) |C|^(4/5) + |P| + |C| from Guth's polynomial
+    partitioning, the distance energy bound O(n^3 log n) of Guth and Katz, and a bound for the pairs at
+    rich distances. That last bound replaces Lemma 1 of the paper, which rests on the incidence theorem
+    of Marcus and Tardos. Here it comes from a cutting of any N circles into pseudo-segments with
+    O(N^(5/3)) cuts, proved by the method of Sharir and Zahl: each circle is lifted to R^3 by the slope
+    of its tangent, the lifted curves are partitioned by a polynomial of degree about N^(1/3), and the
+    circles are cut at the zeros of a discriminant. Székely's crossing argument and a partition of the
+    radii into groups then bound the incidences of the points with the circles centred at them.
+
+    Research context: Erdős problem 1208 asks for the order of F_d(n). The constants are explicit but not
+    optimized: the proof works at the scale n^(1/3000). The audience is researchers in discrete geometry
+    and incidence theory. For them the file also states two intermediate results:
+    `LeanAportes.Erdos1208.Incidence.exists_cuttingBound`, the cutting of circles into pseudo-segments
+    with O(N^(5/3)) cuts, and `LeanAportes.Erdos1208.Sidon.richSum_le`, the incidences of a point set
+    with the circles centred at its points with radii in a given set.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Geometric Sidon Problems"
+    authors:
+      - "Felix Christian Clemen"
+      - "Jakob Führer"
+      - "Oliver Roche-Newton"
+    id: "https://arxiv.org/abs/2606.05841"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      arXiv:2606.05841. Theorem 1 is the statement proved here, and the overall argument (pruning, the
+      system of distance coincidences, the sample and the deletion) follows the paper. Lemma 1 and the
+      theorem of Li and Postle are replaced as described above.
+  - title: "Cutting Algebraic Curves into Pseudo-segments and Applications"
+    authors:
+      - "Micha Sharir"
+      - "Joshua Zahl"
+    id: "https://doi.org/10.1016/j.jcta.2017.02.006"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. A 150 (2017), 1-35; arXiv:1604.07877. The lift of the circles by the slope
+      of the tangent, the cutting at the zeros of a discriminant and the count of cuts follow Sections 2.4
+      to 2.6 and Appendix A, specialized to circles and to one level of partitioning.
+  - title: "Crossing Numbers and Hard Erdős Problems in Discrete Geometry"
+    authors:
+      - "László A. Székely"
+    id: "https://doi.org/10.1017/S0963548397002976"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Combin. Probab. Comput. 6 (1997), 353-358. The source of the crossing-number argument that turns a
+      cutting into pseudo-segments into an incidence bound (`Incidence/Cutting.lean`).
+  - title: "Independent Sets in Hypergraphs"
+    authors:
+      - "Jacques Verstraete"
+      - "Chase Wilson"
+    id: "https://arxiv.org/abs/2409.19908"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      arXiv:2409.19908. Their bound on independent sets in locally sparse hypergraphs is proved in
+      `LeanAportes/VerstraeteWilson/` and applied to the sampled system of distance coincidences.
+  - title: "Polynomial partitioning for a set of varieties"
+    authors:
+      - "Larry Guth"
+    id: "https://doi.org/10.1017/S0305004115000468"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Math. Proc. Cambridge Philos. Soc. 159 (2015), 459-469; arXiv:1410.8871. Used through its
+      formalization in formal-papers, for the point-circle incidence bound in the plane and for the
+      partition of the lifted circles in R^3.
+  - title: "On the Erdős distinct distance problem in the plane"
+    authors:
+      - "Larry Guth"
+      - "Nets Hawk Katz"
+    id: "https://arxiv.org/abs/1011.4105"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Ann. of Math. 181 (2015), 155-190. The distance energy bound is used through its formalization in
+      Left to Solve.
+  - title: "Erdős problem 1208"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/1208"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      The web page of the problem, cited by formal-conjectures.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1208.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e93ae72c224b7bcab07254724846a14fb5a1ee9e/FormalConjectures/ErdosProblems/1208.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `PairwiseDistinctDistances`, `HasDistinctDistances`,
+      `maxDistinctDistanceSubset` and `F` and the statement `erdos_1208.lower_bound_plane` verbatim at
+      commit e93ae72c2, without the `@[category]` attribute. Novelty is not claimed: the theorem is due
+      to Clemen, Führer and Roche-Newton, and the contribution of this entry is a checked Lean proof of
+      the formal-conjectures statement.
+  - title: "formal-papers"
+    authors:
+      - "Google DeepMind"
+    id: "https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819"
+    relationship: "builds-on"
+    note: >-
+      A Lake dependency at commit 6fbdced1b, with TauCeti, cslib and cslib-frontier. Uses Guth's
+      polynomial partitioning for a set of varieties
+      (`PaperLib/Geometry/Discrete/PolynomialPartitionCore/VarietyPartitioning.lean`), the crossing
+      lemma (`PaperLib/Combinatorics/StructuralDecomposition/CrossingNumber.lean`) and the
+      semialgebraic dimension of TauCeti.
+  - title: "Left to Solve: Erdos100.erdos_100.variants.guth_katz.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/0afeb4bbc483d6283484028938da7e21e5f1e1f6/proofs/Erdos100.erdos_100.variants.guth_katz.lean"
+    relationship: "builds-on"
+    note: >-
+      Copied with attribution, with the changes listed at the top of `LeanAportes/Erdos1208/GuthKatz.lean`,
+      for the distance energy bound of Guth and Katz (`LeanAportes.Erdos1208.distance_energy`).
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "52C10"
+    - "05D40"
+    - "14P10"
+
+status:
+  scope: >-
+    Proves `Erdos1208.erdos_1208.lower_bound_plane`. Bounds in higher dimensions and upper bounds for
+    F_2(n) are neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos1208.erdos_1208.lower_bound_plane"
+      file: "LeanAportes/Erdos1208/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Erdos1208/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code and compiled with Lean 4.36.0 against
+        Mathlib and formal-papers. The human maintainer directed the work and is responsible for the
+        submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed that
+    the proved type is that of the formal-conjectures statement.
