@@ -7,10 +7,7 @@ project:
     and a dijoin is a set of arcs meeting every dicut. Proves that if every dicut of a finite digraph
     with at most one arc from any vertex to another has at least k arcs, then there are floor(k/6)
     pairwise disjoint dijoins, and in particular three of them as soon as every dicut has 18 arcs.
-    The conclusion is an indexed family of dijoins with pairwise disjoint entries. When the
-    digraph has a dicut, every dijoin is nonempty, so the entries are distinct; a digraph
-    without dicuts, such as a single vertex, has the empty set as its only dijoin, and the
-    family repeats it at every index.
+    The conclusion is an indexed family of dijoins with pairwise disjoint entries. When the digraph has a dicut, every dijoin is nonempty, so the entries are distinct. When it has no dicut, every set of arcs is a dijoin, and the empty set can be chosen at every index of the family.
     Both statements are copied verbatim from Google DeepMind's formal-conjectures repository, where
     they are recorded as solved without a formal proof. There an arc is an ordered pair of vertices,
     so parallel arcs cannot occur: the paper allows them, and what is formalized is its Theorem 1 for
