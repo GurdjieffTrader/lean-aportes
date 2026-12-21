@@ -1,0 +1,141 @@
+version: "v0.4"
+
+project:
+  name: "Woodall's conjecture for source-sink connected digraphs (Feofiloff and Younger)"
+  description: >-
+    A directed cut of a digraph is the set of arcs leaving a nonempty proper set of vertices that no
+    arc enters, and a dijoin is a set of arcs that meets every directed cut. Proves that if a finite
+    acyclic digraph has a directed path from every vertex without incoming arcs to every vertex
+    without outgoing arcs, and every directed cut has at least k arcs, then there are k pairwise
+    disjoint dijoins. The statement is copied verbatim from Google DeepMind's formal-conjectures
+    repository, where it is recorded as solved without a formal proof. There an arc is an ordered
+    pair of vertices, so parallel arcs cannot occur, while the paper allows them. The proof inside
+    the file does not have this restriction: it works with an arbitrary type of arcs and a prescribed
+    set of active arcs, as in the paper.
+    The proof follows Paulo Feofiloff's 2026 rewrite of the proof of Feofiloff and Younger: a packing
+    theorem for bi-joins, proved by building one bi-join arc by arc while reserving arcs for the
+    others, and two reductions of the source-sink connected case to it. Three things differ from the
+    rewrite. Everything is stated in terms of sourcesets, without strong components. The constituents
+    of a sourceset are the atoms of its splittings into two sourcesets, and their supermodularity is
+    proved by induction. The reduction of Lemma 6.6 points one arc at the head of the other instead of
+    adding a new arc and a new vertex.
+
+    Research context: Woodall conjectured in 1976 that k disjoint dijoins always exist when every
+    directed cut has k arcs, and the conjecture is open. Its extension by Edmonds and Giles to a
+    prescribed set of arcs is false in general, and source-sink connected digraphs are one of the
+    classes where it holds. The audience is researchers in combinatorial optimization who work on
+    dijoins and Lean users in graph theory. For them the file gives the theorem for an arbitrary
+    relation, type of arcs and set of active arcs whose cuts satisfy the cut form of source-sink
+    connectivity (`SourceSinkWoodall.thm2`), and the bi-join packing theorem without any
+    connectivity hypothesis (`SourceSinkWoodall.bijoin_pack`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Directed cut transversal packing for source-sink connected graphs"
+    authors:
+      - "P. Feofiloff"
+      - "D. H. Younger"
+    id: "https://doi.org/10.1007/BF02579302"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 7 (1987), 255-263. The theorem proved here, for every arc active. The proof is
+      taken from the 2026 rewrite listed next; the 1987 text itself was not consulted.
+  - title: "A rewrite of \"Directed cut transversal packing for source-sink connected graphs\""
+    authors:
+      - "Paulo Feofiloff"
+    id: "https://www.ime.usp.br/~pf/dijoins/"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Version of 15 December 2026. Theorem 2 (source-sink connected case), Theorem 3 (bi-join
+      packing) and Lemmas 6.1 to 6.6 are followed closely, with the changes listed in the
+      description. Proposition 5.3 is used as the definition of
+      source-sink connectivity, so its equivalence with the definition by paths is not formalized;
+      for acyclic digraphs the cut form is derived from paths in `SourceSinkWoodall.ssc_of_acyc`.
+      Lemma 6.1 is proved for k >= 1 instead of k > 1.
+  - title: "Min-max relations for directed graphs"
+    authors:
+      - "A. Schrijver"
+    id: "https://doi.org/10.1016/S0304-0208(08)72456-3"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Annals of Discrete Mathematics 16 (1982), 261-280. An earlier proof of the same theorem. It
+      was not consulted.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/WoodallConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/738549022acb5eec82dd056bd0a4deb02ea8d4b8/FormalConjectures/Other/WoodallConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `IsDicutShore`, `outArcs` and `IsDijoin` and the statement
+      `woodall_conjecture.variants.source_sink_connected` verbatim at commit 738549022, without the
+      `@[category]` attribute. Novelty is not claimed: the theorem is from 1982 and 1987, and the
+      contribution of this entry is a checked Lean proof of the formal-conjectures statement.
+  - title: "Formal Papers: PaperLib/Combinatorics/Digraph/Dicut.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/642cfe616ff9cac7357068d0bb3f4043ef4a7be6/PaperLib/Combinatorics/Digraph/Dicut.lean"
+    relationship: "independent"
+    note: >-
+      A library file with definitions of directed cuts and dijoin packings and the statement of
+      Woodall's conjecture. It does not contain the theorem proved here. Nothing from it is used here.
+  - title: "lean-aportes: LeanAportes/DijoinsSix, LeanAportes/EdmondsGiles and LeanAportes/LucchesiYounger"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/30965e00292c68ae8c1d933a9c15b08b9f24d229/LeanAportes"
+    relationship: "other"
+    note: >-
+      Three entries by the same author on the same formal-conjectures file. The submodularity of cut
+      sizes and the assembly of a packing with `Fin.cons` follow DijoinsSix; the rest of the proof is
+      independent of them.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C70"
+    - "90C27"
+
+status:
+  scope: >-
+    Proves `WoodallConjecture.woodall_conjecture.variants.source_sink_connected`. Woodall's
+    conjecture itself is neither stated nor proved. No `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WoodallConjecture.woodall_conjecture.variants.source_sink_connected"
+      file: "LeanAportes/SourceSinkWoodall/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/SourceSinkWoodall/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code, compiled against the
+        formal-conjectures statement (Lean 4.34.1) and then ported to this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check; a `type_of%` check also confirmed
+    that the proved type is that of the formal-conjectures statement.

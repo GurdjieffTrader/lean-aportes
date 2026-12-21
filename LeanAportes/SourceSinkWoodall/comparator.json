@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.SourceSinkWoodall.Challenge",
+  "solution_module": "LeanAportes.SourceSinkWoodall.Solution",
+  "theorem_names": [
+    "WoodallConjecture.woodall_conjecture.variants.source_sink_connected"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
