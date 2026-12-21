@@ -1,0 +1,140 @@
+version: "v0.4"
+
+project:
+  name: "Füredi's lower bound for points with no three on a line (Erdős problem 589)"
+  description: >-
+    Let g(n) be the largest m such that every set of n points in the plane with no four on a line
+    contains m points with no three on a line. Proves that sqrt(n log n) = O(g(n)), the lower bound of
+    Füredi (1991). The definitions and the statement are copied verbatim from Google DeepMind's
+    formal-conjectures repository, where the statement is recorded as solved without a formal proof.
+    The proof follows Füredi: the collinear triples of a set of n points with no four on a line form a
+    linear triple system in which every point lies on at most n/2 triples, and its independent sets
+    are the subsets with no three points on a line. The independence bound for linear triple systems
+    is that of Duke, Lefmann and Rödl: keep each point with probability 1/(3 d^(2/5)), delete one point
+    of each remaining triangle and every point of degree more than 4 d^(1/5)/9, and apply the bound of
+    Verstraete and Wilson for linear triple systems without triangles, which is the package
+    LeanAportes/VerstraeteWilson of this repository. The random subset is handled as a weighted sum over
+    the subsets, without measure theory, and the constants are explicit.
+
+    Research context: Erdős asked for the order of g(n) (problem 589 on erdosproblems.com) and thought
+    that g(n) >> n. Füredi proved sqrt(n log n) << g(n) and, by the density Hales-Jewett theorem,
+    g(n) = o(n); Balogh and Solymosi improved the upper bound to n^(5/6 + o(1)), and the order of g(n)
+    is open.
+    The same independence bound for linear triple systems is the lower half of the theorem of Phelps
+    and Rödl on Erdős problem 1024 and appears in many problems on uncrowded hypergraphs. The audience
+    is researchers in discrete geometry and extremal combinatorics and Lean users who need independent
+    sets in hypergraphs. For them the files give the bound for linear triple systems with an arbitrary
+    vertex type (`LeanAportes.Furedi589.linear_indep`) and the version for finite point sets that
+    produces a subset of a given size (`LeanAportes.Furedi589.furedi_subset`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Maximal independent subsets in Steiner systems and in planar sets"
+    authors:
+      - "Z. Füredi"
+    id: "https://doi.org/10.1137/0404019"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      SIAM Journal on Discrete Mathematics 4 (1991), 196-199. The theorem formalized: the reduction of
+      point sets with no four on a line to linear triple systems with degrees at most n/2, combined with
+      the independence bound for linear triple systems.
+  - title: "On uncrowded hypergraphs"
+    authors:
+      - "R. A. Duke"
+      - "H. Lefmann"
+      - "V. Rödl"
+    id: "https://doi.org/10.1002/rsa.3240060208"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Random Structures & Algorithms 6 (1995), 209-212. The reduction of linear triple systems to the
+      case without triangles by random sampling and deletion is adapted with explicit parameters; the
+      case without triangles comes from Verstraete and Wilson instead of the nibble used there.
+  - title: "Independent sets in hypergraphs"
+    authors:
+      - "J. Verstraete"
+      - "C. Wilson"
+    id: "https://arxiv.org/abs/2409.19908"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Random Structures & Algorithms 68 (2026). Its theorem for linear hypergraphs without triangles is
+      proved in the package LeanAportes/VerstraeteWilson of this repository and used here for r = 2.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/589.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e93ae72c224b7bcab07254724846a14fb5a1ee9e/FormalConjectures/ErdosProblems/589.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the notation `ℝ²`, the definition `NonCollinearFor` (from
+      FormalConjecturesForMathlib/Geometry/2d.lean), the definition `g` and the statement
+      `erdos_589.variants.furedi_lower_bound` verbatim at commit e93ae72c2, without the `@[category]`
+      attribute; they are unchanged at commit 667e4fd33 (2026-12-21). Novelty is not claimed: the
+      theorem is from 1991, and the contribution of this entry is a checked Lean proof of the
+      formal-conjectures statement.
+  - title: "plby/lean-proofs: src/latest/ErdosProblems/Erdos1024"
+    id: "https://github.com/plby/lean-proofs/tree/8822f7dd/src/latest/ErdosProblems"
+    relationship: "independent"
+    note: >-
+      Proves the bounds of Phelps and Rödl for linear triple systems, whose lower half is the
+      independence bound used here, through Lemma 5 of Kostochka, Mubayi and Verstraete. Its auxiliary
+      files carry no license, so nothing from it is used here; this proof was written from the papers
+      listed above.
+  - title: "lean-aportes: LeanAportes/VerstraeteWilson"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/e9292183b8c2b5d007b1e54e7ab5c211d5426bc7/LeanAportes/VerstraeteWilson"
+    relationship: "builds-on"
+    note: >-
+      The theorem of Verstraete and Wilson by the same author, imported for the case without triangles.
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "05C69"
+    - "05D40"
+    - "52C10"
+
+status:
+  scope: >-
+    Proves `Erdos589.erdos_589.variants.furedi_lower_bound`. The other statements of problem 589,
+    including the upper bounds, are neither stated nor proved. No `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos589.erdos_589.variants.furedi_lower_bound"
+      file: "LeanAportes/Furedi589/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/Furedi589/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was written by Claude Opus 5.5 in Claude Code and compiled in this Mathlib-only
+        project (Lean 4.36.0). The human maintainer directed the work and is responsible for the
+        submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check.

@@ -224,6 +224,48 @@ Shearer's bound for triangle-free graphs is in mathlib4 pull request 27155 (open
 proof for general `r`. This package was written from the paper of Verstraete and Wilson without
 using that code, and claims no novelty for the mathematics.
 
+## Erdős problem 589: Füredi's lower bound sqrt(n log n) << g(n)
+
+`LeanAportes/Furedi589/` proves `Erdos589.erdos_589.variants.furedi_lower_bound` from
+`FormalConjectures/ErdosProblems/589.lean`: among any `n` points in the plane with no four on a line
+there are at least `c sqrt(n log n)` with no three on a line, for some `c > 0` and all large `n`
+(Füredi 1991).
+
+- `Challenge.lean`: the notation `ℝ²`, the definitions `NonCollinearFor` and `g` and the statement,
+  copied verbatim from formal-conjectures at commit `e93ae72c2` (unchanged at `667e4fd33`).
+  `Solution.lean` repeats them with the proof.
+- `Sampling.lean`: a random subset as a weighted sum over subsets; a fixed set of size `k` is inside
+  with weight `p^k`, and some subset is at least the average.
+- `Counting.lean`: in a linear triple system with degrees at most `d`, at most `n d / 3` edges and
+  `9 n d^2` triangles, each spanning at least six vertices; restriction to a vertex set.
+- `Linear.lean`: Duke, Lefmann and Rödl (`linear_indep`). Keep each vertex with probability
+  `p = 1/(3 d^(2/5))`, delete one vertex of each triangle left and the vertices of degree more than
+  `K = 4 d^(1/5)/9`, and apply the theorem of Verstraete and Wilson (`LeanAportes/VerstraeteWilson/`)
+  with degree bound `K`. The constant is `c0/20`, with `c0` that of Verstraete and Wilson for `r = 2`.
+- `Geometry.lean`: the collinear triples of a set with no four on a line form a linear triple system
+  with degrees at most `n/2` (`colSys`), and `furedi_subset` gives a subset of size
+  `⌊c sqrt(n log n)⌋₊` with no three on a line.
+
+Axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
+Mathematical sources: Z. Füredi, *Maximal independent subsets in Steiner systems and in planar sets*,
+SIAM J. Discrete Math. 4 (1991), 196-199; R. A. Duke, H. Lefmann and V. Rödl, *On uncrowded
+hypergraphs*, Random Structures & Algorithms 6 (1995), 209-212.
+
+### Authorship and AI involvement
+
+The Lean proofs were written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by
+Gonzalo Olivares Velázquez, who chose the target and is responsible for the repository. There was
+no separate human review of the proofs; their correctness rests on the Lean kernel.
+
+### Earlier formalizations
+
+plby/lean-proofs (commit `8822f7dd`, `src/latest/ErdosProblems/Erdos1024/`) proves the lower bound
+of Phelps and Rödl for linear triple systems, which is the independence bound used here; Left to
+Solve ports it. Its auxiliary files carry no license, so this package was written from the papers
+without using that code. We found no Lean proof of Füredi's bound for point sets. No novelty is
+claimed for the mathematics.
+
 ## Erdős 1208: distinct distances in the plane, F_2(n) >> n^(1/3)
 
 The proof lives on the branch

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.Furedi589.Challenge",
+  "solution_module": "LeanAportes.Furedi589.Solution",
+  "theorem_names": [
+    "Erdos589.erdos_589.variants.furedi_lower_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
