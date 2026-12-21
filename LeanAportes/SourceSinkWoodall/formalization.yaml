@@ -7,7 +7,10 @@ project:
     arc enters, and a dijoin is a set of arcs that meets every directed cut. Proves that if a finite
     acyclic digraph has a directed path from every vertex without incoming arcs to every vertex
     without outgoing arcs, and every directed cut has at least k arcs, then there are k pairwise
-    disjoint dijoins. The statement is copied verbatim from Google DeepMind's formal-conjectures
+    disjoint dijoins. The conclusion is an indexed family of dijoins with pairwise disjoint entries.
+    When the digraph has a dicut, every dijoin is nonempty, so the entries are distinct; a digraph
+    without dicuts, such as a single vertex, has the empty set as its only dijoin, and the family
+    repeats it at every index. The statement is copied verbatim from Google DeepMind's formal-conjectures
     repository, where it is recorded as solved without a formal proof. There an arc is an ordered
     pair of vertices, so parallel arcs cannot occur, while the paper allows them. The proof inside
     the file does not have this restriction: it works with an arbitrary type of arcs and a prescribed
