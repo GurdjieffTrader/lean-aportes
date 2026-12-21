@@ -1,7 +1,7 @@
 version: "v0.4"
 
 project:
-  name: "Two orbits of Aut(F2) on the normal subgroups with quotient A5 (Neumann and Neumann)"
+  name: "Aut(F2) is not transitive on the normal subgroups with quotient A5 (Neumann and Neumann)"
   description: >-
     Wiegold's conjecture says that for n at least 3 the automorphism group of the free group of rank n
     acts transitively on the normal subgroups whose quotient is a given finite simple group. Proves
@@ -11,7 +11,9 @@ project:
     formal-conjectures repository, where it is recorded as solved without a formal proof. The proof
     uses a theorem of Nielsen, also proved here: if x and y generate the free group of rank two, then
     their commutator is conjugate to the commutator of the generators or to its inverse. Two pairs of
-    generators of A5 whose commutators have orders 3 and 5 give the two subgroups.
+    generators of A5 whose commutators have orders 3 and 5 give the two subgroups. The Challenge
+    docstring, copied verbatim, recalls from [CLT23] that the action has exactly two orbits; the
+    theorem proved here is the weaker statement that it has at least two.
 
     Research context: the conjecture is Problem 21.81 of the Kourovka Notebook, proposed by
     A. Lubotzky and due to J. Wiegold. It is open for n at least 3 and is not addressed here; this

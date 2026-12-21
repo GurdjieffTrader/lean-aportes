@@ -45,7 +45,7 @@ def NormalSubgroupsWithQuotient (n : ℕ) (Γ : Type*) [Group Γ] :
 end Kourovka.«21.81»
 
 /-!
-# Two orbits of `Aut(F₂)` on the normal subgroups with quotient `A₅`
+# `Aut(F₂)` is not transitive on the normal subgroups with quotient `A₅`
 
 Neumann and Neumann (Math. Nachr. 4, 1951): the conjecture of Wiegold on the transitivity of
 `Aut(Fₙ)` on the normal subgroups of the free group `Fₙ` with a given finite simple quotient, stated
