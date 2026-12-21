@@ -65,7 +65,7 @@ sources:
       - "László A. Székely"
     id: "https://doi.org/10.1017/S0963548397002976"
     type: "paper"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "n/a"
     note: >-
       Combin. Probab. Comput. 6 (1997), 353-358. The source of the crossing-number argument that turns a
@@ -86,7 +86,7 @@ sources:
       - "Larry Guth"
     id: "https://doi.org/10.1017/S0305004115000468"
     type: "paper"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "n/a"
     note: >-
       Math. Proc. Cambridge Philos. Soc. 159 (2015), 459-469; arXiv:1410.8871. Used through its
@@ -98,7 +98,7 @@ sources:
       - "Nets Hawk Katz"
     id: "https://arxiv.org/abs/1011.4105"
     type: "paper"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "n/a"
     note: >-
       Ann. of Math. 181 (2015), 155-190. The distance energy bound is used through its formalization in
