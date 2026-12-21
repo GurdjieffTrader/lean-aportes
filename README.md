@@ -4,6 +4,14 @@ Lean 4 proofs of statements from Google DeepMind's
 [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) that are recorded as
 solved but have no formal proof yet.
 
+## Registered in Palomar
+
+The packages registered in [Palomar](https://palomar-registry.org/) are listed at
+[potestia.ai/en/verified](https://potestia.ai/en/verified/) (in Spanish,
+[potestia.ai/es/verificamos](https://potestia.ai/es/verificamos/)), each with its Palomar record, the
+authors of the original result and the status of its linking pull request in formal-conjectures. The
+list is regenerated from Palomar's public data and from GitHub.
+
 ## Ramsey numbers: R(3,3) = 6, R(3,4) = 9, R(3,5) = 14 and R(4,4) = 18
 
 `LeanAportes/Ramsey/` proves `RamseyNumbers.ramsey_number_three_three`, `_three_four`,
