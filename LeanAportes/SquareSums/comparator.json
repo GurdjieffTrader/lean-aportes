@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LeanAportes.SquareSums.Challenge",
+  "solution_module": "LeanAportes.SquareSums.Solution",
+  "theorem_names": [
+    "Erdos439.erdos_439",
+    "Erdos439.erdos_439.variants.pow",
+    "Erdos439.khalfalah_szemeredi"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

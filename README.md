@@ -531,3 +531,28 @@ extremal number, which is what Erdős Problem 576 asks, is open and is not addre
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Khalfalah and Szemerédi: monochromatic sums that are squares
+
+`LeanAportes/SquareSums/` proves `erdos_439` and `erdos_439.variants.pow` from
+`FormalConjectures/ErdosProblems/439.lean`: in any finite colouring of the positive integers there are
+distinct `x` and `y` of the same colour whose sum is a square, and the same for `k`-th powers. Both are cases
+of the theorem of Khalfalah and Szemerédi for colourings of the integers and the values of any non-constant
+integer polynomial that takes an even value, which is also proved.
+
+- `Challenge.lean`: the two statements, copied verbatim from formal-conjectures at commit `51d7a0b5e`
+  (Apache-2.0), and the general theorem, importing only Mathlib.
+- `Solution.lean`: the proof, by Fourier analysis. After a change of variables the polynomial permutes the
+  residues modulo every integer with small prime factors, and Weyl's inequality, proved for every degree,
+  controls the remaining frequencies.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: A. Khalfalah and E. Szemerédi, *On the number of monochromatic solutions of
+x + y = z^2*, Combin. Probab. Comput. 15 (2006), 213-227,
+[doi:10.1017/S0963548305007169](https://doi.org/10.1017/S0963548305007169). The theorem is theirs. The proof
+here was found without access to the full text and gives no bound for the number of solutions.
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

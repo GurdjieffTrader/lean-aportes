@@ -1,0 +1,134 @@
+version: "v0.4"
+
+project:
+  name: "Monochromatic sums that are squares: the theorem of Khalfalah and Szemerédi"
+  description: >-
+    Proves the theorem of Khalfalah and Szemerédi: if f is a non-constant polynomial with integer
+    coefficients and f(z) is even for some integer z, then in any finite colouring of the integers there are
+    distinct x and y of the same colour such that x + y is a value of f
+    (`Erdos439.khalfalah_szemeredi`). The cases f(z) = z^2 and f(z) = z^k, for colourings of the positive
+    integers, are Erdős Problem 439. Their statements are copied verbatim from Google DeepMind's
+    formal-conjectures repository, where they are recorded as solved without a formal proof.
+
+    The proof uses Fourier analysis and does not follow the text of the paper. A change of variables around
+    a point where f is even turns the equation into u + v = P(t) with P(t) = t + Q R(t), where Q is divisible
+    by every small prime. Then P permutes the residues modulo any integer whose prime factors divide Q, so
+    the exponential sums of P vanish at the corresponding rationals, and Weyl's inequality bounds them at all
+    other frequencies that are not close to an integer. In a window where the gaps between values of P are
+    almost constant, the values have almost the Fourier transform of an interval, and every colour class with
+    positive density in a suitable interval contains distinct u and v whose sum is a value of P. Weyl's
+    inequality is proved for every degree in its inverse form: if the sum is large, a bounded multiple of the
+    leading coefficient is close to an integer, with a bound that does not depend on the polynomial.
+
+    Research context: the statement was a conjecture of Roth, Erdős, Sárközy and Sós, who proved it for
+    squares and at most three colours. In other words, the graph on the positive integers that joins m and n
+    when m + n is a square has infinite chromatic number. The equation x + y = z^2 remained a test case for
+    the partition regularity of polynomial equations: Green and Lindqvist showed that if z must also have
+    the colour of x and y, two colours always give infinitely many solutions and three colours may give only
+    finitely many. The audience is researchers in
+    additive combinatorics and arithmetic Ramsey theory, and Lean users who need Weyl's inequality or a
+    transference from exponential sums to sums of two elements of a dense set.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On the number of monochromatic solutions of x + y = z^2"
+    authors:
+      - "Ayman Khalfalah"
+      - "Endre Szemerédi"
+    id: "https://doi.org/10.1017/S0963548305007169"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Combin. Probab. Comput. 15 (2006), 213-227. The theorem is taken from the abstract, which does not
+      say that f is non-constant or that x and y are distinct. Both conditions are in the account of the
+      theorem at erdosproblems.com/439, and without the second one x = y = f(z)/2 is a solution. The full
+      text was not available to us and the proof here was found without it. No lower bound for the number of
+      solutions is formalized.
+  - title: "On a conjecture of Roth and some related problems I"
+    authors:
+      - "Paul Erdős"
+      - "András Sárközy"
+      - "Vera T. Sós"
+    id: "https://doi.org/10.1007/978-3-642-61324-1_4"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Irregularities of Partitions (1989), 47-59. States the conjecture and proves it for squares with two
+      and three colours. No proof is taken from it.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/439.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/51d7a0b5e7a2eb5d4bfdccd1d7600adb05382079/FormalConjectures/ErdosProblems/439.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statements `erdos_439` and `erdos_439.variants.pow` verbatim at commit 51d7a0b5e.
+  - title: "plby/lean-proofs: ErdosProblems/Erdos439/PowerSums.lean"
+    authors:
+      - "plby/lean-proofs"
+    id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos439/PowerSums.lean"
+    relationship: "independent"
+    note: >-
+      Reduces the case of k-th powers to a Fourier estimate that is left as a hypothesis, and proves that
+      estimate only for k = 1. It uses a similar change of variables. Nothing is copied from it.
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "05D10"
+    - "11B30"
+    - "11L15"
+
+status:
+  scope: >-
+    Proves `Erdos439.erdos_439`, `Erdos439.erdos_439.variants.pow` and `Erdos439.khalfalah_szemeredi` in
+    full. The proof gives no explicit bounds. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos439.khalfalah_szemeredi"
+      file: "LeanAportes/SquareSums/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/SquareSums/comparator.json"
+    - declaration: "Erdos439.erdos_439"
+      file: "LeanAportes/SquareSums/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/SquareSums/comparator.json"
+    - declaration: "Erdos439.erdos_439.variants.pow"
+      file: "LeanAportes/SquareSums/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/SquareSums/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was found and written in Lean by Claude Opus 5.6 in Claude Code, from the statement alone,
+        in this standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness rests
+    on the Lean kernel, Comparator and the axiom check. The two copied statements were extracted from the
+    formal-conjectures file by a script.
