@@ -1,0 +1,129 @@
+version: "v0.4"
+
+project:
+  name: "The Turán number of the hypercube: the bound of Janzer and Sudakov"
+  description: >-
+    Let ex(n, Q_k) be the largest number of edges of a graph on n vertices that does not contain the
+    k-dimensional hypercube Q_k. Proves that, for every fixed k at least 3, ex(n, Q_k) is at most a
+    constant times n^(2 - 1/(k-1) + 1/((k-1) 2^(k-1))). The statement is copied verbatim from Google
+    DeepMind's formal-conjectures repository, where it is recorded under Erdős Problem 576 as solved
+    without a formal proof. The file gives the bound for every n, with a constant that depends only on k
+    (`CubeTuran.extremalNumber_hypercube_le`).
+
+    The core of the proof is the one of the paper. If many homomorphisms from Q_k to a graph G send two
+    given points to the same vertex, then reflections of the cube and Cauchy's inequality show that many
+    homomorphisms send a whole side of the bipartition to one vertex. Those are stars, and there are few
+    of them when the degrees are bounded in terms of the average. Hatami's inequality gives a lower bound
+    for the number of all homomorphisms, so a graph with enough edges contains Q_k. Three steps are
+    different. The inequality for the hypercube is proved by induction on the dimension, through the graph
+    whose vertices are the ordered edges of G and whose edges are its squares. The two points sent to the
+    same vertex may lie on different sides of the cube, so G need not be bipartite. The regularization
+    lemma of Jiang and Yepremyan is replaced by an induction on the number of vertices: few vertices have
+    large degree, and by induction they meet few edges.
+
+    Research context: Erdős mentioned the problem for hypercubes in 1964, and the order of ex(n, Q_k) is
+    open for every k at least 3 (Erdős Problem 576). Füredi and Alon, Krivelevich and Sudakov gave the
+    exponent 2 - 1/k, and Sudakov and Tomon improved the bound to o(n^(2 - 1/k)). Janzer and Sudakov
+    obtained the first smaller exponent, which answers a question of Liu. For k = 3 the exponent is 13/8,
+    weaker than the 8/5 of Erdős and Simonovits. The audience is researchers in extremal graph theory, in
+    particular on bipartite Turán problems and Sidorenko's conjecture, and Lean users who need the
+    reflection inequality for homomorphism counts or Sidorenko's inequality for hypercubes.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On the Turán number of the hypercube"
+    authors:
+      - "Oliver Janzer"
+      - "Benny Sudakov"
+    id: "https://doi.org/10.1017/fms.2024.27"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Forum Math. Sigma 12 (2024), e38; arXiv:2211.02015v3, the version read for this entry. Theorem 1.4.
+      Lemmas 2.11 and 2.18 are followed closely; Lemma 2.18 is extended to pairs of points on different
+      sides. The number of copies of the cube (Theorem 1.5), the theorem for reflective graphs
+      (Theorem 2.17), bipartite Kneser graphs and rainbow cycles are not formalized.
+  - title: "Graph norms and Sidorenko's conjecture"
+    authors:
+      - "Hamed Hatami"
+    id: "https://doi.org/10.1007/s11856-010-0005-1"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Israel J. Math. 175 (2010), 125-150; arXiv:0806.0047. Only the case used by Janzer and Sudakov, that
+      hypercubes satisfy Sidorenko's inequality, is proved, in `CubeTuran.sidorenko`, by induction on the
+      dimension and without the norms of the paper.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/576.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/576.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `erdos_576.variants.janzer_sudakov` verbatim and the definition
+      `SimpleGraph.hypercube` at commit e67fd72ee. Only the proof that adjacency is symmetric differs.
+  - title: "Induced Turán problem in bipartite graphs: Corollaries.lean"
+    authors:
+      - "Google DeepMind, formal-papers-2024"
+    id: "https://github.com/google-deepmind/formal-papers-2024/blob/HEAD/arxiv/2401.11296/Papers/arxiv_2401_11296/Corollaries.lean"
+    relationship: "independent"
+    note: >-
+      Proves the theorem of Sudakov and Tomon, which gives the weaker bound o(n^(2 - 1/k)) for the
+      hypercube. Nothing is copied from it.
+  - title: "Open Math Agents: proofs/erdos-576.R1.H1.lean"
+    authors:
+      - "Left to Solve"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/1ace010df6fc0a8c419ae94b7b54ed31d7cfbd28/proofs/erdos-576.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Proves the bound n^(8/5) of Erdős and Simonovits for the three-dimensional cube, which is stronger
+      than this entry for k = 3 and does not address k at least 4. Nothing is copied from it.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C35"
+    - "05C60"
+
+status:
+  scope: >-
+    Proves `Erdos576.erdos_576.variants.janzer_sudakov`, an upper bound. Erdős Problem 576, which asks for
+    the order of ex(n, Q_k), stays open and is neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos576.erdos_576.variants.janzer_sudakov"
+      file: "LeanAportes/HypercubeTuran/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/HypercubeTuran/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.6 in Claude Code from the arXiv version of the paper,
+        in this standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and
+        is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness rests
+    on the Lean kernel, Comparator and the axiom check. The copied definition and statement were
+    extracted from the formal-conjectures files by a script.

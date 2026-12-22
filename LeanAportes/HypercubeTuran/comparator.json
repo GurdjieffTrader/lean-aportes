@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.HypercubeTuran.Challenge",
+  "solution_module": "LeanAportes.HypercubeTuran.Solution",
+  "theorem_names": [
+    "Erdos576.erdos_576.variants.janzer_sudakov"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

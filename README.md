@@ -507,3 +507,27 @@ not addressed.
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Janzer and Sudakov: the Turán number of the hypercube
+
+`LeanAportes/HypercubeTuran/` proves `erdos_576.variants.janzer_sudakov` from
+`FormalConjectures/ErdosProblems/576.lean`: for every fixed `k ≥ 3`, a graph on `n` vertices without the
+`k`-dimensional hypercube has at most `O(n^(2 - 1/(k-1) + 1/((k-1) 2^(k-1))))` edges.
+
+- `Challenge.lean`: the statement, copied verbatim from formal-conjectures at commit `e67fd72ee`
+  (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the proof. Reflections of the cube and Cauchy's inequality show that if many
+  homomorphisms identify two points, many send a whole side of the cube to one vertex, and those are few.
+  Sidorenko's inequality for hypercubes (Hatami) is proved by induction on the dimension, and an induction
+  on the number of vertices replaces the regularization lemma of Jiang and Yepremyan.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: O. Janzer and B. Sudakov, *On the Turán number of the hypercube*, Forum Math. Sigma
+12 (2024), e38, [arXiv:2211.02015](https://arxiv.org/abs/2211.02015), Theorem 1.4. The order of the
+extremal number, which is what Erdős Problem 576 asks, is open and is not addressed. For `k = 3` the bound
+`n^(8/5)` of Erdős and Simonovits is stronger.
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
