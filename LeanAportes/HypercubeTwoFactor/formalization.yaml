@@ -63,7 +63,8 @@ related_formalizations:
     note: >-
       Copies the statement `ruskey_savage.variants.two_factor` verbatim at commit e67fd72ee, without the
       `@[category]` attribute, and `SimpleGraph.hypercube` from FormalConjecturesForMathlib at the same
-      commit.
+      commit. In the definition only the proof that adjacency is symmetric was rewritten, because the
+      original leaves an auxiliary lemma with the name of the module, which Comparator rejects.
   - title: "Left to Solve: proofs/opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H1.lean"
     id: "https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H1.lean"
     relationship: "independent"
@@ -119,4 +120,5 @@ review:
   notes: >-
     No human mathematical review of the argument or of the Lean proof beyond the maintainer's
     direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
-    definition and statement were compared as text with the formal-conjectures files.
+    definition and statement were compared as text with the formal-conjectures files; they differ only
+    in the proof that adjacency is symmetric.

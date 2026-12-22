@@ -20,8 +20,10 @@ public import Mathlib
 
 @[expose] public section
 
-/-! `SimpleGraph.hypercube` is copied verbatim from google-deepmind/formal-conjectures (commit
-e67fd72ee), FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Hypercube.lean. The statement
+/-! `SimpleGraph.hypercube` is copied from google-deepmind/formal-conjectures (commit e67fd72ee),
+FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Hypercube.lean. Only the proof that adjacency
+is symmetric is different: the original one, `by simp [eq_comm]`, leaves an auxiliary lemma with the
+name of the module, which Comparator would read as a difference. The statement
 `ruskey_savage.variants.two_factor` is copied verbatim from
 FormalConjectures/Other/RuskeySavage.lean at the same commit, without the `@[category]` attribute.
 
@@ -48,7 +50,7 @@ open scoped Finset
 vectors, and two vertices are adjacent when they differ in exactly one coordinate. -/
 def hypercube (n : ℕ) : SimpleGraph (Fin n → Bool) where
   Adj u v := #{i | u i ≠ v i} = 1
-  symm.symm _ _ := by simp [eq_comm]
+  symm.symm _ _ h := (congrArg Finset.card (Finset.filter_congr fun _ _ ↦ ne_comm)).trans h
   loopless.irrefl _ := by simp
 
 end SimpleGraph
