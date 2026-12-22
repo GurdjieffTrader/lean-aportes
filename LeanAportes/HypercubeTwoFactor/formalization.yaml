@@ -1,0 +1,122 @@
+version: "v0.4"
+
+project:
+  name: "Matchings extend to 2-factors in hypercubes: a theorem of Fink"
+  description: >-
+    Let Q_n be the hypercube graph, whose vertices are the n-bit vectors, two of them adjacent when they
+    differ in one coordinate. Proves that for n at least 2 every matching of Q_n, perfect or not, is
+    contained in a 2-factor: a spanning subgraph in which every vertex has degree 2. The statement is
+    copied verbatim from Google DeepMind's formal-conjectures repository, where it is recorded as solved
+    without a formal proof.
+
+    The proof writes down a fractional 2-factor and rounds it. Every edge starts with weight 2/n. For
+    every 4-cycle that contains an edge of the matching, a fixed amount is added to that edge and to the
+    opposite one and subtracted from the other two, which keeps the sum at every vertex equal to 2. The
+    amount is chosen so that every edge of the matching ends with weight 1, and then every other weight
+    lies between 0 and 1. The hypercube is bipartite, so the weights can be rounded to 0 and 1 with the
+    same sums, keeping the edges of weight 1 (`RuskeySavage.exists_rounding`, from Hall's theorem).
+
+    Research context: Ruskey and Savage asked in 1993 whether every matching of Q_n extends to a
+    Hamiltonian cycle; that question is recorded as open in formal-conjectures and is not addressed here.
+    Kreweras conjectured the case of perfect matchings, which Fink proved in 2007. Vandenbussche and West
+    asked in 2013 for the weaker conclusion treated here, with a 2-factor in place of the Hamiltonian
+    cycle, proved it for n = 5 and left larger n open; Fink proved it for every n in 2019. The theorem is
+    cited in later work on the question, such as Fink and Mütze's proof that every matching extends to a
+    cycle through at least two thirds of the vertices. The audience is researchers in graph theory who
+    work on Hamiltonian cycles in hypercubes and on Gray codes with prescribed edges.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Matchings extend into 2-factors in hypercubes"
+    authors:
+      - "Jiří Fink"
+    id: "https://doi.org/10.1007/s00493-017-3731-8"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 39 (2019), 77-84. Source of the theorem, as cited in formal-conjectures and in
+      arXiv:2401.01769, Theorem 4. The paper itself was not read, so the proof here may or may not be the
+      one it gives.
+  - title: "Extensions to 2-factors in bipartite graphs"
+    authors:
+      - "Jennifer Vandenbussche"
+      - "Douglas B. West"
+    id: "https://doi.org/10.37236/3594"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Electron. J. Combin. 20(3) (2013), P11. Asks whether every matching of a hypercube extends to a
+      2-factor and answers it for dimension 5, through the Ore-Ryser theorem.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/RuskeySavage.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/Other/RuskeySavage.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `ruskey_savage.variants.two_factor` verbatim at commit e67fd72ee, without the
+      `@[category]` attribute, and `SimpleGraph.hypercube` from FormalConjecturesForMathlib at the same
+      commit.
+  - title: "Left to Solve: proofs/opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H1.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Matchings contained in a perfect matching extend to a Hamiltonian cycle. A different statement: it
+      does not cover maximal matchings that are not perfect. The statement was read for this entry; the
+      file was not compiled.
+  - title: "Left to Solve: proofs/opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H2.R1.H1.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H2.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Matchings whose edges use at most three directions extend to a Hamiltonian cycle. A different
+      statement. The statement was read for this entry; the file was not compiled.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C70"
+    - "05C45"
+    - "05C38"
+
+status:
+  scope: >-
+    Proves `RuskeySavage.ruskey_savage.variants.two_factor`. The question of Ruskey and Savage on
+    Hamiltonian cycles is neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "RuskeySavage.ruskey_savage.variants.two_factor"
+      file: "LeanAportes/HypercubeTwoFactor/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/HypercubeTwoFactor/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The argument and the Lean proof were written by Claude Opus 5.6 in Claude Code, in this
+        standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definition and statement were compared as text with the formal-conjectures files.

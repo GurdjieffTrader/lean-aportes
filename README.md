@@ -460,3 +460,26 @@ and is not addressed.
 The Lean proof and the argument for Δ = 14 were written by Claude Opus 5.6 (Anthropic) in Claude Code,
 directed by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the
 Lean kernel and on Comparator.
+
+## Fink: matchings extend to 2-factors in hypercubes
+
+`LeanAportes/HypercubeTwoFactor/` proves `ruskey_savage.variants.two_factor` from
+`FormalConjectures/Other/RuskeySavage.lean`: for n at least 2, every matching of the hypercube `Q_n` is
+contained in a 2-factor, a spanning subgraph in which every vertex has degree 2.
+
+- `Challenge.lean`: the statement, copied verbatim from formal-conjectures at commit `e67fd72ee`
+  (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the proof. It writes down a fractional 2-factor in which the edges of the matching
+  have weight 1, by moving weight around the 4-cycles that contain them, and rounds it with Hall's
+  theorem.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: J. Fink, *Matchings extend into 2-factors in hypercubes*, Combinatorica 39 (2019),
+77-84. The paper was not read, so its proof may or may not be this one. The question of Ruskey and
+Savage, which asks for a Hamiltonian cycle in place of the 2-factor, is open and is not addressed.
+
+The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed
+by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the Lean
+kernel and on Comparator.

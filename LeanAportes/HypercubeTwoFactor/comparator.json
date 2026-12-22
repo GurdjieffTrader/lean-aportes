@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.HypercubeTwoFactor.Challenge",
+  "solution_module": "LeanAportes.HypercubeTwoFactor.Solution",
+  "theorem_names": [
+    "RuskeySavage.ruskey_savage.variants.two_factor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
