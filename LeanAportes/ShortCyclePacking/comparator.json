@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LeanAportes.ShortCyclePacking.Challenge",
+  "solution_module": "LeanAportes.ShortCyclePacking.Solution",
+  "theorem_names": [
+    "ShortCyclePacking.fractional_packing_le",
+    "ShortCyclePacking.card_packing_le",
+    "ShortCyclePacking.card_packing_sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -334,6 +334,39 @@ The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in C
 by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the Lean
 kernel and on Comparator.
 
+## Packings of shortest directed cycles and nonadjacent pairs
+
+`LeanAportes/ShortCyclePacking/` proves a bound for fractional packings with the constant of a
+conjecture of Sullivan. Let G be a finite digraph without directed cycles of length at most m, m ≥ 3,
+and let γ be the number of pairs of distinct vertices joined by no arc. If nonnegative weights on the
+directed cycles of length m + 1 add up to at most 1 on every arc, their total is at most
+2γ/((m + 1)(m − 2)). In particular, G has at most that many directed cycles of length m + 1 without
+common arcs. For m = 3 the bound is γ/2.
+
+- `fractional_packing_le`: the bound for weights. `card_packing_le`: the bound for a set of cycles without
+  common arcs. `card_packing_sharp`: the directed cycle of length m + 1 attains equality for every m ≥ 3.
+- `Challenge.lean`: the definitions and the statements, importing only Mathlib.
+- `Solution.lean`: the proof. The packing gives a random cycle. Among the distributions with the same pairs
+  of consecutive vertices, the one of largest entropy makes the two parts of the cycle independent given
+  the two vertices that separate them. Submodularity then gives, for each distance d from 2 to m − 1, at
+  least (m + 1)F pairs of vertices at distance d along the cycles, where F is the total weight. These
+  pairs are not adjacent, and each one has a single distance.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Chudnovsky, Seymour and Sullivan ([arXiv:math/0702147](https://arxiv.org/abs/math/0702147), Conjecture
+1.2) conjecture that γ/2 arcs are enough to meet all the directed cycles when m = 3, and Sullivan
+conjectures 2γ/((m + 1)(m − 2)) for every m ≥ 3 (Conjecture 1.3 of
+[arXiv:1204.4516](https://arxiv.org/abs/1204.4516)). Those conjectures would imply this theorem. They are
+not proved here: the theorem gives no set of arcs to delete and does not treat packings that use longer
+cycles.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+The statement, the argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code,
+directed by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the Lean
+kernel and on Comparator. A web search and a reading of eight related papers on 2026-12-22 found no earlier
+statement of the bound; the search was not exhaustive.
+
 ## Build
 
 ```bash
