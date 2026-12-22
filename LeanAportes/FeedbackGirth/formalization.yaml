@@ -1,0 +1,128 @@
+version: "v0.4"
+
+project:
+  name: "Directed graphs without short cycles: feedback arcs in terms of the girth (Fox, Keevash and Sudakov)"
+  description: >-
+    For a digraph G, let beta(G) be the least number of arcs whose deletion leaves G without directed
+    cycles, and gamma(G) the number of unordered pairs of distinct non-adjacent vertices. Proves that
+    there is an absolute constant c such that beta(G) is at most c gamma(G)/r^2 whenever every directed
+    cycle of the finite digraph G has length at least r, for r at least 4. The statement is copied
+    verbatim from Google DeepMind's formal-conjectures repository, where it is recorded as solved without
+    a formal proof. The file also gives the explicit constant 262144 (`ShortCycles.feedback_le`), which
+    was not optimized; the paper has 800 for digraphs without directed cycles of length at most r.
+
+    The proof follows the plan of the paper. Balls around a vertex grow fast unless one of them has few
+    arcs leaving it, and an out-ball and an in-ball of radius less than r/2 are disjoint apart from the
+    centre, so some set with at most half of the vertices has a small cut. The arcs of the cut are
+    deleted and induction is used on both sides, with a potential in terms of gamma that pays for the
+    cuts when the digraph is nearly complete. Two steps are different: a direct count replaces the two
+    lemmas of the paper on nearly complete digraphs, and the growth of the balls is bounded without
+    square roots. For small r the theorem of Chudnovsky, Seymour and Sullivan is used and proved in the
+    file.
+
+    Research context: Chudnovsky, Seymour and Sullivan proved in 2008 that beta(G) is at most gamma(G)
+    when G has no directed cycle of length at most 3, and conjectured gamma(G)/2. Sullivan asked for a
+    bound f(r) gamma(G) with f(r) tending to 0 for digraphs without directed cycles of length at most r,
+    and conjectured the exact value. Fox, Keevash and Sudakov answered the question in 2010 with the
+    order 1/r^2, which blow-ups of directed cycles show to be the right one. Both conjectures are recorded
+    as open in formal-conjectures and are not addressed here. The audience is researchers in graph theory
+    who work on short cycles and feedback arc sets in digraphs, and Lean users who need the growth of
+    balls or a feedback arc bound for `Digraph`.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Directed graphs without short cycles"
+    authors:
+      - "Jacob Fox"
+      - "Peter Keevash"
+      - "Benny Sudakov"
+    id: "https://doi.org/10.1017/S0963548309990460"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Combin. Probab. Comput. 19 (2010), 285-301; arXiv:0809.4690, the version read for this entry.
+      Theorem 1.1, with a larger constant. Theorem 1.2 on edge expansion is not stated here, and
+      Theorems 1.4 and 1.5 on the lengths of the cycles of a digraph are not formalized. The examples
+      that show that the order 1/r^2 is best possible are not formalized either.
+  - title: "Cycles in dense digraphs"
+    authors:
+      - "Maria Chudnovsky"
+      - "Paul Seymour"
+      - "Blair D. Sullivan"
+    id: "https://doi.org/10.1007/s00493-008-2331-z"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 28 (2008), 1-18; arXiv:math/0702147. Theorem 1.1, that beta(G) is at most gamma(G)
+      for 3-free digraphs, is proved in `ShortCycles.css` and used for small r, as Fox, Keevash and
+      Sudakov do.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/ChudnovskySeymourSullivan.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/Other/ChudnovskySeymourSullivan.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `IsFree`, `IsAcyclic`, `nonEdgeCount` and `deleteArcs` and the statement
+      `chudnovsky_seymour_sullivan.variants.fox_keevash_sudakov` verbatim at commit e67fd72ee, without
+      the `@[category]` attribute.
+  - title: "Cycles in dense digraphs: feedback arcs and non-adjacent pairs (Chudnovsky, Seymour and Sullivan)"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/master/LeanAportes/CyclesDense"
+    relationship: "builds-on"
+    note: >-
+      An earlier entry of the same repository. Its induction is adapted here as `ShortCycles.css`, which
+      gives the bound for small r.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C35"
+    - "05C38"
+
+status:
+  scope: >-
+    Proves `ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.fox_keevash_sudakov`.
+    The conjectures of Chudnovsky, Seymour and Sullivan and of Sullivan on the best constants are neither
+    stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.fox_keevash_sudakov"
+      file: "LeanAportes/FeedbackGirth/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FeedbackGirth/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.6 in Claude Code from the arXiv version of the paper,
+        in this standalone Mathlib-only project (Lean 4.36.0). The induction for small r was adapted from
+        an earlier entry written by Claude Opus 5.5. The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness rests
+    on the Lean kernel, Comparator and the axiom check. The copied definitions and statement were
+    extracted from the formal-conjectures file by a script.

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.FeedbackGirth.Challenge",
+  "solution_module": "LeanAportes.FeedbackGirth.Solution",
+  "theorem_names": [
+    "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.fox_keevash_sudakov"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

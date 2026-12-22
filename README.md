@@ -483,3 +483,27 @@ Savage, which asks for a Hamiltonian cycle in place of the 2-factor, is open and
 The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed
 by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the Lean
 kernel and on Comparator.
+
+## Fox, Keevash and Sudakov: directed graphs without short cycles
+
+`LeanAportes/FeedbackGirth/` proves `chudnovsky_seymour_sullivan.variants.fox_keevash_sudakov` from
+`FormalConjectures/Other/ChudnovskySeymourSullivan.lean`: there is a constant `c` such that a finite
+digraph in which every directed cycle has length at least `r ≥ 4` becomes acyclic after deleting at most
+`cγ/r²` arcs, where `γ` is the number of pairs of non-adjacent vertices.
+
+- `Challenge.lean`: the statement, copied verbatim from formal-conjectures at commit `e67fd72ee`
+  (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the proof, with the explicit constant 262144. Balls around a vertex grow fast unless
+  one of them has a small cut; the cut is deleted and induction is used on both sides. For small `r` it
+  uses the bound `γ` of Chudnovsky, Seymour and Sullivan, adapted from `CyclesDense`.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: J. Fox, P. Keevash and B. Sudakov, *Directed graphs without short cycles*, Combin.
+Probab. Comput. 19 (2010), 285-301, [arXiv:0809.4690](https://arxiv.org/abs/0809.4690), Theorem 1.1. The
+conjectures of Chudnovsky, Seymour and Sullivan and of Sullivan on the best constants are open and are
+not addressed.
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

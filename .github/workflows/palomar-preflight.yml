@@ -374,3 +374,14 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/HypercubeTwoFactor/comparator.json","formalization_metadata_path":"LeanAportes/HypercubeTwoFactor/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  feedbackgirth:
+    if: ${{ inputs.solo == '' || inputs.solo == 'feedbackgirth' }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preflightfks
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"LeanAportes/FeedbackGirth/comparator.json","formalization_metadata_path":"LeanAportes/FeedbackGirth/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
