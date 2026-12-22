@@ -48,7 +48,7 @@ sources:
       - "Andrew D. King"
     id: "https://arxiv.org/abs/0911.1741"
     type: "paper"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "n/a"
     note: >-
       J. Graph Theory 67 (2011), 300-305. Source of the theorem on hitting sets. The Lean proof used
