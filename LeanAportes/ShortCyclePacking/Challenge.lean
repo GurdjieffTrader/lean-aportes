@@ -25,6 +25,8 @@ arXiv:1204.4516). -/
 
 open Finset
 
+universe u
+
 namespace ShortCyclePacking
 
 /-- `c` is a closed walk of length `n` in `G`: there is an arc from `c i` to `c (i + 1)` for every `i`,
@@ -53,7 +55,7 @@ open scoped Classical in
 `(m + 1) (m - 2) ∑ f ≤ 2 γ(G)`. The value `2 γ(G) / ((m + 1) (m - 2))` is the one that Sullivan
 conjectures for the least number of arcs that meet all directed cycles. In an `m`-free digraph the
 closed walks of length `m + 1` are the directed cycles of that length, with a starting point. -/
-theorem fractional_packing_le {V : Type*} [Fintype V] (G : Digraph V) (m : ℕ) (hG : IsFree G m)
+theorem fractional_packing_le {V : Type u} [Fintype V] (G : Digraph V) (m : ℕ) (hG : IsFree G m)
     (f : (ZMod (m + 1) → V) → ℝ) (hf : ∀ c, 0 ≤ f c) (hW : ∀ c, f c ≠ 0 → IsClosedWalk G c)
     (hcap : ∀ a b, ∑ c, f c * ((univ.filter fun i => c i = a ∧ c (i + 1) = b).card : ℝ) ≤ 1) :
     ((m : ℝ) + 1) * ((m : ℝ) - 2) * ∑ c, f c ≤ 2 * nonAdjCount G := by
@@ -62,7 +64,7 @@ theorem fractional_packing_le {V : Type*} [Fintype V] (G : Digraph V) (m : ℕ) 
 /-- In an `m`-free digraph, a set `S` of directed cycles of length `m + 1` that pairwise have no common
 arc satisfies `(m + 1) (m - 2) |S| ≤ 2 γ(G)`. For `m ≤ 2` the subtraction gives `0` and the statement
 is empty. -/
-theorem card_packing_le {V : Type*} [Fintype V] (G : Digraph V) (m : ℕ) (hG : IsFree G m)
+theorem card_packing_le {V : Type u} [Fintype V] (G : Digraph V) (m : ℕ) (hG : IsFree G m)
     (S : Finset (ZMod (m + 1) → V)) (hW : ∀ c ∈ S, IsClosedWalk G c)
     (hS : ∀ c ∈ S, ∀ c' ∈ S, ∀ i j, c i = c' j → c (i + 1) = c' (j + 1) → c = c' ∧ i = j) :
     (m + 1) * (m - 2) * S.card ≤ 2 * nonAdjCount G := by
