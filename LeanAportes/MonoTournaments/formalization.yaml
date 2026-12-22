@@ -1,0 +1,119 @@
+version: "v0.4"
+
+project:
+  name: "Monochromatic paths in arc-coloured tournaments: a theorem of Shen"
+  description: >-
+    Colour the arcs of a finite tournament with any number of colours. Proves that if no triangle,
+    directed or transitive, has three arcs of three distinct colours, then some vertex reaches every
+    other vertex by a monochromatic directed path. The statement is copied verbatim from Google
+    DeepMind's formal-conjectures repository, where it is recorded as solved without a formal proof.
+
+    The proof takes a minimal set of vertices with no vertex reaching all of it. Then every vertex v
+    of the set has a vertex f(v) that reaches the whole set except v, and f is a permutation. If p is
+    the preimage of v, a monochromatic path of colour d goes from f(v) to p, no arc between v and that
+    path has colour d, and the condition on triangles forces all those arcs to have one colour
+    (`SandsSauerWoodrow.colour_const`). So the arcs from p to v and from v to f(v) have the same
+    colour, and going round a cycle of f gives a monochromatic path from f(v) to v.
+
+    Research context: Sands, Sauer and Woodrow proved in 1982 that two colours always suffice, and
+    asked whether three colours do when there is no directed triangle with three colours; that
+    question is recorded as open in formal-conjectures and is not addressed here. Shen's theorem is
+    the version of it for any number of colours, with transitive triangles excluded as well. In the
+    literature on kernels by monochromatic paths, started by that question, the conclusion says that
+    the tournament with its arcs reversed has a kernel with one vertex, and Shen's condition is the
+    one that later papers on m-coloured tournaments weaken or replace. The audience is researchers in
+    graph theory who work on kernels in arc-coloured digraphs.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On monochromatic paths in m-coloured tournaments"
+    authors:
+      - "Shen Minggang"
+    id: "https://doi.org/10.1016/0095-8956(88)90059-7"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. B 45 (1988), 108-111. Source of the theorem, as cited in
+      formal-conjectures, in arXiv:0904.1967 and in Contrib. Discrete Math. 7(2) (2012). The paper
+      itself was not read, so the proof here may or may not be the one it gives. The examples showing
+      that the condition on transitive triangles is needed for five or more colours are not
+      formalized.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/SandsSauerWoodrow.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/d0b02dda04c8e10237b0695d50a0bf455542d5dd/FormalConjectures/Other/SandsSauerWoodrow.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `MonoReachable` and `HasRainbowTriangle` and the statement
+      `sands_sauer_woodrow.variants.shen` verbatim at commit d0b02dda0, without the `@[category]`
+      attribute, and `Digraph.IsTournament` from FormalConjecturesForMathlib at the same commit.
+  - title: "Left to Solve: proofs/opg-monochromatic-reachability-vs-rainbow-triangles.R1.H1.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/opg-monochromatic-reachability-vs-rainbow-triangles.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Three colours, with at most two of them at each vertex. This and four other files on the same
+      problem in that repository treat other special cases with three colours. Read for this entry, not
+      compiled.
+  - title: "The four-colour Sands-Sauer-Woodrow variant: a Lean counterexample"
+    id: "https://github.com/kbuehler17/ssw-four-colours-lean/tree/867f4bd2c714898b1cba794abfa8f2524b5cb073"
+    relationship: "independent"
+    note: >-
+      PALOMAR-2026-12-21-000079. A different statement: with four colours, excluding only directed
+      triangles with three colours is not enough.
+  - title: "A formal proof of the Sands-Sauer-Woodrow theorem using the Rocq prover and mathcomp/ssreflect"
+    authors:
+      - "Jean-Philippe Chancelier"
+    id: "https://arxiv.org/abs/2604.21376"
+    relationship: "independent"
+    note: >-
+      The theorem on two colours, in Rocq. Not read for this entry.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C15"
+    - "05C38"
+
+status:
+  scope: >-
+    Proves `SandsSauerWoodrow.sands_sauer_woodrow.variants.shen`. The question of Sands, Sauer and
+    Woodrow on three colours is neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "SandsSauerWoodrow.sands_sauer_woodrow.variants.shen"
+      file: "LeanAportes/MonoTournaments/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/MonoTournaments/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The argument and the Lean proof were written by Claude Opus 5.6 in Claude Code, in this
+        standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions and statement were compared as text with the formal-conjectures file.

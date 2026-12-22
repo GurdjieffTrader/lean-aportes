@@ -375,3 +375,28 @@ lake exe cache get && lake build
 
 Lean 4.36.0, Mathlib v4.36.0. Licence: Apache-2.0 (the copied definitions and statements are
 © The Formal Conjectures Authors, Apache-2.0).
+
+## Shen: monochromatic paths in arc-coloured tournaments
+
+`LeanAportes/MonoTournaments/` proves `sands_sauer_woodrow.variants.shen` from
+`FormalConjectures/Other/SandsSauerWoodrow.lean`: if the arcs of a finite tournament are coloured with
+any number of colours and no triangle, directed or transitive, has three arcs of three distinct
+colours, then some vertex reaches every other vertex by a monochromatic directed path.
+
+- `Challenge.lean`: the definitions and the statement, copied verbatim from formal-conjectures at
+  commit `d0b02dda0` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the proof. In a minimal counterexample every vertex v has a vertex f(v) that reaches
+  everything except v, and f is a permutation. The condition on triangles makes the arcs from p to f(p)
+  and from f(p) to f(f(p)) have the same colour (`colour_const`), so a cycle of f is monochromatic and
+  f(v) reaches v after all.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: Shen Minggang, *On monochromatic paths in m-coloured tournaments*, J. Combin.
+Theory Ser. B 45 (1988), 108-111. The paper was not read, so its proof may or may not be this one. The
+question of Sands, Sauer and Woodrow on three colours is not addressed.
+
+The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed
+by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the Lean
+kernel and on Comparator.

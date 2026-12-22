@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.MonoTournaments.Challenge",
+  "solution_module": "LeanAportes.MonoTournaments.Solution",
+  "theorem_names": [
+    "SandsSauerWoodrow.sands_sauer_woodrow.variants.shen"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
