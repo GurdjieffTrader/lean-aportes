@@ -428,3 +428,35 @@ linearization conjecture in dimensions 3 and higher is not addressed.
 The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed
 by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the Lean
 kernel and on Comparator.
+
+## Cranston and Rabern: graphs with χ = Δ have big cliques
+
+`LeanAportes/BigCliques/` proves `borodin_kostochka_conjecture.variants.big_cliques` from
+`FormalConjectures/Other/BorodinKostochkaConjecture.lean`: a finite graph with maximum degree Δ at
+least 13 and no clique on more than Δ - 4 vertices can be coloured with Δ - 1 colours.
+
+- `Challenge.lean`: the statement, copied verbatim from formal-conjectures at commit `e67fd72ee`
+  (Apache-2.0), importing only Mathlib.
+- `Parts.lean`, `Transitivity.lean`, `Minimal.lean`, `Labels.lean`, `Moves.lean`,
+  `DegreeThirteen.lean`: the case Δ = 13, following the paper. The vertices are split into four parts
+  with three colours each and one uncoloured vertex, which lies in a K₄ of its part. Vertices are sent
+  from one K₄ to the next until a clique on 10 vertices appears.
+- `Boundary.lean`: cliques on 10 vertices in a graph with Δ = 14, where King's theorem does not apply. A
+  direct recolouring argument replaces the list colouring lemmas of the paper.
+- `Solution.lean`: the induction on Δ and the statement.
+- `Brooks.lean`: Brooks' theorem, adapted from
+  [Left to Solve](https://github.com/lefttosolve2/open-math-agents) (Apache-2.0).
+- `Transversals.lean`: the theorems of Haxell, Hajnal and King, adapted from
+  [formal-papers](https://github.com/google-deepmind/formal-papers) (Apache-2.0).
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: D. W. Cranston and L. Rabern, *Graphs with χ = Δ have big cliques*, SIAM J.
+Discrete Math. 29 (2015), 1792-1814, [arXiv:1305.3526](https://arxiv.org/abs/1305.3526). The
+Borodin-Kostochka conjecture, which allows cliques on up to Δ - 1 vertices and starts at Δ = 9, is open
+and is not addressed.
+
+The Lean proof and the argument for Δ = 14 were written by Claude Opus 5.6 (Anthropic) in Claude Code,
+directed by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the
+Lean kernel and on Comparator.

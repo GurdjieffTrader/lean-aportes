@@ -1,0 +1,128 @@
+version: "v0.4"
+
+project:
+  name: "Graphs with chromatic number equal to the maximum degree have big cliques: a theorem of Cranston and Rabern"
+  description: >-
+    Proves that a finite graph with maximum degree Δ at least 13 and no clique on more than Δ - 4
+    vertices can be coloured with Δ - 1 colours. This is Theorem 1 of Cranston and Rabern (SIAM J.
+    Discrete Math., 2015). The statement is copied verbatim from Google DeepMind's formal-conjectures
+    repository, where it is recorded as solved without a formal proof.
+
+    The proof is by induction on Δ. The case Δ = 13 follows the paper: the vertices are split into four
+    parts, each coloured with three colours except for one uncoloured vertex, with as few edges inside
+    the parts as possible. By Brooks' theorem the uncoloured vertex lies in a K₄ that is a component of
+    its part, and a vertex of that K₄ can be sent to another part, where it completes a new K₄. A
+    sequence of such moves cannot go on for ever, and where it stops there is a clique on 10 vertices.
+    For Δ at least 14, an independent set that meets every clique on Δ - 4 vertices is removed. For
+    Δ at least 15 it is given by King's theorem. At Δ = 14 with cliques on 10 vertices, where King's
+    hypothesis just fails, a direct recolouring argument (`BigCliques.limit_triple`) replaces the list
+    colouring lemmas of the paper.
+
+    Research context: Borodin and Kostochka conjectured in 1977 that for Δ at least 9 every graph
+    without a clique on Δ vertices can be coloured with Δ - 1 colours. That is open and is neither
+    stated nor proved here. This theorem needs a stronger hypothesis on cliques, Δ - 4 in place of
+    Δ - 1, and holds from Δ = 13 on. The audience is researchers in graph colouring.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Graphs with χ = Δ have big cliques"
+    authors:
+      - "Daniel W. Cranston"
+      - "Landon Rabern"
+    id: "https://arxiv.org/abs/1305.3526"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      SIAM J. Discrete Math. 29 (2015), 1792-1814. Theorem 1, read in version 3 on arXiv. The case
+      Δ = 13 follows Lemmas 4 to 9 of the paper, with four parts of three colours. The hitting set of
+      Lemma 14 is obtained in another way: King's theorem for Δ at least 15 and `BigCliques.limit_triple`
+      for Δ = 14, so Lemmas 11 and 12 on list colourings are not used. Theorem 2 and the general form of
+      Theorem 3 are not formalized.
+  - title: "Hitting all maximum cliques with a stable set using lopsided independent transversals"
+    authors:
+      - "Andrew D. King"
+    id: "https://arxiv.org/abs/0911.1741"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      J. Graph Theory 67 (2011), 300-305. Source of the theorem on hitting sets. The Lean proof used
+      here is the one in google-deepmind/formal-papers. The paper itself was not read.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/BorodinKostochkaConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/Other/BorodinKostochkaConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `borodin_kostochka_conjecture.variants.big_cliques` verbatim at commit
+      e67fd72ee, without the `@[category]` attribute.
+  - title: "Formal Papers: PaperLib/Combinatorics/SimpleGraph/VertexStability/King.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/1e485778ff7183fbda26b06d4b82a590fb6cd783/PaperLib/Combinatorics/SimpleGraph/VertexStability/King.lean"
+    relationship: "builds-on"
+    note: >-
+      `Transversals.lean` is copied and adapted from this file (Apache-2.0): Haxell's lopsided
+      transversal theorem, Hajnal's lemma on maximum cliques and King's theorem on hitting sets.
+  - title: "Left to Solve: proofs/opg-the-borodin-kostochka-conjecture.R1.H1.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/54817eb3d41cd15435e99bdf0ca594357abf3685/proofs/opg-the-borodin-kostochka-conjecture.R1.H1.lean"
+    relationship: "builds-on"
+    note: >-
+      `Brooks.lean` is copied and adapted from this file (Apache-2.0), a proof of Brooks' theorem. It is
+      used here for graphs of maximum degree 3.
+  - title: "Formal Papers: PaperLib/Combinatorics/SimpleGraph/BorodinKostochka.lean and MozhanPartition"
+    id: "https://github.com/google-deepmind/formal-papers/blob/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib/Combinatorics/SimpleGraph/BorodinKostochka.lean"
+    relationship: "independent"
+    note: >-
+      Other results around the conjecture: the bound ω ≥ (Δ + 1) / 2 of Borodin and Kostochka, the
+      reduction of the conjecture to Δ = 9, and Mozhan partitions for graphs with χ = Δ = 9. They do not
+      include this theorem and are not used here.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C69"
+    - "05C35"
+
+status:
+  scope: >-
+    Proves `BorodinKostochkaConjecture.borodin_kostochka_conjecture.variants.big_cliques`. The
+    Borodin-Kostochka conjecture itself is neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "BorodinKostochkaConjecture.borodin_kostochka_conjecture.variants.big_cliques"
+      file: "LeanAportes/BigCliques/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/BigCliques/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.6 read the paper and wrote the Lean proof and the argument for Δ = 14 in Claude
+        Code, in this standalone Mathlib-only project (Lean 4.36.0). `Brooks.lean` and
+        `Transversals.lean` are adapted from the two repositories named above. The human maintainer
+        directed the work and is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The statement was
+    copied by a script from the formal-conjectures file.

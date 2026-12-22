@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.BigCliques.Challenge",
+  "solution_module": "LeanAportes.BigCliques.Solution",
+  "theorem_names": [
+    "BorodinKostochkaConjecture.borodin_kostochka_conjecture.variants.big_cliques"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
