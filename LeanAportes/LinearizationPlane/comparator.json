@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.LinearizationPlane.Challenge",
+  "solution_module": "LeanAportes.LinearizationPlane.Solution",
+  "theorem_names": [
+    "LinearizationConjecture.linearization_conjecture.variants.dim_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

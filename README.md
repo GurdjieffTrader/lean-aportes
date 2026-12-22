@@ -400,3 +400,31 @@ question of Sands, Sauer and Woodrow on three colours is not addressed.
 The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed
 by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the Lean
 kernel and on Comparator.
+
+## Gutwirth: actions of C* on the affine plane are linearizable
+
+`LeanAportes/LinearizationPlane/` proves `linearization_conjecture.variants.dim_two` from
+`FormalConjectures/Wikipedia/LinearizationConjecture.lean`: every grading of ℂ[x, y] by the integers
+has two homogeneous elements that generate the ring. Equivalently, every algebraic action of ℂ* on the
+affine plane is linear in suitable algebraic coordinates; that equivalence is not formalized.
+
+- `Challenge.lean`: the definition and the statement, copied verbatim from formal-conjectures at commit
+  `e67fd72ee` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the proof. All homogeneous elements of nonzero degree vanish at some point p
+  (`span_ne_top`): otherwise a closed 1-form, which is exact, would give a polynomial with Euler
+  derivative 1. Two prime homogeneous elements u, v are local coordinates at p, and modulo every power
+  of the maximal ideal of p a homogeneous element is a combination of monomials in u and v of its own
+  degree. If the degrees of u and v have the same strict sign, there are finitely many such monomials;
+  if both are zero, the grading is trivial; otherwise Krull's intersection theorem gives that u or v
+  divides every homogeneous element vanishing at p.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: A. Gutwirth, *The action of an algebraic torus on the affine plane*, Trans. Amer.
+Math. Soc. 105 (1962), 407-414. The paper was not read, so its proof may or may not be this one. The
+linearization conjecture in dimensions 3 and higher is not addressed.
+
+The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed
+by Gonzalo Olivares Velázquez. There was no separate human review; correctness rests on the Lean
+kernel and on Comparator.

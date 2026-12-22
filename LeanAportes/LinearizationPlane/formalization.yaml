@@ -1,0 +1,102 @@
+version: "v0.4"
+
+project:
+  name: "Torus actions on the affine plane are linearizable: a theorem of Gutwirth"
+  description: >-
+    Proves that every grading of the polynomial ring C[x, y] by the integers has two homogeneous
+    elements that generate the ring. In geometric terms, every algebraic action of the multiplicative
+    group C* on the affine plane is linear in suitable algebraic coordinates. The statement is copied
+    verbatim from Google DeepMind's formal-conjectures repository, where it is recorded as solved
+    without a formal proof.
+
+    The proof has three steps. First, the homogeneous elements of nonzero degree generate a proper
+    ideal (`LinearizationConjecture.span_ne_top`), so by the Nullstellensatz they all vanish at some
+    point p. If they generated the ring, a relation between them would give a closed 1-form whose
+    contraction with the Euler derivation is 1; closed forms on the plane are exact, and the primitive
+    would be a polynomial whose Euler derivative is 1, which is impossible. Second, there are two prime
+    homogeneous elements u and v that vanish at p and have nonzero Jacobian there, and modulo every
+    power of the maximal ideal of p a homogeneous element is a combination of monomials in u and v of
+    its own degree (`exists_homogeneous_jet`). Third, if the degrees of u and v have the same strict
+    sign, only finitely many monomials have a given degree and the element is a polynomial in u and v;
+    if both degrees are zero, the grading is trivial and x and y work; otherwise Krull's intersection theorem shows that u or v divides every homogeneous element that
+    vanishes at p, and induction on the total degree finishes the proof.
+
+    Research context: this is the case n = 2 of the linearization conjecture for actions of C* on
+    affine n-space. The case n = 3 is a theorem of Kaliman, Koras, Makar-Limanov and Russell, and the
+    question is recorded as open in formal-conjectures for n at least 4; neither is addressed here. The
+    audience is researchers in affine algebraic geometry who study torus actions on affine spaces and
+    on contractible affine varieties, for whom the plane is the base case.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The action of an algebraic torus on the affine plane"
+    authors:
+      - "A. Gutwirth"
+    id: "https://doi.org/10.1090/S0002-9947-1962-0141664-0"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Trans. Amer. Math. Soc. 105 (1962), 407-414. Source of the theorem, as cited in
+      formal-conjectures. The paper itself was not read, so the proof here may or may not be the one it
+      gives.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/LinearizationConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/Wikipedia/LinearizationConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definition `LinearizationProp` and the statement
+      `linearization_conjecture.variants.dim_two` verbatim at commit e67fd72ee, without the
+      `@[category]` attribute.
+
+classification:
+  arxiv:
+    - "math.AG"
+    - "math.AC"
+  msc2020:
+    - "14R20"
+    - "14L30"
+    - "13A02"
+
+status:
+  scope: >-
+    Proves `LinearizationConjecture.linearization_conjecture.variants.dim_two`, in the graded form
+    used by formal-conjectures. The correspondence between gradings and algebraic actions of C* is not
+    formalized. The cases n = 3 and n at least 4 are neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "LinearizationConjecture.linearization_conjecture.variants.dim_two"
+      file: "LeanAportes/LinearizationPlane/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/LinearizationPlane/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The argument and the Lean proof were written by Claude Opus 5.6 in Claude Code, in this
+        standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definition and statement were compared as text with the formal-conjectures file.
