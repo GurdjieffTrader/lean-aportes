@@ -36,6 +36,17 @@ project:
   license: "Apache-2.0"
 
 sources:
+  - title: "Fractional packings of shortest directed cycles in m-free digraphs: bound and entropy proof"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/master/LeanAportes/ShortCyclePacking"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      The bound for packings and its proof are first presented in this file, as far as a web search and a
+      reading of eight related papers on 2026-12-22 show; the search was not exhaustive. The constant is
+      the one of the conjectures in the two papers below, which are about arcs to delete.
   - title: "Cycles in dense digraphs"
     authors:
       - "Maria Chudnovsky"
