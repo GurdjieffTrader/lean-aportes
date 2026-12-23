@@ -1,0 +1,140 @@
+version: "v0.4"
+
+project:
+  name: "The Brown–Erdős–Sós lower bound for sparse hypergraphs"
+  description: >-
+    Proves the general lower bound of Brown, Erdős and Sós (1973): for integers r >= 2, k > r and s > 1 there is c > 0
+    such that, for all large n, some r-uniform hypergraph on n vertices has at least c n^((rs-k)/(s-1)) edges and no k
+    vertices that span s or more of them (`Erdos1157.erdos_1157.lower_bound`). The statement and its definitions are
+    copied verbatim from Google DeepMind's formal-conjectures repository, where the bound belongs to Erdős Problem 1157
+    and is recorded as solved without a formal proof. The package also proves that the bound has the exact order
+    whenever k = s(r-t) + t for an integer t with 0 <= t < r: the exponent is then t, and the maximum number of edges
+    is Θ(n^t) (`Erdos1157.integer_exponent`). The paper remarks, without proof, that its bound is best possible when
+    s-1 divides rs-k, which is this case.
+
+    The lower bound is the deletion argument of the paper with another way of sampling. The paper averages over the
+    hypergraphs with a fixed number of edges and removes every edge that lies in a bad k-set. Here the average is over
+    all functions from the r-sets to q values. Some function sends to 0 at least N/q - B/q^s more r-sets than forbidden
+    families, where N is the number of r-sets and B <= C(C(k,r),s) n^k is the number of families of s r-sets that lie in
+    a common k-set. Removing one r-set from each forbidden family that is sent to 0 leaves an admissible hypergraph.
+    With q of order n^((k-r)/(s-1)) the
+    first term is at least twice the second. For the upper bound with k = s(r-t) + t, assign to each edge one of its
+    t-subsets. If there were more than (s-1) C(n,t) edges, some t-set would be assigned to s of them, and these s edges
+    lie within t + s(r-t) = k vertices.
+
+    Research context: the extremal functions of Brown, Erdős and Sós are the source of the Ruzsa-Szemerédi (6,3)-theorem
+    and of the Brown–Erdős–Sós conjecture, and this bound is the main result of the paper that introduced them for every
+    r. Shangguan and Tamo improve it by a power of log n for some parameters and apply the improvement to
+    parent-identifying set systems, combinatorial batch codes and locally recoverable codes. The audience is
+    researchers in extremal hypergraph theory and in coding theory who use sparse hypergraphs, and Lean users who need
+    the deletion method for uniform hypergraphs.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Some extremal problems on r-graphs"
+    authors:
+      - "W. G. Brown"
+      - "P. Erdős"
+      - "V. T. Sós"
+    id: "https://real.mtak.hu/110443/"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      New Directions in the Theory of Graphs, Academic Press, 1973, pp. 53-63. The theorem of Section 4, which the paper
+      calls its main result, is the lower bound proved here; its f(n; k, s) is the extremal number plus one. The proof
+      follows the counting and deletion argument of the paper, with functions to a set of q values in place of
+      hypergraphs with a fixed number of edges. The upper bound for integer exponents is stated there without proof.
+  - title: "On an extremal hypergraph problem of Brown, Erdős and Sós"
+    authors:
+      - "Noga Alon"
+      - "Asaf Shapira"
+    id: "https://web.math.princeton.edu/~nalon/PDFS/asaferdos4.pdf"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      States the order n^t for k = s(r-t) + t, with 2 <= t < r and s >= 3, as a result of Brown, Erdős and Sós, and
+      gives in its introduction the observation on t-subsets used here for the upper bound.
+  - title: "Sparse hypergraphs with applications to coding theory"
+    authors:
+      - "Chong Shangguan"
+      - "Itzhak Tamo"
+    id: "https://arxiv.org/abs/1902.05903"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Later work that improves the bound by a power of log n when gcd(s-1, rs-k) = 1, with applications to codes. Only
+      its abstract was consulted.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1157.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/ErdosProblems/1157.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `erdos_1157.lower_bound` and the definitions it uses verbatim at commit c92e9b90b.
+      `integer_exponent` is not in that file.
+  - title: "Left to Solve: proofs/Erdos1157.erdos_1157.lean"
+    authors:
+      - "dynamicwebpaige"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/c6095fc6acef95fdbc1521a6dc9b76ab90ff38db/proofs/Erdos1157.erdos_1157.lean"
+    relationship: "independent"
+    note: >-
+      Writes the extremal number exactly as an integer logarithm of a product over all r-sets and k-sets. It gives no
+      order of growth. No proof is taken from it.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C65"
+    - "05C35"
+    - "05D40"
+
+status:
+  scope: >-
+    Proves `Erdos1157.erdos_1157.lower_bound` in full, and `Erdos1157.integer_exponent`, which is stated here. The other
+    statements of the formal-conjectures file, the determination of the extremal number and the Brown–Erdős–Sós
+    conjecture, are neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos1157.erdos_1157.lower_bound"
+      file: "LeanAportes/BrownErdosSos/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/BrownErdosSos/comparator.json"
+    - declaration: "Erdos1157.integer_exponent"
+      file: "LeanAportes/BrownErdosSos/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/BrownErdosSos/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.6 in Claude Code, in this standalone Mathlib-only project
+        (Lean 4.36.0). The human maintainer directed the work and is responsible for the submission, but did not write
+        the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness rests
+    on the Lean kernel, Comparator and the axiom check. The first statement and the definitions were extracted from
+    the formal-conjectures files by a script.

@@ -667,3 +667,26 @@ J. Algebra 215 (1999).
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Brown, Erdős and Sós: a lower bound for sparse hypergraphs
+
+`LeanAportes/BrownErdosSos/` proves `erdos_1157.lower_bound` from `FormalConjectures/ErdosProblems/1157.lean`: for
+`r ≥ 2`, `k > r` and `s > 1` there is `c > 0` such that, for all large `n`, some `r`-uniform hypergraph on `n` vertices has
+at least `c n^((rs-k)/(s-1))` edges and no `k` vertices that span `s` or more of them. It also proves that the maximum has
+order exactly `n^t` when `k = s(r-t) + t` with `t < r`, that is, when `s-1` divides `rs-k`, a case that the paper states
+without proof.
+
+- `Challenge.lean`: the first statement and the definitions it uses, copied verbatim from formal-conjectures at commit
+  `c92e9b90b` (Apache-2.0), and the statement for integer exponents, written here. It imports only Mathlib.
+- `Solution.lean`: random sampling and deletion as a finite count over functions, and a pigeonhole argument on `t`-subsets
+  for the upper bound.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: W. G. Brown, P. Erdős and V. T. Sós, *Some extremal problems on r-graphs*, New Directions in the
+Theory of Graphs (1973), 53-63, [Section 4](https://real.mtak.hu/110443/). The lower bound follows their counting and
+deletion argument, with another way of sampling.
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

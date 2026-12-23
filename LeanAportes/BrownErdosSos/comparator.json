@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LeanAportes.BrownErdosSos.Challenge",
+  "solution_module": "LeanAportes.BrownErdosSos.Solution",
+  "theorem_names": [
+    "Erdos1157.erdos_1157.lower_bound",
+    "Erdos1157.integer_exponent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
