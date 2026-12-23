@@ -126,8 +126,8 @@ related_formalizations:
     id: "https://github.com/lefttosolve2/open-math-agents/blob/f08375248bc516d48ac65ab0622820cb107592b1/proofs/opg-non-edges-vs-feedback-edge-sets-in-digraphs.R5.H2.lean"
     relationship: "independent"
     note: >-
-      Proves the case m = 4 of the bound of Liang and Xu, gamma(G)/2 for 4-free digraphs. It was found
-      after the proofs in this entry were complete and nothing of it is used.
+      Proves the case m = 4 of the bound of Liang and Xu, gamma(G)/2 for 4-free digraphs. No part
+      of it is used here.
 
 classification:
   arxiv:
