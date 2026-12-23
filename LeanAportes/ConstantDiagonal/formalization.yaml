@@ -1,0 +1,126 @@
+version: "v0.4"
+
+project:
+  name: "The extended Alon-Tarsi conjecture for prime orders (Drisko)"
+  description: >-
+    The sign of a Latin square is the product of the signs of its rows and columns, read as
+    permutations. Proves Drisko's theorem: for every prime p, among the Latin squares of order p
+    with constant main diagonal, the number of even squares differs from the number of odd squares.
+    The statement is copied verbatim from Google DeepMind's formal-conjectures repository, where it
+    is recorded as solved without a formal proof.
+
+    The proof counts modulo p, as in Drisko's note, with a cyclic group of order p in place of his
+    larger group of isotopies. Renaming the symbols, one may assume that the first row is
+    0, 1, ..., p-1 and that the diagonal is 0. Shifting rows and columns by one place and then
+    renaming the symbols again permutes these normal squares, keeps the sign, and has p-th iterate
+    equal to the identity. The only fixed square is the one with entry j - i in row i and column j.
+    Hence the number of normal squares of its sign is 1 modulo p, and the number of those of the other
+    sign is 0 modulo p.
+
+    Research context: Alon and Tarsi conjectured in 1992 that for even n the numbers of even and odd
+    Latin squares of order n differ. For even n this implies the vector space version of Rota's
+    basis conjecture in dimension n, by a theorem of Huang and Rota. For odd n > 1 the two numbers are
+    equal, and Zappa found the version for squares with constant diagonal, which makes sense for every
+    order and implies the original one for even order. Drisko's theorem settles Zappa's version for
+    prime orders, and it is the main theorem of his note of 1998. The title of that note claims the
+    orders 2^r p as well; that part used a doubling theorem of Zappa that Glynn later showed to be
+    wrong, and it is not addressed here. The audience is researchers in combinatorics who work on
+    Latin squares and on Rota's basis conjecture, and Lean users who need sign-preserving actions on
+    Latin squares. For them the file also proves the count of normal squares modulo p
+    (`ConstantDiagonal.card_normalSq`), the invariance of the sign (`ConstantDiagonal.sign_act`) and
+    the bijection that removes the names of the symbols (`ConstantDiagonal.splitEquiv`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Proof of the Alon-Tarsi Conjecture for n = 2^r p"
+    authors:
+      - "Arthur A. Drisko"
+    id: "https://doi.org/10.37236/1366"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Electron. J. Combin. 5 (1998), R28, Theorem 4. The paper gives the residue modulo p of the
+      difference; the statement proved here is that the difference is not zero. The corollary for the
+      orders 2^r p is not formalized.
+  - title: "How not to prove the Alon-Tarsi conjecture"
+    authors:
+      - "Douglas S. Stones"
+      - "Ian M. Wanless"
+    id: "https://doi.org/10.1215/00277630-1543769"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Nagoya Math. J. 205 (2012), 1-24. Cited from formal-conjectures for which part of the 1998 paper
+      remains valid; the text was not read.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/EvenOddLatinSquares.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/74ceaac195f51a0d17396ba0882964613a3050aa/FormalConjectures/Other/EvenOddLatinSquares.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `LatinSquare`, `rowPerm`, `colPerm` and `sign`, the instance
+      `Fintype (LatinSquare n)` and the statement `alon_tarsi.variants.const_diag_prime` verbatim at
+      commit 74ceaac19, without the `@[category]` attribute. Novelty of the theorem is not claimed: it
+      is from the 1998 paper, and the contribution of this entry is a checked Lean proof of the
+      formal-conjectures statement.
+  - title: "open-math-agents (Left to Solve): proofs/opg-even-vs-odd-latin-squares.R1.H1.lean and R1.H2.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/1ace010df6fc0a8c419ae94b7b54ed31d7cfbd28/proofs/opg-even-vs-odd-latin-squares.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Prove the Alon-Tarsi conjecture for the orders p + 1 (Drisko, 1997) and p - 1 (Glynn, 2010).
+      They do not treat squares with constant diagonal. No code was taken from them.
+  - title: "Square-root cancellation for the signs of Latin squares (Alpoge)"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000015"
+    relationship: "independent"
+    note: >-
+      An earlier entry from the same repository, about the size of the difference for all Latin
+      squares of order n. The definitions are the same; the proofs share nothing.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B15"
+    - "05A15"
+    - "05E18"
+
+status:
+  scope: >-
+    Proves `EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime`. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime"
+      file: "LeanAportes/ConstantDiagonal/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/ConstantDiagonal/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.6 in Claude Code and compiled in this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is responsible
+        for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check.

@@ -865,3 +865,23 @@ I. Z. Ruzsa, *Few multiples of many primes*, Studia Sci. Math. Hungar. 30 (1995)
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Drisko: the extended Alon–Tarsi conjecture for prime orders
+
+`LeanAportes/ConstantDiagonal/` proves `alon_tarsi.variants.const_diag_prime` from
+`FormalConjectures/Other/EvenOddLatinSquares.lean`: for every prime `p`, among the Latin squares of order `p` with
+constant main diagonal, the numbers of even and odd squares differ.
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commit
+  `74ceaac19` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: a count modulo `p`. After renaming the symbols, a cyclic shift of rows and columns acts on the squares
+  with first row `0, 1, …, p - 1` and zero diagonal. It keeps the sign, and its only fixed point is the square `j - i`.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: A. A. Drisko, *Proof of the Alon-Tarsi conjecture for n = 2^r p*, Electron. J. Combin. 5 (1998), R28,
+[doi:10.37236/1366](https://doi.org/10.37236/1366), Theorem 4. The corollary for the orders `2^r p` is not formalized.
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

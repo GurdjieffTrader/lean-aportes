@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.ConstantDiagonal.Challenge",
+  "solution_module": "LeanAportes.ConstantDiagonal.Solution",
+  "theorem_names": [
+    "EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
