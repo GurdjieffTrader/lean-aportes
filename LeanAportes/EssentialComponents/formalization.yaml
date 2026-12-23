@@ -1,0 +1,128 @@
+version: "v0.4"
+
+project:
+  name: "Ruzsa's lower bound for essential components"
+  description: >-
+    Proves a theorem of Ruzsa: if A is an essential component, then there is a constant c > 0 such that A has
+    at least (log N)^(1+c) elements in {1, ..., N} for all large N
+    (`Erdos37.erdos_37.variants.ruzsa_lower`). A set A of natural numbers is an essential component if
+    adding it to any set B of Schnirelmann density strictly between 0 and 1 increases that density. As a
+    consequence, a lacunary set is not an essential component (`Erdos37.erdos_37`), which answers Erdős
+    Problem 37. Both statements are copied verbatim from Google DeepMind's formal-conjectures repository,
+    where they are recorded as solved without a formal proof.
+
+    The proof is elementary. Suppose that A has fewer than (log N)^(1+c) elements up to N for every c > 0
+    and infinitely many N. A covering argument gives a scale M at which A is sparse in every interval
+    (M/2^L, M]. The pigeonhole principle then gives any fixed number K of well separated frequencies
+    f_1, ..., f_K such that, for each a in A up to M, adding a to x preserves the parity of the integer part
+    of f_k x for all but one k, unless x lies in a small exceptional set. Let B be the set of x for which
+    about half or more of these K parities are even. Outside the exceptional set, an element of A + B falls
+    short of that number by at most one, and a binomial distribution has little mass at any single value, so
+    A + B is only slightly larger than B. Joining such sets at increasing scales gives a set B of Schnirelmann density 1/2 for which A + B
+    also has density 1/2.
+
+    Research context: Khintchine introduced essential components, Erdős proved that every additive basis is
+    one, and Linnik gave an example that is not a basis. In 1961 Erdős conjectured that a lacunary sequence
+    cannot be an essential component and suggested that the counting function of an essential component must
+    grow faster than log N. Ruzsa's theorem proves both,
+    and his paper shows that the exponent 1 + c cannot be replaced by a fixed exponent greater than 1. The
+    audience is researchers in additive number theory and additive combinatorics, and Lean users who work
+    with Schnirelmann density.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Essential components"
+    authors:
+      - "Imre Z. Ruzsa"
+    id: "https://doi.org/10.1112/plms/s3-54.1.38"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Proc. London Math. Soc. (3) 54 (1987), 38-56. The abstract states that an essential component cannot
+      have (log x)^(1+o(1)) elements up to x. The form proved here, for all large N, is the one in the
+      account of the theorem at erdosproblems.com/37. The full text was not available to us and the proof
+      here was found without it. The other half of the abstract, the existence of essential components with
+      O((log x)^(1+e)) elements for every e > 0, is not formalized.
+  - title: "Some unsolved problems"
+    authors:
+      - "Paul Erdős"
+    id: "https://users.renyi.hu/~p_erdos/1961-22.pdf"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Magyar Tud. Akad. Mat. Kutató Int. Közl. 6 (1961), 221-254. Page 229 states the conjecture on lacunary
+      sequences and the question on the counting function. No proof is taken from it.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/37.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/0c764cae1552a8f59109cbaf8809bf7c6be1e4d4/FormalConjectures/ErdosProblems/37.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statements `erdos_37` and `erdos_37.variants.ruzsa_lower`, and the definitions
+      `IsLacunary` and `Set.IsEssentialComponent`, verbatim at commit 0c764cae1.
+  - title: "plby/lean-proofs: ErdosProblems/Erdos37.lean"
+    authors:
+      - "plby/lean-proofs"
+    id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos37.lean"
+    relationship: "independent"
+    note: >-
+      An earlier Lean proof that a lacunary set is not an essential component, with its own definitions:
+      the ratio condition holds for every pair of consecutive terms and zero is not added to the sets. It
+      does not prove the lower bound (log N)^(1+c). Nothing is copied from it.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B05"
+    - "11B13"
+    - "11B30"
+
+status:
+  scope: >-
+    Proves `Erdos37.erdos_37.variants.ruzsa_lower` and `Erdos37.erdos_37` in full. The proof gives no
+    explicit value of c. The variant `erdos_37.variants.ruzsa_sharp` is not proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos37.erdos_37.variants.ruzsa_lower"
+      file: "LeanAportes/EssentialComponents/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/EssentialComponents/comparator.json"
+    - declaration: "Erdos37.erdos_37"
+      file: "LeanAportes/EssentialComponents/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/EssentialComponents/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was found and written in Lean by Claude Opus 5.6 in Claude Code, from the statement alone,
+        in this standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness rests
+    on the Lean kernel, Comparator and the axiom check. The statements and definitions were extracted from
+    the formal-conjectures files by a script.

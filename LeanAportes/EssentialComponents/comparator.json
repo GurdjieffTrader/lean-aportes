@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LeanAportes.EssentialComponents.Challenge",
+  "solution_module": "LeanAportes.EssentialComponents.Solution",
+  "theorem_names": [
+    "Erdos37.erdos_37",
+    "Erdos37.erdos_37.variants.ruzsa_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

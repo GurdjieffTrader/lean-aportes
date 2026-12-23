@@ -556,3 +556,29 @@ here was found without access to the full text and gives no bound for the number
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Ruzsa: a lower bound for essential components
+
+`LeanAportes/EssentialComponents/` proves `erdos_37.variants.ruzsa_lower` and `erdos_37` from
+`FormalConjectures/ErdosProblems/37.lean`. A set `A` is an essential component if adding it to any set of
+Schnirelmann density strictly between 0 and 1 increases the density. Ruzsa proved that such a set has at least
+`(log N)^(1+c)` elements up to `N`, for some `c > 0` and all large `N`. In particular a lacunary set is not an
+essential component, as Erdős conjectured.
+
+- `Challenge.lean`: the two statements and the two definitions they use, copied verbatim from
+  formal-conjectures at commit `0c764cae1` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: an elementary proof. If `A` is sparse, the pigeonhole principle gives frequencies for which
+  adding an element of `A` changes the parity of at most one of the integer parts of `f_k x`. The set where
+  half of these parities are even then grows very little when `A` is added to it.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: I. Z. Ruzsa, *Essential components*, Proc. London Math. Soc. (3) 54 (1987), 38-56,
+[doi:10.1112/plms/s3-54.1.38](https://doi.org/10.1112/plms/s3-54.1.38). The theorem is his. The proof here was
+found without access to the full text. The existence of essential components with few elements, also in that
+paper, is not proved here. An earlier Lean proof of the lacunary case is in
+[plby/lean-proofs](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos37.lean).
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

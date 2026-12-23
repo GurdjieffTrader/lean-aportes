@@ -407,3 +407,14 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/SquareSums/comparator.json","formalization_metadata_path":"LeanAportes/SquareSums/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  essentialcomponents:
+    if: ${{ inputs.solo == '' || inputs.solo == 'essentialcomponents' }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preflightrze
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"LeanAportes/EssentialComponents/comparator.json","formalization_metadata_path":"LeanAportes/EssentialComponents/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
