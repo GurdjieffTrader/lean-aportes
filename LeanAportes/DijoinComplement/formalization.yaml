@@ -1,0 +1,143 @@
+version: "v0.4"
+
+project:
+  name: "A dijoin whose complement meets every dicut k - 1 times (Abdi, Cornuéjols and Zlatin)"
+  description: >-
+    A dicut of a digraph is the set of arcs leaving a proper nonempty vertex set that no arc enters,
+    and a dijoin is a set of arcs meeting every dicut. Proves that if every dicut of a finite digraph
+    with at most one arc from any vertex to another has at least k arcs, for some k at least 1, then
+    there are a dijoin and a set of arcs disjoint from it that meets every dicut in at least k - 1
+    arcs. For k = 2 this gives two disjoint dijoins, which is the second statement.
+    Both statements are copied verbatim from Google DeepMind's formal-conjectures repository, where
+    they are recorded as solved without a formal proof. There an arc is an ordered pair of vertices,
+    so parallel arcs cannot occur: the paper allows them, and what is formalized is its first result
+    for digraphs without parallel arcs. The other results of the paper, on weighted digraphs with a
+    given value of the parameter rho, are not formalized.
+
+    The proof does not follow the paper, which lifts the digraph to a bipartite one and quotes
+    theorems of Frank and Tardos and of Fujishige on crossing submodular functions. It keeps the
+    central idea of the paper, the integrality of a base polytope, and proves what is needed
+    directly: an extreme point of the polytope of possible net outflows is integral because the tight
+    constraints cut the vertex set into blocks with integer sums, and a dimension count moves any
+    fractional point in two opposite directions. An integral net outflow comes from a nonnegative
+    integer flow, whose support is the dijoin.
+
+    Research context: Woodall conjectured in 1976 that the arcs contain k disjoint dijoins under this
+    hypothesis, and the conjecture is open. The theorem splits off the first of them and keeps the
+    number of remaining arcs in every dicut at k - 1 or more, as the conjecture would imply. It does
+    not settle the conjecture: the paper gives an example where the remaining arcs do not split into
+    k - 1 dijoins, and also notes that the theorem fails when arcs of weight zero are allowed, by
+    Schrijver's counterexample to the conjecture of Edmonds and Giles. The audience is
+    researchers in combinatorial optimisation who work on dijoins, submodular flows and packing common
+    bases, and Lean users in graph theory. For them the formal proof gives two reusable statements: a
+    decomposition theorem for zero-sum integer vectors over a ring family of sets
+    (`DijoinComplement.exists_int_point`) and a feasibility theorem for flows without capacities
+    (`DijoinComplement.exists_flow`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On Packing Dijoins in Digraphs and Weighted Digraphs"
+    authors:
+      - "Ahmad Abdi"
+      - "Gérard Cornuéjols"
+      - "Michael Zlatin"
+    id: "https://doi.org/10.1137/22M1506511"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      SIAM J. Discrete Math. 37 (2023), no. 4, 2417-2461; arXiv:2202.00392. The first result of the
+      abstract, P1 in the introduction: a dijoin and a disjoint (tau - 1)-dijoin when all weights are
+      one. The proof given here is different.
+  - title: "Approximately Packing Dijoins via Nowhere-Zero Flows"
+    authors:
+      - "Gérard Cornuéjols"
+      - "Siyue Liu"
+      - "R. Ravi"
+    id: "https://doi.org/10.1007/s00493-025-00159-x"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 45 (2025), no. 3, article 32; arXiv:2311.04337. Corollary 2, two disjoint dijoins
+      when every dicut has at least two arcs, a known fact that is obtained here as the case k = 2 of
+      the first theorem.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/WoodallConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/74ceaac195f51a0d17396ba0882964613a3050aa/FormalConjectures/Other/WoodallConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `IsDicutShore`, `outArcs` and `IsDijoin` and the statements
+      `woodall_conjecture.variants.dijoin_and_sub_one` and `woodall_conjecture.variants.two` verbatim
+      at commit 74ceaac19, without the `@[category]` attribute. Novelty of the theorem is not claimed:
+      it is from the 2023 paper, and the contribution of this entry is a checked Lean proof of the
+      formal-conjectures statements.
+  - title: "lean-aportes: LeanAportes/DijoinsSix"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/d6a4a6e39dbf21728bc818a215ea44f45b0b5c74/LeanAportes/DijoinsSix"
+    relationship: "independent"
+    note: >-
+      The theorem of Cornuéjols, Liu and Ravi on floor(k/6) disjoint dijoins, by the same author. It
+      uses the same three definitions. Neither theorem implies the other, and no lemma is shared.
+  - title: "formal-papers: PaperLib/Combinatorics/Digraph/Dicut.lean"
+    id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Digraph/Dicut.lean"
+    relationship: "independent"
+    note: >-
+      Definitions and basic properties of dicuts and dijoins, with the statements of the conjectures
+      of Woodall and of Edmonds and Giles. It does not contain the theorem proved here. No code was
+      taken from it.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C70"
+    - "90C27"
+
+status:
+  scope: >-
+    Proves `WoodallConjecture.woodall_conjecture.variants.dijoin_and_sub_one` and
+    `WoodallConjecture.woodall_conjecture.variants.two`. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WoodallConjecture.woodall_conjecture.variants.dijoin_and_sub_one"
+      file: "LeanAportes/DijoinComplement/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/DijoinComplement/comparator.json"
+    - declaration: "WoodallConjecture.woodall_conjecture.variants.two"
+      file: "LeanAportes/DijoinComplement/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/DijoinComplement/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The argument and the Lean proof were written by Claude Opus 5.6 in Claude Code and compiled in
+        this standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and
+        is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check.

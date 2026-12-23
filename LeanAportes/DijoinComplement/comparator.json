@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LeanAportes.DijoinComplement.Challenge",
+  "solution_module": "LeanAportes.DijoinComplement.Solution",
+  "theorem_names": [
+    "WoodallConjecture.woodall_conjecture.variants.dijoin_and_sub_one",
+    "WoodallConjecture.woodall_conjecture.variants.two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -787,3 +787,27 @@ Olivares Velázquez. There was no separate human review; correctness rests on th
 plby/lean-proofs (commit `8822f7dd`) proves `erdos_144`, the density 1 of the integers with two divisors
 d₁ < d₂ < 2 d₁ (Maier and Tenenbaum), which is the other side of the threshold. rjwalters/lean-genius states the
 theorem of Erdős and Hall as an axiom. We found no Lean proof of it. No novelty is claimed for the mathematics.
+
+## Abdi, Cornuéjols and Zlatin: a dijoin with a large complement
+
+`LeanAportes/DijoinComplement/` proves `woodall_conjecture.variants.dijoin_and_sub_one` and
+`woodall_conjecture.variants.two` from `FormalConjectures/Other/WoodallConjecture.lean`: if every directed cut of a finite
+digraph has at least `k ≥ 1` arcs, there are a dijoin and a set of arcs disjoint from it that meets every directed cut in
+at least `k - 1` arcs. For `k = 2` this gives two disjoint dijoins. Woodall's conjecture asks for `k` disjoint dijoins and
+is open.
+
+- `Challenge.lean`: the two statements and the definitions they use, copied verbatim from formal-conjectures at commit
+  `74ceaac19` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the possible net outflows of the dijoin form a polytope that contains `1/k` times the net outflow of
+  all arcs. An extreme point of it is integral, by an uncrossing argument and a dimension count, and an integral net
+  outflow comes from a nonnegative integer flow whose support is the dijoin.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: A. Abdi, G. Cornuéjols and M. Zlatin, *On packing dijoins in digraphs and weighted digraphs*, SIAM
+J. Discrete Math. 37 (2023), 2417-2461, [arXiv:2202.00392](https://arxiv.org/abs/2202.00392). The theorem is theirs. Their
+proof reduces to a bipartite digraph and uses theorems on crossing submodular functions; the one here is different.
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
