@@ -2,6 +2,7 @@
   "challenge_module": "LeanAportes.FewMultiples.Challenge",
   "solution_module": "LeanAportes.FewMultiples.Solution",
   "theorem_names": [
+    "Erdos1143.erdos_1143.variants.short",
     "Erdos1143.erdos_1143.variants.ruzsa"
   ],
   "permitted_axioms": [

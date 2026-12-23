@@ -1,37 +1,41 @@
 version: "v0.4"
 
 project:
-  name: "Few multiples of many primes (Ruzsa)"
+  name: "Few multiples of many primes (Erdős and Selfridge; Ruzsa)"
   description: >-
-    Let P be a set of u primes with largest element q, and let r be a fixed integer, at least 3.
-    Proves that, for a suitable choice of P and of r q consecutive positive integers, the number of
-    those integers divisible by some member of P is at most a constant times
-    (u log u)^(1 - 1/r), where the constant depends only on r and u is large. In particular the
-    number of multiples is o(u).
-    The statement is copied verbatim from Google DeepMind's formal-conjectures repository, where it
-    is recorded as solved without a formal proof. It covers integer ratios r, for large u. Ruzsa's
-    theorem allows a real ratio, with the integer part of the ratio in the exponent; the real case
-    is not formalized.
+    Let P be a set of u primes with largest element q. How few of the integers in an interval of
+    length alpha q can be divisible by a member of P, when both P and the interval may be chosen?
+    Proves two results on this minimum, both copied verbatim from Google DeepMind's
+    formal-conjectures repository, where they are recorded as solved without a formal proof.
 
-    The proof follows Ruzsa's plan with one change. He takes a random subset A of {1, ..., N} and
-    shows that with positive probability it contains, for a positive proportion of the primes p
-    between N/(r+1) and N/r, all the terms in {1, ..., N} of some residue class modulo p. Here A is
-    explicit: the numbers with a zero among their first r digits in base M, where M is about
-    (N/2r)^(1/r). It contains such a class for every prime in the range used, because the digits of
-    the first term can be chosen one at a time. As in the paper, the Chinese remainder theorem then
-    moves all these classes to the multiples of the primes in one interval. The number of primes in
-    the range comes from the prime number theorem, which is in Mathlib.
+    1. For 2 <= alpha < 3 and every u >= 1 the minimum is exactly the least integer that is at
+    least 2 sqrt(u) (`Erdos1143.erdos_1143.variants.short`). Erdős and Selfridge proved this for
+    square u; for all u it is in a note of Plasma AI.
 
-    Research context: Erdős and Selfridge proved that u primes have at least about 2 sqrt(u)
-    multiples in any interval of length twice the largest of them, and that this is sharp. The
-    question for longer intervals was left open in a 1978 paper of Erdős and is Erdős Problem 1143.
-    Ruzsa's bound shows that the minimum is o(u) for every fixed ratio, and he wrote that he could
-    not find a better lower bound than the one for ratio two. The order of magnitude is recorded as
-    open in formal-conjectures for every ratio of at least 3. The audience
+    2. For every fixed integer alpha = r >= 3 the minimum is O((u log u)^(1 - 1/r)) as u grows
+    (`Erdos1143.erdos_1143.variants.ruzsa`). This is Ruzsa's theorem of 1995 for integer ratios. He
+    allows a real ratio, with its integer part in the exponent; the real case is not formalized.
+
+    In both upper bounds the Chinese remainder theorem moves a chosen residue class of each prime
+    to its multiples in one interval. For the first, a pigeonhole argument over short blocks finds
+    primes D m + x, with m in a set of size b and x in a set of size a, all close to one number;
+    their multiples in the interval lie at a + b places. For the second, the plan is Ruzsa's with
+    one change. He takes a random subset A of {1, ..., N} and shows that it can contain, for a
+    positive proportion of the primes p between N/(r+1) and N/r, all the terms in {1, ..., N} of
+    some residue class modulo p. Here A is explicit: the numbers with a zero among their first r
+    digits in base M, where M is about (N/2r)^(1/r). It contains such a class for every prime in
+    the range used, because the digits of the first term can be chosen one at a time. The primes are
+    counted with the prime number theorem, which is in Mathlib.
+
+    Research context: this is Erdős Problem 1143. The question for ratios of 3 or more was left open
+    in a 1978 paper of Erdős. Ruzsa's bound shows that the minimum is o(u) for every fixed ratio, and
+    he wrote that he could not find a better lower bound than the one for ratio two. The order of
+    magnitude is recorded as open in formal-conjectures for every ratio of at least 3. The audience
     is researchers in combinatorial number theory who work on covering intervals by residue classes,
-    and Lean users who need a bound of this kind. For them the formal proof gives a deterministic
-    statement for one scale N (`FewMultiples.F_le_card`) and the count of primes in an interval
-    (alpha N, beta N] (`FewMultiples.card_primesIn`).
+    and Lean users who need bounds of this kind. For them the formal proof gives a deterministic
+    statement for one scale N (`FewMultiples.F_le_card`), grids of primes of any size
+    (`FewMultiples.exists_prime_grid`) and a count of the primes in an interval (alpha N, beta N]
+    (`FewMultiples.card_primesIn`).
   authors:
     - "Gonzalo Olivares Velázquez"
   responsible_maintainers:
@@ -49,6 +53,17 @@ sources:
     note: >-
       Studia Sci. Math. Hungar. 30 (1995), 123-125; the link is the full volume. Its only theorem,
       for integer ratios. The random set of the paper is replaced by an explicit one.
+  - title: "The prime-multiple block extremum between two and three"
+    authors:
+      - "Plasma AI"
+    id: "https://erdosproblems.ai/wiki/theory/number_theory/L37_prime_multiple_block_extremum"
+    type: "other"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      The exact value for ratios in [2, 3) and every u. The page describes its argument as a
+      rectangular form of the construction of Erdős and Selfridge, claims no priority, and reports no
+      independent review or Lean proof.
   - title: "Problems and results in combinatorial analysis and combinatorial number theory"
     authors:
       - "Paul Erdős"
@@ -57,8 +72,8 @@ sources:
     relationship: "background"
     author_endorsement: "n/a"
     note: >-
-      Congressus Numerantium XXI (1978), 29-40. The question and the theorem of Erdős and Selfridge
-      for ratio two, cited from formal-conjectures and from Ruzsa's paper; the text was not read.
+      Congressus Numerantium XXI (1978), 29-40. The question and the theorem of Erdős and Selfridge,
+      cited from formal-conjectures and from Ruzsa's paper; the text was not read.
 
 related_formalizations:
   - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1143.lean"
@@ -67,16 +82,17 @@ related_formalizations:
     id: "https://github.com/google-deepmind/formal-conjectures/blob/74ceaac195f51a0d17396ba0882964613a3050aa/FormalConjectures/ErdosProblems/1143.lean"
     relationship: "builds-on"
     note: >-
-      Copies the definitions `multiples`, `F` and `extremal` and the statement
-      `erdos_1143.variants.ruzsa` verbatim at commit 74ceaac19, without the `@[category]` attribute.
-      Novelty of the theorem is not claimed: it is from the 1995 paper, and the contribution of this
-      entry is a checked Lean proof of the formal-conjectures statement.
+      Copies the definitions `multiples`, `F` and `extremal` and the statements
+      `erdos_1143.variants.short` and `erdos_1143.variants.ruzsa` verbatim at commit 74ceaac19,
+      without the `@[category]` attributes. The lower bound in `short` follows the proof of
+      `erdos_1143.variants.lower` in that file. Novelty of the theorems is not claimed; the
+      contribution of this entry is a checked Lean proof of the formal-conjectures statements.
   - title: "open-math-agents (Left to Solve): proofs/erdos-1143.R1.H1.lean"
     id: "https://github.com/lefttosolve2/open-math-agents/blob/ef0e543b1bf563798bfe62fa2e27599a9bf6d402/proofs/erdos-1143.R1.H1.lean"
     relationship: "independent"
     note: >-
       Proves a lower bound for sets of primes with distinct subset sums, for ratios above two. It
-      does not contain the upper bound proved here. No code was taken from it.
+      does not contain the results proved here. No code was taken from it.
 
 classification:
   arxiv:
@@ -89,7 +105,8 @@ classification:
 
 status:
   scope: >-
-    Proves `Erdos1143.erdos_1143.variants.ruzsa`. No `native_decide`.
+    Proves `Erdos1143.erdos_1143.variants.short` and `Erdos1143.erdos_1143.variants.ruzsa`. No
+    `native_decide`.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -97,6 +114,11 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
+    - declaration: "Erdos1143.erdos_1143.variants.short"
+      file: "LeanAportes/FewMultiples/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FewMultiples/comparator.json"
     - declaration: "Erdos1143.erdos_1143.variants.ruzsa"
       file: "LeanAportes/FewMultiples/Solution.lean"
       sorry_count: 0
