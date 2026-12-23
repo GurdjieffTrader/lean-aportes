@@ -23,6 +23,7 @@ public import Mathlib
 /-! The definitions `IsRainbowCopy`, `rainbowEx` and `RainbowTuranDensityAlgebraic` and the statement
 `rainbow_turan_density_tree_algebraic` are copied verbatim from google-deepmind/formal-conjectures (commit a5c40c8cb),
 file FormalConjectures/Arxiv/2312.15956/RainbowTuranDensity.lean, without the `@[category]` attribute.
+The last sentence of the docstring of `rainbowEx` is added here.
 
 * S. Im, J. Kim, H. Lee and H. Seo, *On rainbow Turán Densities of Trees*, arXiv:2312.15956.
 -/
@@ -41,7 +42,8 @@ def IsRainbowCopy {W V : Type*} {k : ℕ} (H : SimpleGraph W) (G : Fin k → Sim
         (G (ψ ⟨s(a, b), h⟩)).Adj (f a) (f b)
 
 /-- The rainbow Turán number $\mathrm{ex}^*_k(n, H)$: the largest `m` such that some graph system of
-`k` graphs on `n` vertices, each with at least `m` edges, has no rainbow copy of `H`. -/
+`k` graphs on `n` vertices, each with at least `m` edges, has no rainbow copy of `H`. If there is no such `m`, as for
+the graph `H` with one vertex and `n ≥ 1`, the value is 0, the supremum of the empty set in `ℕ`. -/
 noncomputable def rainbowEx {W : Type*} (k n : ℕ) (H : SimpleGraph W) : ℕ :=
   sSup {m | ∃ G : Fin k → SimpleGraph (Fin n),
     (∀ i, m ≤ (G i).edgeSet.ncard) ∧ ¬ IsRainbowCopy H G}

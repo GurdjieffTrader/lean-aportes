@@ -7,9 +7,11 @@ project:
     Turán density of T exists and is an algebraic number (`rainbow_turan_density_tree_algebraic`). A graph system
     is a tuple of k graphs on the same n vertices. A rainbow copy of T takes its edges from different graphs of the
     system. The rainbow Turán number is the largest m such that some system whose graphs all have at least m
-    edges has no rainbow copy of T, and the density is its limit after division by n(n-1)/2. The statement is
-    copied verbatim from Google DeepMind's formal-conjectures repository, where it is recorded as solved without a
-    formal proof.
+    edges has no rainbow copy of T, and the density is its limit after division by n(n-1)/2. The tree with one vertex
+    is a special case: every system on n >= 1 vertices contains a rainbow copy of it, so there is no such m. Lean takes
+    the supremum of the empty set of natural numbers to be 0, so its rainbow Turán number and its density are 0. The
+    statement is copied verbatim from Google DeepMind's formal-conjectures repository, where it is recorded as solved
+    without a formal proof.
 
     The paper works with limits of graph systems. The Lean proof uses finite graphs only and gives a linear
     error term: twice the rainbow Turán number differs from t n^2 by at most D n, where t is the density and D
@@ -18,8 +20,9 @@ project:
     c together with everything below c. The type of v is the set of pairs (colouring, c) for which v is big. There are
     finitely many types. After deleting a linear number of edges, whether two types may be joined in colour i is a
     finite pattern, and a greedy embedding shows that the pattern has no rainbow homomorphic image of T. Blow-ups of
-    such patterns give the matching lower bound. So the density t is the largest value, over finitely many
-    patterns, of the maximum over a simplex of the minimum of k quadratic forms with coefficients 0 and 1.
+    such patterns give the matching lower bound. So, for a tree with at least one edge, the density t is the
+    largest value, over finitely many patterns, of the maximum over a simplex of the minimum of k quadratic forms with
+    coefficients 0 and 1.
 
     The paper obtains the algebraicity of this maximum from basic tools of real algebraic geometry. Mathlib has no
     quantifier elimination for real closed fields, so the Lean proof takes another way. If t were transcendental,
@@ -63,7 +66,7 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       Copies the statement `rainbow_turan_density_tree_algebraic` and the definitions it uses verbatim at commit
-      a5c40c8cb.
+      a5c40c8cb. One sentence is added to the docstring of `rainbowEx`, on the value 0 when no m is feasible.
   - title: "Left to Solve: proofs/arxiv-2312.15956.R1.H1.lean"
     authors:
       - "dynamicwebpaige"

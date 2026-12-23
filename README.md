@@ -625,7 +625,8 @@ Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `nat
 
 `LeanAportes/RainbowTrees/` proves `rainbow_turan_density_tree_algebraic` from
 `FormalConjectures/Arxiv/2312.15956/RainbowTuranDensity.lean`: for every tree `T` and every number `k ≥ 1` of
-colours, the rainbow Turán density of `T` exists and is an algebraic number.
+colours, the rainbow Turán density of `T` exists and is an algebraic number. The density of the tree with one vertex is
+0 by convention: no number of edges is feasible, and Lean takes the supremum of the empty set in `ℕ` to be 0.
 
 - `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commit
   `a5c40c8cb` (Apache-2.0), importing only Mathlib. The same statement is repeated under a name without quoted
