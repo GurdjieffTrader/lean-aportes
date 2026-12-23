@@ -606,3 +606,17 @@ read, and the proof here was found without the full text.
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Glock: no three triples on five points
+
+`LeanAportes/ThreeTriples/` proves `erdos_1076.variants.five` from
+`FormalConjectures/ErdosProblems/1076.lean`: the maximum number of triples on `n` points, no three of which lie
+within five points, is asymptotic to `n^2/5`. The error is at most `25 n` for `n ≥ 83`.
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commit
+  `a5c40c8cb` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the upper bound is a weighting of pairs. The lower bound is an explicit cyclic system modulo
+  `40 N + 43`, built from `4 N` pairs `(a, b)` for which the numbers `a, b, a - b, a - 1, b - 1` are all distinct.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.

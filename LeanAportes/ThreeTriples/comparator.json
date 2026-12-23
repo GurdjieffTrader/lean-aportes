@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.ThreeTriples.Challenge",
+  "solution_module": "LeanAportes.ThreeTriples.Solution",
+  "theorem_names": [
+    "Erdos1076.erdos_1076.variants.five"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
