@@ -834,3 +834,26 @@ theorem and the proof are theirs.
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Ruzsa: few multiples of many primes
+
+`LeanAportes/FewMultiples/` proves `erdos_1143.variants.ruzsa` from `FormalConjectures/ErdosProblems/1143.lean`: for a
+fixed integer `r ≥ 3` there are, for every large `u`, a set of `u` primes with largest element `q` and an interval of
+`r q` positive integers in which at most `C (u log u)^(1 - 1/r)` integers are divisible by a prime of the set, with `C`
+depending only on `r`.
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commit
+  `74ceaac19` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the plan of the paper with an explicit set in place of a random one. The numbers up to `N` with a zero
+  among their first `r` digits in base `M ≈ (N / 2r)^(1/r)` contain, for every prime `p` a little above `N / (r + 1)` and
+  at most `N / r`, a whole residue class modulo `p` of `{1, …, N}`. The Chinese remainder theorem moves these classes to
+  the multiples of the primes, and the prime number theorem in Mathlib gives enough primes.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: I. Z. Ruzsa, *Few multiples of many primes*, Studia Sci. Math. Hungar. 30 (1995), 123-125
+([volume](https://real-j.mtak.hu/5473/1/StudScientMath_30.pdf)). The theorem and the plan of the proof are his.
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

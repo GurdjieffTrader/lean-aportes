@@ -1,0 +1,121 @@
+version: "v0.4"
+
+project:
+  name: "Few multiples of many primes (Ruzsa)"
+  description: >-
+    Let P be a set of u primes with largest element q, and let r be a fixed integer, at least 3.
+    Proves that, for a suitable choice of P and of r q consecutive positive integers, the number of
+    those integers divisible by some member of P is at most a constant times
+    (u log u)^(1 - 1/r), where the constant depends only on r and u is large. In particular the
+    number of multiples is o(u).
+    The statement is copied verbatim from Google DeepMind's formal-conjectures repository, where it
+    is recorded as solved without a formal proof. It covers integer ratios r, for large u. Ruzsa's
+    theorem allows a real ratio, with the integer part of the ratio in the exponent; the real case
+    is not formalized.
+
+    The proof follows Ruzsa's plan with one change. He takes a random subset A of {1, ..., N} and
+    shows that with positive probability it contains, for a positive proportion of the primes p
+    between N/(r+1) and N/r, all the terms in {1, ..., N} of some residue class modulo p. Here A is
+    explicit: the numbers with a zero among their first r digits in base M, where M is about
+    (N/2r)^(1/r). It contains such a class for every prime in the range used, because the digits of
+    the first term can be chosen one at a time. As in the paper, the Chinese remainder theorem then
+    moves all these classes to the multiples of the primes in one interval. The number of primes in
+    the range comes from the prime number theorem, which is in Mathlib.
+
+    Research context: Erdős and Selfridge proved that u primes have at least about 2 sqrt(u)
+    multiples in any interval of length twice the largest of them, and that this is sharp. The
+    question for longer intervals was left open in a 1978 paper of Erdős and is Erdős Problem 1143.
+    Ruzsa's bound shows that the minimum is o(u) for every fixed ratio, and he wrote that he could
+    not find a better lower bound than the one for ratio two. The order of magnitude is recorded as
+    open in formal-conjectures for every ratio of at least 3. The audience
+    is researchers in combinatorial number theory who work on covering intervals by residue classes,
+    and Lean users who need a bound of this kind. For them the formal proof gives a deterministic
+    statement for one scale N (`FewMultiples.F_le_card`) and the count of primes in an interval
+    (alpha N, beta N] (`FewMultiples.card_primesIn`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Few multiples of many primes"
+    authors:
+      - "Imre Z. Ruzsa"
+    id: "https://real-j.mtak.hu/5473/1/StudScientMath_30.pdf"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Studia Sci. Math. Hungar. 30 (1995), 123-125; the link is the full volume. Its only theorem,
+      for integer ratios. The random set of the paper is replaced by an explicit one.
+  - title: "Problems and results in combinatorial analysis and combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    id: "https://www.renyi.hu/~p_erdos/1978-36.pdf"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Congressus Numerantium XXI (1978), 29-40. The question and the theorem of Erdős and Selfridge
+      for ratio two, cited from formal-conjectures and from Ruzsa's paper; the text was not read.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1143.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/74ceaac195f51a0d17396ba0882964613a3050aa/FormalConjectures/ErdosProblems/1143.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `multiples`, `F` and `extremal` and the statement
+      `erdos_1143.variants.ruzsa` verbatim at commit 74ceaac19, without the `@[category]` attribute.
+      Novelty of the theorem is not claimed: it is from the 1995 paper, and the contribution of this
+      entry is a checked Lean proof of the formal-conjectures statement.
+  - title: "open-math-agents (Left to Solve): proofs/erdos-1143.R1.H1.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/ef0e543b1bf563798bfe62fa2e27599a9bf6d402/proofs/erdos-1143.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Proves a lower bound for sets of primes with distinct subset sums, for ratios above two. It
+      does not contain the upper bound proved here. No code was taken from it.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B75"
+    - "11A41"
+    - "11N05"
+
+status:
+  scope: >-
+    Proves `Erdos1143.erdos_1143.variants.ruzsa`. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos1143.erdos_1143.variants.ruzsa"
+      file: "LeanAportes/FewMultiples/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FewMultiples/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The explicit set and the Lean proof were written by Claude Opus 5.6 in Claude Code and
+        compiled in this standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed
+        the work and is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check.
