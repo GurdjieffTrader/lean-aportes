@@ -69,10 +69,10 @@ theorem erdos_1157.lower_bound (r k s : ℕ) (hr : 2 ≤ r) (hk : r < k) (hs : 1
   sorry
 
 /--
-The case of an integer exponent: if $t < r$, $s > 1$ and $k = s(r-t)+t$, then $(rs-k)/(s-1) = t$ and the maximum number
-of edges of an $r$-uniform hypergraph on $n$ vertices in which no $k$ vertices span $s$ or more edges has order exactly
-$n^t$. Brown, Erdős and Sós [BES73, Section 4] remark, without proof, that their bound is best possible when $s-1$
-divides $rs-k$.
+The case of a nonnegative integer exponent: if $t < r$, $s > 1$ and $k = s(r-t)+t$, then $(rs-k)/(s-1) = t$ and the
+maximum number of edges of an $r$-uniform hypergraph on $n$ vertices in which no $k$ vertices span $s$ or more edges has
+order exactly $n^t$. For $k > r$ and $s > 1$, this is the case where $rs-k \ge 0$ and $s-1$ divides $rs-k$. Brown, Erdős
+and Sós [BES73, Section 4] remark, without proof, that their bound is best possible there.
 -/
 theorem integer_exponent (r t s : ℕ) (ht : t < r) (hs : 1 < s) :
     (fun n : ℕ ↦ (Hypergraph.configurationExtremalNumber n r (s * (r - t) + t) s : ℝ)) =Θ[atTop]

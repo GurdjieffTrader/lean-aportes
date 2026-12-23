@@ -673,11 +673,11 @@ Velázquez. There was no separate human review; correctness rests on the Lean ke
 `LeanAportes/BrownErdosSos/` proves `erdos_1157.lower_bound` from `FormalConjectures/ErdosProblems/1157.lean`: for
 `r ≥ 2`, `k > r` and `s > 1` there is `c > 0` such that, for all large `n`, some `r`-uniform hypergraph on `n` vertices has
 at least `c n^((rs-k)/(s-1))` edges and no `k` vertices that span `s` or more of them. It also proves that the maximum has
-order exactly `n^t` when `k = s(r-t) + t` with `t < r`, that is, when `s-1` divides `rs-k`, a case that the paper states
-without proof.
+order exactly `n^t` when `k = s(r-t) + t` with `0 ≤ t < r`, that is, when `rs-k ≥ 0` and `s-1` divides `rs-k`, a case
+that the paper states without proof.
 
 - `Challenge.lean`: the first statement and the definitions it uses, copied verbatim from formal-conjectures at commit
-  `c92e9b90b` (Apache-2.0), and the statement for integer exponents, written here. It imports only Mathlib.
+  `c92e9b90b` (Apache-2.0), and the statement for nonnegative integer exponents, written here. It imports only Mathlib.
 - `Solution.lean`: random sampling and deletion as a finite count over functions, and a pigeonhole argument on `t`-subsets
   for the upper bound.
 - `comparator.json`, `formalization.yaml`: Palomar submission metadata.

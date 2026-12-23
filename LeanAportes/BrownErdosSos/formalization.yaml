@@ -9,8 +9,8 @@ project:
     copied verbatim from Google DeepMind's formal-conjectures repository, where the bound belongs to Erdős Problem 1157
     and is recorded as solved without a formal proof. The package also proves that the bound has the exact order
     whenever k = s(r-t) + t for an integer t with 0 <= t < r: the exponent is then t, and the maximum number of edges
-    is Θ(n^t) (`Erdos1157.integer_exponent`). The paper remarks, without proof, that its bound is best possible when
-    s-1 divides rs-k, which is this case.
+    is Θ(n^t) (`Erdos1157.integer_exponent`). For k > r and s > 1, this is the case where rs-k >= 0 and s-1 divides
+    rs-k. The paper remarks, without proof, that its bound is best possible there.
 
     The lower bound is the deletion argument of the paper with another way of sampling. The paper averages over the
     hypergraphs with a fixed number of edges and removes every edge that lies in a bad k-set. Here the average is over
@@ -48,7 +48,7 @@ sources:
       New Directions in the Theory of Graphs, Academic Press, 1973, pp. 53-63. The theorem of Section 4, which the paper
       calls its main result, is the lower bound proved here; its f(n; k, s) is the extremal number plus one. The proof
       follows the counting and deletion argument of the paper, with functions to a set of q values in place of
-      hypergraphs with a fixed number of edges. The upper bound for integer exponents is stated there without proof.
+      hypergraphs with a fixed number of edges. The upper bound for nonnegative integer exponents is stated there without proof.
   - title: "On an extremal hypergraph problem of Brown, Erdős and Sós"
     authors:
       - "Noga Alon"
