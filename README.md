@@ -693,10 +693,10 @@ Velázquez. There was no separate human review; correctness rests on the Lean ke
 
 ## Feedback arc sets of at most 5/6 of the nonadjacent pairs
 
-`LeanAportes/FeedbackFiveSixths/` proves a new bound for a conjecture of Chudnovsky, Seymour and Sullivan. Let G be a
-finite digraph without directed cycles of length at most three and let γ be the number of pairs of distinct vertices
-joined by no arc. Some set of at most 5γ/6 arcs meets every directed cycle of G. The conjecture is γ/2, and the best
-constant that we found in the literature was 0.8616 (Chen, Karson, Liu and Shen).
+`LeanAportes/FeedbackFiveSixths/` proves a bound for a conjecture of Chudnovsky, Seymour and Sullivan. Let G be a finite
+digraph without directed cycles of length at most three and let γ be the number of pairs of distinct vertices joined by
+no arc. Some set of at most 5γ/6 arcs meets every directed cycle of G. The conjecture is γ/2. The best constant that we
+found in the literature was 0.8616 (Chen, Karson, Liu and Shen), in a search that was not exhaustive.
 
 - `five_sixths`: the bound 5γ/6. The bounds with 0.8616 and 0.88 from
   `FormalConjectures/Other/ChudnovskySeymourSullivan.lean` follow from it and are also proved.
@@ -720,9 +720,9 @@ Velázquez. There was no separate human review; correctness rests on the Lean ke
 
 ## Feedback arc sets in digraphs without cycles of length at most 4, 5 or 6
 
-`LeanAportes/FeedbackMFree/` proves new bounds for a conjecture of Sullivan. Let G be a finite digraph without directed
-cycles of length at most m and let γ be the number of pairs of distinct vertices joined by no arc. Some set of at most cγ
-arcs meets every directed cycle of G, with these constants c:
+`LeanAportes/FeedbackMFree/` proves bounds for a conjecture of Sullivan. Let G be a finite digraph without directed cycles
+of length at most m and let γ be the number of pairs of distinct vertices joined by no arc. Some set of at most cγ arcs
+meets every directed cycle of G, with these constants c. The search for earlier constants was not exhaustive.
 
 | m | here | best constant that we found in the literature | conjecture |
 |---|---|---|---|

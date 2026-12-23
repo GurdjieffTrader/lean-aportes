@@ -24,7 +24,8 @@ public import Mathlib
 `chudnovsky_seymour_sullivan.variants.liang_xu` are copied verbatim from
 google-deepmind/formal-conjectures (commit c92e9b90b),
 FormalConjectures/Other/ChudnovskySeymourSullivan.lean, without the `@[category]` attribute. The theorems
-`two_sevenths`, `three_thirteenths` and `four_twentyfifths` are stated here for the first time.
+`two_sevenths`, `three_thirteenths` and `four_twentyfifths` are written here: a search of the literature on
+2026-12-23, which was not exhaustive, found no earlier statement of their bounds.
 
 * [LX13] H. Liang and J.-M. Xu, *Minimum feedback arc set of m-free digraphs*, Inform. Process. Lett. 113
   (2013), pp. 260--264, arXiv:1204.4516. -/

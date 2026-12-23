@@ -24,8 +24,9 @@ public import Mathlib
 `chudnovsky_seymour_sullivan.variants.dunkum_hamburger_por` and
 `chudnovsky_seymour_sullivan.variants.chen_karson_liu_shen` are copied verbatim from
 google-deepmind/formal-conjectures (commit c92e9b90b),
-FormalConjectures/Other/ChudnovskySeymourSullivan.lean, without the `@[category]` attribute. The theorem
-`five_sixths` is stated here for the first time; the other two follow from it.
+FormalConjectures/Other/ChudnovskySeymourSullivan.lean, without the `@[category]` attribute. Both statements
+follow from the theorem `five_sixths`, which is written here: a search of the literature on 2026-12-23, which was not
+exhaustive, found no earlier statement of its bound.
 
 * [DHP11] M. Dunkum, P. Hamburger and A. Pór, *Destroying cycles in digraphs*, Combinatorica 31 (2011),
   pp. 55--66.
