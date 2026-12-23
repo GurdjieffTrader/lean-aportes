@@ -1,0 +1,124 @@
+version: "v0.4"
+
+project:
+  name: "Ruzsa's essential components with few elements"
+  description: >-
+    Proves a theorem of Ruzsa: for every c > 0 there is an essential component A with at most (log N)^(1+c)
+    elements in {1, ..., N} for all large N (`Erdos37.erdos_37.variants.ruzsa_sharp`). A set A of natural
+    numbers is an essential component if adding it to any set B of Schnirelmann density strictly between 0
+    and 1 increases that density. The statement is copied verbatim from Google DeepMind's
+    formal-conjectures repository, where it belongs to Erdős Problem 37 and is recorded as solved without a
+    formal proof. In the same paper Ruzsa shows that every essential component has at least (log N)^(1+c)
+    elements up to N for some c > 0 and all large N, so the exponent 1 cannot be reached.
+
+    The proof builds A from the powers of two and one finite set for each pair of scales u < v in a sparse
+    family. For the pair (u, v) it takes 4(v - u) numbers of the form 2^v + 2^u x, where the shifts x are
+    chosen greedily so that, on average, they move every nontrivial root of unity of order dividing
+    2^(v - u). Writing k in base q, with q close to k^(1/r), joins 0 to k by r pairs of the family. Fourier
+    analysis on the integers modulo 2^k then gives, for each set g of residues of density m, an element a of
+    A below 2^(k+1) such that g + a has at least m(1 - m)2^k/(4r) elements outside g. For a set B of density
+    between 0 and 1, cut {0, ..., N} into windows of length 2^k, with N/2^k bounded. If A + B were hardly
+    larger than B, the density of B would grow from each window to the second one after it until it was
+    close to 1, and B itself would be too large. Counting the elements of A gives O((log N)^(1+2/r)), and r
+    is taken larger than 2/c.
+
+    Research context: Khintchine introduced essential components, Erdős proved that every additive basis is
+    one, and Linnik gave an example that is not a basis. In 1961 Erdős suggested that the counting function
+    of an essential component must grow faster than log N. Ruzsa's paper settles how slowly it can grow: the
+    exponent of log N must be greater than 1 and can be any number greater than 1. The audience is researchers in additive number theory and
+    additive combinatorics, and Lean users who work with Schnirelmann density or with expansion in finite
+    cyclic groups.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Essential components"
+    authors:
+      - "Imre Z. Ruzsa"
+    id: "https://doi.org/10.1112/plms/s3-54.1.38"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Proc. London Math. Soc. (3) 54 (1987), 38-56. The abstract states the existence of essential
+      components with O((log x)^(1+e)) elements up to x for every e > 0, which is the theorem proved here.
+      Only the abstract was read: the full text was not available to us, the proof here was found without
+      it, and we do not know how it compares with the proof in the paper. The other half of the abstract,
+      the lower bound for every essential component, is proved in the companion package
+      LeanAportes/EssentialComponents of this repository.
+  - title: "Some unsolved problems"
+    authors:
+      - "Paul Erdős"
+    id: "https://users.renyi.hu/~p_erdos/1961-22.pdf"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Magyar Tud. Akad. Mat. Kutató Int. Közl. 6 (1961), 221-254. Page 229 states the question on the
+      counting function of essential components. No proof is taken from it.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/37.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/0c764cae1552a8f59109cbaf8809bf7c6be1e4d4/FormalConjectures/ErdosProblems/37.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `erdos_37.variants.ruzsa_sharp` and the definition `Set.IsEssentialComponent`
+      verbatim at commit 0c764cae1.
+  - title: "lean-aportes: LeanAportes/EssentialComponents"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/2c731e34942c41fae3bc795d1474080e6a03c36a/LeanAportes/EssentialComponents"
+    relationship: "independent"
+    note: >-
+      The other half of Ruzsa's theorem, `erdos_37.variants.ruzsa_lower`, with the lacunary case
+      `erdos_37`. It shares the definition of essential component with this package and no proof.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B05"
+    - "11B13"
+    - "11B30"
+
+status:
+  scope: >-
+    Proves `Erdos37.erdos_37.variants.ruzsa_sharp` in full, for every real c > 0. The set A is defined
+    from a choice of shifts whose existence is proved by averaging, so it is not computable as written. The
+    lower bound `erdos_37.variants.ruzsa_lower` is not part of this package. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos37.erdos_37.variants.ruzsa_sharp"
+      file: "LeanAportes/EssentialComponentsSharp/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/EssentialComponentsSharp/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof was found and written in Lean by Claude Opus 5.6 in Claude Code, from the statement alone,
+        in this standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness rests
+    on the Lean kernel, Comparator and the axiom check. The statement and the definition were extracted from
+    the formal-conjectures files by a script.

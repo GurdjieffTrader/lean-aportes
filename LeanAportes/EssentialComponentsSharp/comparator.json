@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.EssentialComponentsSharp.Challenge",
+  "solution_module": "LeanAportes.EssentialComponentsSharp.Solution",
+  "theorem_names": [
+    "Erdos37.erdos_37.variants.ruzsa_sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

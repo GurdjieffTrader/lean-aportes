@@ -582,3 +582,27 @@ paper, is not proved here. An earlier Lean proof of the lacunary case is in
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Ruzsa: essential components with few elements
+
+`LeanAportes/EssentialComponentsSharp/` proves `erdos_37.variants.ruzsa_sharp` from
+`FormalConjectures/ErdosProblems/37.lean`: for every `c > 0` there is an essential component with at most
+`(log N)^(1+c)` elements up to `N` for all large `N`. With the lower bound in `LeanAportes/EssentialComponents/`
+this completes the statements of that file.
+
+- `Challenge.lean`: the statement and the definition it uses, copied verbatim from formal-conjectures at commit
+  `0c764cae1` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: for each pair of scales `u < v` in a sparse family, the set contains `4(v - u)` numbers
+  `2^v + 2^u x` that move every nontrivial root of unity of order dividing `2^(v-u)`. Fourier analysis modulo
+  `2^k` gives expansion at every scale, and an argument on consecutive windows turns it into an increase of the
+  Schnirelmann density.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: I. Z. Ruzsa, *Essential components*, Proc. London Math. Soc. (3) 54 (1987), 38-56,
+[doi:10.1112/plms/s3-54.1.38](https://doi.org/10.1112/plms/s3-54.1.38). The theorem is his. Only the abstract was
+read, and the proof here was found without the full text.
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
