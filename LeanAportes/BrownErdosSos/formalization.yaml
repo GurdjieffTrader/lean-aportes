@@ -69,8 +69,9 @@ sources:
     relationship: "background"
     author_endorsement: "n/a"
     note: >-
-      Later work that improves the bound by a power of log n when gcd(s-1, rs-k) = 1, with applications to codes. Only
-      its abstract was consulted.
+      Later work that improves the bound by a power of log n when r >= 3, s >= 3, k >= r+1 and gcd(s-1, rs-k) = 1,
+      with applications to codes. For s = 2 the exponent is an integer and there is no such improvement. Only its
+      abstract was consulted.
 
 related_formalizations:
   - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1157.lean"
