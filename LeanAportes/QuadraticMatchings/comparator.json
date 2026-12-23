@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.QuadraticMatchings.Challenge",
+  "solution_module": "LeanAportes.QuadraticMatchings.Solution",
+  "theorem_names": [
+    "RuskeySavage.ruskey_savage.variants.quadratic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

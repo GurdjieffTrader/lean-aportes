@@ -885,3 +885,29 @@ Mathematical source: A. A. Drisko, *Proof of the Alon-Tarsi conjecture for n = 2
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Dvořák and Fink: matchings with few edges extend to Hamiltonian cycles in hypercubes
+
+`LeanAportes/QuadraticMatchings/` proves `ruskey_savage.variants.quadratic` from
+`FormalConjectures/Other/RuskeySavage.lean`: for n at least 2, every matching of the hypercube `Q_n` with at most
+n²/16 + n/4 edges is contained in a Hamiltonian cycle of `Q_n`.
+
+- `Challenge.lean`: the statement and the definition of `SimpleGraph.hypercube`, copied verbatim from formal-conjectures
+  at commit `92123779a` (Apache-2.0), importing only Mathlib. Only the proof that adjacency is symmetric differs, as in
+  `HypercubeTwoFactor`.
+- `Solution.lean` and the 19 files it imports: the argument of the paper. Balanced matchings of the complete graph on
+  the vertices of `Q_3` and `Q_4` extend to Hamiltonian cycles (`Q3.lean`, `Q4.lean`, partly by `decide`), then those of
+  at most 8 edges in every dimension (`P45.lean`). For n ≥ 11 a choice of five coordinates (`Comp.lean`,
+  `Wiener.lean`) splits `Q_n` into 5-dimensional subcubes that hold at most six vertices of the matching each, and the
+  cycles of the subcubes are spliced together (`Sub.lean`, `Greedy.lean`, `Bal.lean`, `Fib.lean`). `Final.lean` turns
+  the resulting edge set into a `Walk`.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: T. Dvořák and J. Fink, *Gray codes extending quadratic matchings*, J. Graph Theory 90 (2019),
+123-136, [doi:10.1002/jgt.22371](https://doi.org/10.1002/jgt.22371), Theorem 1.1. The question of Ruskey and Savage for
+all matchings is open and is not addressed.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

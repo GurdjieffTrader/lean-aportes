@@ -1,0 +1,160 @@
+version: "v0.4"
+
+project:
+  name: "Matchings with few edges extend to Hamiltonian cycles in hypercubes: a theorem of Dvořák and Fink"
+  description: >-
+    Let Q_n be the hypercube graph, whose vertices are the n-bit vectors, two of them adjacent when they
+    differ in one coordinate. Proves that for n at least 2 every matching of Q_n with at most n^2/16 + n/4
+    edges is contained in the edge set of a Hamiltonian cycle of Q_n. The statement is copied verbatim
+    from Google DeepMind's formal-conjectures repository, where it is recorded as solved without a formal
+    proof.
+
+    The proof formalizes the argument of Dvořák and Fink. A balanced matching of the complete graph on
+    the vertices of Q_n, with at most 8 edges, extends to a Hamiltonian cycle whose other edges are edges
+    of Q_n (their Proposition 4.5, built on Lemmas 4.2 to 4.4 for dimensions 3 and 4 and on Fink's theorem
+    for perfect matchings). For n at least 11 the coordinates are permuted so that every 5-dimensional
+    subcube along the last five coordinates holds at most six vertices of the matching, extra edges
+    balance every subcube (their Lemma 5.2), and the cycles of the subcubes are spliced together (their
+    Lemma 3.3 and Theorem 5.3). For n up to 10 the matching has at most 8 edges and Proposition 4.5
+    applies directly. The choice of the five coordinates, Theorem 3.2 of the paper, which they cite from
+    Wiener, is proved here by down-compression and a greedy bound for independent sets.
+
+    Research context: Ruskey and Savage asked in 1993 whether every matching of Q_n extends to a
+    Hamiltonian cycle; that question is recorded as open in formal-conjectures and is not addressed here.
+    Fink proved it for perfect matchings in 2007, and Dvořák and Fink for matchings with at most
+    n^2/16 + n/4 edges in 2019. The audience is researchers in graph
+    theory who work on Hamiltonian cycles in hypercubes and on Gray codes with prescribed edges.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Gray codes extending quadratic matchings"
+    authors:
+      - "Tomáš Dvořák"
+      - "Jiří Fink"
+    id: "https://doi.org/10.1002/jgt.22371"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      J. Graph Theory 90(2) (2019), 123-136, Theorem 1.1: every matching in Q_n, n ≥ 2, of size at most
+      n^2/16 + n/4 can be extended to a cyclic Gray code. The Lean proof follows the author's version of
+      the paper (https://ktiml.mff.cuni.cz/~fink/publication/quadratic_matching.pdf, read through the
+      Internet Archive copy of 2024-06-13). Differences: the small cases n ≤ 10 use Proposition 4.5
+      instead of Corollary 4.6, the subcube argument runs for n ≥ 11, Lemma 5.2 is proved in the form
+      needed here (`greedy` and `ext_of_fibers`), and Lemmas 4.2 and 4.3 are checked partly by kernel computation
+      (`decide +kernel`) over the vertices of Q_3 and Q_4.
+  - title: "Perfect matchings extend to Hamilton cycles in hypercubes"
+    authors:
+      - "Jiří Fink"
+    id: "https://doi.org/10.1016/j.jctb.2007.02.007"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. B 97(6) (2007), 1074-1076. Every perfect matching of the complete graph on
+      the vertices of Q_n, n ≥ 2, extends to a Hamiltonian cycle whose other edges are edges of Q_n. Used
+      as a lemma (`fink`); the proof here is the induction on the dimension as described by Dvořák and
+      Fink. This paper itself was not read.
+  - title: "Edge multiplicity and other trace functions"
+    authors:
+      - "Gábor Wiener"
+    id: "https://doi.org/10.1016/j.endm.2007.07.076"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Electron. Notes Discrete Math. 29 (2007), 491-495, Theorem 2.5, cited by Dvořák and Fink as their
+      Theorem 3.2 (a set of coordinates whose fibers hold few points of a given vertex set). The special
+      case needed, five coordinates and fibers of at most six points for n ≥ 11 (`wiener`), is proved by an
+      argument written for this entry: down-compression and a greedy bound for independent sets. The
+      paper was not read, so its proof may or may not be this one.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/RuskeySavage.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/92123779a/FormalConjectures/Other/RuskeySavage.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `ruskey_savage.variants.quadratic` verbatim at commit 92123779a, without the
+      `@[category]` attribute, and `SimpleGraph.hypercube` from FormalConjecturesForMathlib at the same
+      commit. In the definition only the proof that adjacency is symmetric was rewritten, because the
+      original leaves an auxiliary lemma with the name of the module, which Comparator rejects.
+  - title: "The Ruskey-Savage Problem: Kreweras's Conjecture and Fink's Strong Perfect-Matching Hamiltonian Extension Theorem"
+    authors:
+      - "TWildberger"
+    id: "https://github.com/TWildberger/ruskey-savage-kreweras-hypercube/tree/149c5edc2085dcc72eb668a05483a7428bdb32b5"
+    relationship: "independent"
+    note: >-
+      Palomar entry PALOMAR-2026-12-23-000059: `ruskey_savage.variants.perfect` and
+      `ruskey_savage.variants.perfect_complete` (Fink's theorem). This entry proves its own version of
+      Fink's theorem as a lemma and does not use that repository; its files were not read.
+  - title: "Matchings extend to 2-factors in hypercubes: a theorem of Fink"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/bfb29899cb87e44bb67b65b41be137c30142c33f/LeanAportes/HypercubeTwoFactor"
+    relationship: "independent"
+    note: >-
+      Palomar entry PALOMAR-2026-12-23-000018: `ruskey_savage.variants.two_factor`, from the same
+      formal-conjectures file. Shares only the copied definition of the hypercube.
+  - title: "Left to Solve: proofs/opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H1.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Matchings contained in a perfect matching extend to a Hamiltonian cycle. A different statement.
+      The statement was read for an earlier entry; the file was not compiled.
+  - title: "Left to Solve: proofs/opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H2.R1.H1.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H2.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Matchings whose edges use at most three directions extend to a Hamiltonian cycle. A different
+      statement. The statement was read for an earlier entry; the file was not compiled.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C45"
+    - "05C70"
+    - "05C38"
+
+status:
+  scope: >-
+    Proves `RuskeySavage.ruskey_savage.variants.quadratic`. The question of Ruskey and Savage for all
+    matchings is neither stated nor proved. No `native_decide`; some finite checks on Q_3 and Q_4 use
+    `decide` and `decide +kernel`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "RuskeySavage.ruskey_savage.variants.quadratic"
+      file: "LeanAportes/QuadraticMatchings/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/QuadraticMatchings/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code from the author's version of the
+        paper, in this standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the
+        work and is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definition and statement were compared as text with the formal-conjectures files; they differ only
+    in the proof that adjacency is symmetric.
