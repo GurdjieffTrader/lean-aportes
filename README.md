@@ -620,3 +620,27 @@ within five points, is asymptotic to `n^2/5`. The error is at most `25 n` for `n
 - `comparator.json`, `formalization.yaml`: Palomar submission metadata.
 
 Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+## Im, Kim, Lee and Seo: rainbow Turán densities of trees
+
+`LeanAportes/RainbowTrees/` proves `rainbow_turan_density_tree_algebraic` from
+`FormalConjectures/Arxiv/2312.15956/RainbowTuranDensity.lean`: for every tree `T` and every number `k ≥ 1` of
+colours, the rainbow Turán density of `T` exists and is an algebraic number.
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commit
+  `a5c40c8cb` (Apache-2.0), importing only Mathlib. The same statement is repeated under a name without quoted
+  components for Comparator.
+- `Solution.lean`: the vertices of a graph system are classified by the coloured rooted subtrees that can be embedded
+  greedily below them. This gives finitely many patterns and an error linear in `n`, with no limits of graphs. The
+  density is a maximum of minima of quadratic forms on a simplex, and it is algebraic because a transcendental maximum
+  could be increased by moving a finitely generated field inside a field of germs.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: S. Im, J. Kim, H. Lee and H. Seo, *On rainbow Turán Densities of Trees*,
+[arXiv:2312.15956](https://arxiv.org/abs/2312.15956), Theorem 1.2. The theorem and the classification of vertices by
+subtrees are theirs. They work with limits of graph systems.
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

@@ -440,3 +440,14 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/ThreeTriples/comparator.json","formalization_metadata_path":"LeanAportes/ThreeTriples/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  rainbowtrees:
+    if: ${{ inputs.solo == '' || inputs.solo == 'rainbowtrees' }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preflightrtd
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"LeanAportes/RainbowTrees/comparator.json","formalization_metadata_path":"LeanAportes/RainbowTrees/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.RainbowTrees.Challenge",
+  "solution_module": "LeanAportes.RainbowTrees.Solution",
+  "theorem_names": [
+    "RainbowTuranDensity.tree_algebraic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
