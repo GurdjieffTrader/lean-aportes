@@ -1,0 +1,148 @@
+version: "v0.4"
+
+project:
+  name: "The theorem of Erdős and Hall on very close divisors (Erdős problem 144)"
+  description: >-
+    For every real β > log 3 - 1, proves that the integers n with two divisors
+    d₁ < d₂ < d₁ (1 + (log n)^(-β)) have natural density 0, a theorem of Erdős and Hall (1979). The
+    definitions and the statement are copied verbatim from Google DeepMind's formal-conjectures
+    repository, where the statement is recorded as solved without a formal proof. The proof was written
+    for this entry without consulting the paper. An integer n of the set with √N < n < N is a multiple
+    of a b with a < b ≤ a + ηa and η = (log N / 2)^(-β), where a and b are the two divisors divided by
+    their greatest common divisor. The range of a is cut at the scales T_k = ⌊exp(s^k)⌋ with
+    s = (log N)^(1/J). On the scale T_j < a ≤ T_(j+1), let P be the sum of 1/p over the primes
+    p ≤ T_(j-1). The integers with at most P + c log log N such prime factors, counted with
+    multiplicity, are counted with
+    Rankin's weight 3^(K - Ω(n)) and an elementary sieve of Bonferroni type. The other integers are few
+    by Turán's variance bound and a Markov bound for Ω - ω. Upper and lower bounds of Mertens type for
+    the sum of 1/p are proved from the Chebyshev bound in Mathlib, and every constant is explicit.
+
+    Research context: Erdős problem 144 asks whether almost all integers have two divisors
+    d₁ < d₂ < 2 d₁. Maier and Tenenbaum (1984) proved that they do, and that the set of the statement
+    has density 1 when β < log 3 - 1. With the theorem of Erdős and Hall this makes log 3 - 1 the
+    threshold for the propinquity of divisors. Counting integers by their number of prime factors on
+    each scale is the basic tool of the theory of the distribution of divisors in the book of Hall and
+    Tenenbaum (Divisors, Cambridge Tracts in Mathematics 90, 1988). The audience is analytic number
+    theorists who work on divisors and Lean users who need elementary sieve and Mertens bounds. For them
+    the files give the bounds log log n - 1 ≤ ∑_{p ≤ n} 1/p ≤ log log n + C (`LeanAportes.ErdosHall.le_recip`,
+    `LeanAportes.ErdosHall.recip_le`), the sieve bound (`LeanAportes.ErdosHall.sieve_le`), Turán's
+    inequality for a set of primes (`LeanAportes.ErdosHall.turan`) and the count of multiples of close
+    pairs below N (`LeanAportes.ErdosHall.card_hasPair_le`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The propinquity of divisors"
+    authors:
+      - "P. Erdős"
+      - "R. R. Hall"
+    id: "https://doi.org/10.1112/blms/11.3.304"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Bull. London Math. Soc. 11 (1979), 304-307. The source that formal-conjectures cites for the
+      statement. The paper was not consulted: the proof here was written independently and may differ
+      from the original one.
+  - title: "On a theorem of Hardy and Ramanujan"
+    authors:
+      - "P. Turán"
+    id: "https://doi.org/10.1112/jlms/s1-9.4.274"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      J. London Math. Soc. 9 (1934), 274-276. The proof uses Turán's variance bound for the number of
+      prime factors, proved here for the primes of a finite set, to bound the integers with too many
+      small prime factors.
+  - title: "The difference between consecutive prime numbers"
+    authors:
+      - "R. A. Rankin"
+    id: "https://doi.org/10.1112/jlms/s1-13.4.242"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      J. London Math. Soc. 13 (1938), 242-247. The origin of Rankin's trick, the bound of a count by a
+      weighted sum, which the proof applies with the completely multiplicative weight 3^(-Ω(n)).
+  - title: "Erdős problem 144"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/144"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      The web page of the problem, cited by formal-conjectures.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/144.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/2a9167609a8f1a8f81200fbb5276fd56e1762bc2/FormalConjectures/ErdosProblems/144.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `Set.partialDensity` and `Set.HasDensity` (from
+      FormalConjecturesForMathlib/Data/Set/Density.lean), the definition `veryCloseDivisorSet` and the
+      statement `erdos_144.variants.erdos_hall` verbatim at commit 2a9167609, without the `@[category]`
+      attribute; they are unchanged at commit 74ceaac19 (2026-12-23). Novelty is not claimed: the
+      theorem is from 1979, and the contribution of this entry is a checked Lean proof of the
+      formal-conjectures statement.
+  - title: "plby/lean-proofs: src/latest/ErdosProblems/Erdos144.lean"
+    id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos144.lean"
+    relationship: "independent"
+    note: >-
+      Proves the statement `erdos_144` of formal-conjectures, the density 1 of the integers with two
+      divisors d₁ < d₂ < 2 d₁ (Maier and Tenenbaum). That is the other side of the threshold and does
+      not give the statement proved here. Nothing from it is used here.
+  - title: "rjwalters/lean-genius: proofs/Proofs/Erdos144Problem.lean"
+    id: "https://github.com/rjwalters/lean-genius/blob/cdf4f0f68af711f82131b4b1a4fa014777870eb8/proofs/Proofs/Erdos144Problem.lean"
+    relationship: "independent"
+    note: >-
+      States the theorem of Erdős and Hall as an axiom (`erdos_hall_theorem`), without a proof. Nothing
+      from it is used here.
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N25"
+    - "11N36"
+    - "11N37"
+
+status:
+  scope: >-
+    Proves `Erdos144.erdos_144.variants.erdos_hall`. The other statements of problem 144, including the
+    theorem of Maier and Tenenbaum, are neither stated nor proved. No `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos144.erdos_144.variants.erdos_hall"
+      file: "LeanAportes/ErdosHall/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/ErdosHall/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The proof on paper and the Lean proof were written by Claude Opus 5.5 in Claude Code and
+        compiled in this Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and
+        is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check.
