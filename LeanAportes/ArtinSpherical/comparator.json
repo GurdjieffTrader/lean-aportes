@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.ArtinSpherical.Challenge",
+  "solution_module": "LeanAportes.ArtinSpherical.Solution",
+  "theorem_names": [
+    "ArtinTitsGroup.spherical_torsion_free"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

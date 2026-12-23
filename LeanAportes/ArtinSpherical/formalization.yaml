@@ -1,0 +1,140 @@
+version: "v0.4"
+
+project:
+  name: "Artin groups of spherical type are torsion-free"
+  description: >-
+    Proves a theorem of Deligne and of Brieskorn and Saito from 1972: if the Coxeter group of a Coxeter matrix M is
+    finite, then the Artin group of M has no element of finite order other than 1 (`spherical_torsion_free`). The Artin
+    group is given by its presentation: one generator for each index and the braid relations of M. The statement
+    is copied verbatim from Google DeepMind's formal-conjectures repository, where it is recorded as solved without a
+    formal proof. It covers all finite Coxeter groups at once, without their classification.
+
+    The proof uses only Mathlib. The reflection cocycle gives the strong exchange property, and the geometric
+    representation gives the exact order of a product of two simple reflections. From these the file proves that
+    the weak order of a finite Coxeter group is a lattice, and Matsumoto's theorem on reduced words. The Coxeter
+    group then acts on pairs formed by a head in the group and a tail in the Artin monoid, in the manner of
+    Michel's note on words in braid monoids. This action yields left cancellation in the Artin monoid, least common right
+    multiples and greatest common left divisors. The square of the fundamental element is central, so the monoid
+    embeds in the group and every element of the group is a fraction with a central denominator. If b has finite
+    order, the greatest lower bound u of the powers of b satisfies b u = u, and therefore b = 1.
+
+    Research context: Artin groups of spherical type are the fundamental groups of the complements of complexified
+    finite reflection arrangements modulo the reflection group, and the braid groups are the case of type A. The audience
+    is researchers in geometric group theory and in reflection arrangements, who use torsion-freeness when they
+    study classifying spaces and the K(pi, 1) conjecture, and Lean users who need Matsumoto's theorem, the weak order
+    or the divisibility theory of Artin monoids for an arbitrary finite Coxeter group.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Artin-Gruppen und Coxeter-Gruppen"
+    authors:
+      - "Egbert Brieskorn"
+      - "Kyoji Saito"
+    id: "https://doi.org/10.1007/BF01406235"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Source of the theorem and of the divisibility theory of Artin monoids. The Lean proof reaches least common
+      multiples through the weak order of the Coxeter group instead of the reduction lemma of the paper.
+  - title: "Les immeubles des groupes de tresses généralisés"
+    authors:
+      - "Pierre Deligne"
+    id: "https://doi.org/10.1007/BF01406236"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Independent proof of the theorem, through the contractibility of the universal cover of the complement of the
+      arrangement. The Lean proof does not follow it.
+  - title: "A Note on Words in Braid Monoids"
+    authors:
+      - "Jean Michel"
+    id: "https://doi.org/10.1006/jabr.1998.7723"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      The idea of deriving cancellation in the Artin monoid from the greatest simple prefix of an element.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/ArtinTitsGroup.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/44bd286c5fb6506b29bbabf356796aa7ad26551b/FormalConjectures/Wikipedia/ArtinTitsGroup.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `spherical_torsion_free` and the definitions it uses verbatim at commit 44bd286c5.
+  - title: "formal-papers-2023: BraidTorsionFree.lean"
+    authors:
+      - "The PaperLib contributors"
+    id: "https://github.com/google-deepmind/formal-papers-2023/blob/4de92ca6c93f69c64c9e22e8cf327c4b46b90d00/arxiv/2308.06837/Papers/arxiv_2308_06837/BraidTorsionFree.lean"
+    relationship: "independent"
+    note: >-
+      Proves that braid groups, the case of type A, are torsion-free. Its last step is the same classical argument
+      with a greatest lower bound of the powers of an element, and it was read before this proof was written. No code
+      is taken from it.
+  - title: "formal-papers: PaperLib/GroupTheory/Braid/GroupGarside.lean"
+    authors:
+      - "The PaperLib contributors"
+    id: "https://github.com/google-deepmind/formal-papers/blob/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib/GroupTheory/Braid/GroupGarside.lean"
+    relationship: "independent"
+    note: >-
+      Garside normal forms for Artin groups whose Coxeter group has a longest element, with the embedding of the monoid.
+      It does not state torsion-freeness outside type A. No code is taken from it.
+  - title: "openai/math: lean/ComparatorChallenges/HarmonicArtin.lean"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/ComparatorChallenges/HarmonicArtin.lean"
+    relationship: "independent"
+    note: >-
+      Contractibility of the Salvetti cover for every finite Coxeter matrix. Torsion-freeness follows from it with further
+      topology that is not in that statement. Nothing is taken from it.
+
+classification:
+  arxiv:
+    - "math.GR"
+  msc2020:
+    - "20F36"
+    - "20F55"
+    - "20M05"
+
+status:
+  scope: >-
+    Proves `ArtinTitsGroup.spherical_torsion_free` in full, for every Coxeter matrix with a finite Coxeter group. The
+    conjecture for arbitrary Coxeter matrices, `artin_tits_group_torsion_free`, is neither stated nor proved. No
+    `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ArtinTitsGroup.spherical_torsion_free"
+      file: "LeanAportes/ArtinSpherical/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/ArtinSpherical/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The arrangement of the argument and the Lean proof were written by Claude Opus 5.6 in Claude Code, in this
+        standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness rests
+    on the Lean kernel, Comparator and the axiom check. The statement and the definitions were extracted from
+    the formal-conjectures file by a script.

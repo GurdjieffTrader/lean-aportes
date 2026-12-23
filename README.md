@@ -644,3 +644,25 @@ subtrees are theirs. They work with limits of graph systems.
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Deligne, Brieskorn and Saito: Artin groups of spherical type
+
+`LeanAportes/ArtinSpherical/` proves `spherical_torsion_free` from `FormalConjectures/Wikipedia/ArtinTitsGroup.lean`: if
+the Coxeter group of a Coxeter matrix is finite, its Artin group is torsion-free.
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commit
+  `44bd286c5` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: strong exchange from the reflection cocycle, the order of a product of two simple reflections from the
+  geometric representation, joins and meets in the weak order, Matsumoto's theorem, cancellation, least common multiples
+  and greatest common divisors in the Artin monoid, its embedding in the Artin group, and the fixed greatest lower
+  bound of the powers of an element of finite order.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical sources: P. Deligne, *Les immeubles des groupes de tresses généralisés*, and E. Brieskorn and K. Saito,
+*Artin-Gruppen und Coxeter-Gruppen*, both in Invent. Math. 17 (1972); J. Michel, *A Note on Words in Braid Monoids*,
+J. Algebra 215 (1999).
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
