@@ -751,3 +751,39 @@ the search was not exhaustive.
 
 The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Erdős problem 144: the theorem of Erdős and Hall on very close divisors
+
+`LeanAportes/ErdosHall/` proves `Erdos144.erdos_144.variants.erdos_hall` from
+`FormalConjectures/ErdosProblems/144.lean`: for every real β > log 3 - 1, the integers n with two divisors
+d₁ < d₂ < d₁ (1 + (log n)^(-β)) have natural density 0 (Erdős and Hall, 1979).
+
+- `Challenge.lean`: the definitions `Set.partialDensity`, `Set.HasDensity` and `veryCloseDivisorSet` and the
+  statement, copied verbatim from formal-conjectures at commit `2a9167609` (unchanged at `74ceaac19`), importing
+  only Mathlib. `Solution.lean` repeats them with the proof.
+- `Mertens.lean`: log log n - 1 ≤ ∑_{p ≤ n} 1/p ≤ log log n + 5 - log log 2 for n ≥ 2, from the Chebyshev bound
+  θ(x) ≤ x log 4 of Mathlib and an Euler product.
+- `Sieve.lean`: for a finite set of primes with P = ∑ 1/p, the sum of 3^(-ω(b)) over the integers b of an interval
+  of length L is at most 2L e^(-2P/3) plus an error term, by a Bonferroni truncation.
+- `Turan.lean`: Turán's variance bound for the number of prime factors in a finite set of primes, and a Markov
+  bound for Ω - ω. Together they bound the integers with more than P + 2δ such prime factors.
+- `Count.lean`: Rankin's trick with the weight 3^(-Ω) for the multiples of a b with T₁ < a ≤ T₂ and
+  a < b ≤ a + ηa, and the direct count when a ≤ T.
+- `Scales.lean`: the scales T_k = ⌊exp(s^k)⌋ with s = (log N)^(1/J) and the bound for one N (`card_hasPair_le`).
+- `Solution.lean`: an integer √N < n < N of the set is a multiple of a b with a < b ≤ a + ηa and
+  η = (log N / 2)^(-β); with γ = (β - log 3 + 1)/3, J > 2/γ scales and c = γ / log 3 the bound tends to 0.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: P. Erdős and R. R. Hall, *The propinquity of divisors*, Bull. London Math. Soc. 11 (1979),
+304-307. The proof here was written from the statement alone, and the text of the paper was neither followed nor
+consulted. It uses Rankin's trick (R. A. Rankin, J. London Math. Soc. 13 (1938), 242-247) and Turán's variance bound
+(P. Turán, J. London Math. Soc. 9 (1934), 274-276).
+
+The argument and the Lean proof were written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo
+Olivares Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+plby/lean-proofs (commit `8822f7dd`) proves `erdos_144`, the density 1 of the integers with two divisors
+d₁ < d₂ < 2 d₁ (Maier and Tenenbaum), which is the other side of the threshold. rjwalters/lean-genius states the
+theorem of Erdős and Hall as an axiom. We found no Lean proof of it. No novelty is claimed for the mathematics.
