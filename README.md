@@ -838,7 +838,7 @@ Velázquez. There was no separate human review; correctness rests on the Lean ke
 ## Few multiples of many primes (Erdős and Selfridge; Ruzsa)
 
 `LeanAportes/FewMultiples/` proves two statements from `FormalConjectures/ErdosProblems/1143.lean` about the least number
-of integers divisible by one of `u` primes in an interval of length `α q`, where `q` is the largest of the primes:
+of integers divisible by one of `u` primes in an interval of length `⌊α q⌋`, where `q` is the largest of the primes:
 
 - `erdos_1143.variants.short`: for `2 ≤ α < 3` it is exactly `⌈2 √u⌉`.
 - `erdos_1143.variants.ruzsa`: for a fixed integer `α = r ≥ 3` it is `O((u log u)^(1 - 1/r))`.

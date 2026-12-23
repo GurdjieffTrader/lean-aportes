@@ -4,7 +4,8 @@ project:
   name: "Few multiples of many primes (Erdős and Selfridge; Ruzsa)"
   description: >-
     Let P be a set of u primes with largest element q. How few of the integers in an interval of
-    length alpha q can be divisible by a member of P, when both P and the interval may be chosen?
+    length alpha q, rounded down, can be divisible by a member of P, when both P and the interval of
+    positive integers may be chosen?
     Proves two results on this minimum, both copied verbatim from Google DeepMind's
     formal-conjectures repository, where they are recorded as solved without a formal proof.
 

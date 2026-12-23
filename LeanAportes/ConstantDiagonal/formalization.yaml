@@ -19,8 +19,8 @@ project:
 
     Research context: Alon and Tarsi conjectured in 1992 that for even n the numbers of even and odd
     Latin squares of order n differ. For even n this implies the vector space version of Rota's
-    basis conjecture in dimension n, by a theorem of Huang and Rota. For odd n > 1 the two numbers are
-    equal, and Zappa found the version for squares with constant diagonal, which makes sense for every
+    basis conjecture in dimension n over fields of characteristic zero, by a theorem of Huang and
+    Rota. For odd n > 1 the two numbers are equal, and Zappa found the version for squares with constant diagonal, which makes sense for every
     order and implies the original one for even order. Drisko's theorem settles Zappa's version for
     prime orders, and it is the main theorem of his note of 1998. The title of that note claims the
     orders 2^r p as well; that part used a doubling theorem of Zappa that Glynn later showed to be
