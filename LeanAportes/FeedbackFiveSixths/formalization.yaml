@@ -1,0 +1,172 @@
+version: "v0.4"
+
+project:
+  name: "Feedback arc sets of at most 5/6 of the nonadjacent pairs in digraphs without short directed cycles"
+  description: >-
+    Let G be a finite digraph without directed cycles of length at most three and let gamma(G) be the
+    number of unordered pairs of distinct vertices joined by no arc. Proves that some set of at most
+    (5/6) gamma(G) arcs meets every directed cycle of G (`ChudnovskySeymourSullivan.five_sixths`). This
+    bound is new, as far as a search of the literature that was not exhaustive shows.
+    Chudnovsky, Seymour and Sullivan proved this with gamma(G) and conjecture gamma(G)/2. The constant
+    5/6 = 0.8333... improves the constants 0.88 of Dunkum, Hamburger and Pór (2011) and 0.8616 of Chen,
+    Karson, Liu and Shen (2015). The two earlier bounds follow from it and are also proved, as they are
+    stated in Google DeepMind's formal-conjectures repository, where they are recorded as solved without
+    a formal proof.
+
+    The proof is by induction with a cut around a vertex v, as in the earlier papers. The in-neighbours
+    of v go to one part, the out-neighbours to the other, and each vertex not adjacent to v is given to
+    one of the two. The new step is the choice of these sides. Each vertex has a cost on each side,
+    counted in arcs, and it goes to the cheaper side with a probability between 1/2 and 19/30 that grows
+    linearly with the difference of the two costs until it reaches 19/30. Counting directed paths with
+    two arcs, and pairs of an arc and a vertex adjacent to neither end, relates the costs at different
+    vertices v. With these identities the expected value of the number of nonadjacent pairs separated by
+    the cut minus 6/5 of the number of arcs that it deletes is nonnegative on average over v. This
+    reduces to a quadratic inequality for each vertex and to a bound for the sum of the differences
+    |z(u) - z(w)| of the biases in terms of the sum of their squares. The Lean proof uses weights and an
+    affine function instead of probability.
+
+    Research context: the conjecture of Chudnovsky, Seymour and Sullivan (Combinatorica 28, 2008) is open
+    and is related to the Caccetta-Häggkvist conjecture on short directed cycles. A paper of September
+    2026 (arXiv:2609.06462) gives 0.8616 as the best known general constant. The theorem here does not
+    prove the conjecture. The audience is researchers in graph theory who work on feedback arc sets and
+    short cycles in digraphs.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On the Chudnovsky-Seymour-Sullivan conjecture on cycles in triangle-free digraphs"
+    authors:
+      - "Kevin Chen"
+      - "Sean Karson"
+      - "Dan Liu"
+      - "Jian Shen"
+    id: "https://arxiv.org/abs/0909.2468"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Electron. J. Linear Algebra 28 (2015). Source of the bound 0.8616 gamma(G) and of the plan of the
+      proof: a cut around a vertex, induction on both parts, and an average over the vertices. The paper
+      combines the average of a cut with probabilities 1/2 with a separate cut that takes the cheaper
+      side for each vertex. Here a single choice with biased probabilities replaces both. The bound
+      5/6 gamma(G) is not in the paper: the constant and the biased choice are first presented in this
+      entry, as far as a web search and the reading of related papers on 2026-12-23 show; the search was
+      not exhaustive.
+  - title: "Destroying cycles in digraphs"
+    authors:
+      - "Molly Dunkum"
+      - "Peter Hamburger"
+      - "Attila Pór"
+    id: "https://doi.org/10.1007/s00493-011-2589-4"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 31 (2011), 55-66. Source of the bound 0.88 gamma(G). The paper was not consulted: its
+      averaging lemma is quoted without proof by Chen, Karson, Liu and Shen, and the counting identities
+      behind it were worked out again here.
+  - title: "Cycles in dense digraphs"
+    authors:
+      - "Maria Chudnovsky"
+      - "Paul Seymour"
+      - "Blair D. Sullivan"
+    id: "https://doi.org/10.1007/s00493-008-2331-z"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 28 (2008), 1-18; arXiv:math/0702147. States the conjecture with gamma(G)/2 and proves
+      the first bound of this kind, gamma(G).
+  - title: "Feedback edge set in bipartite digraph"
+    authors:
+      - "Bin Chen"
+      - "Jianfeng Hou"
+      - "Siyue Liu"
+    id: "https://arxiv.org/abs/2609.06462"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Its introduction gives 0.8616 gamma(G) as the best known general bound in September 2026.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/ChudnovskySeymourSullivan.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/Other/ChudnovskySeymourSullivan.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions and the statements of the bounds with 0.88 and 0.8616 are copied verbatim, without
+      the `@[category]` attribute. It has no proof of them.
+  - title: "lean-aportes: LeanAportes/FeedbackGirth"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/20700795e361c67e9bb5ffbd54edc0e0aff25661/LeanAportes/FeedbackGirth"
+    relationship: "builds-on"
+    note: >-
+      Proves the bound of Fox, Keevash and Sudakov in terms of the girth. The lemmas that record an
+      acyclic digraph by a rank function are adapted from it.
+  - title: "lean-aportes: LeanAportes/TwoCliques"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/d96e749cc2cfef4dcabd7d4a108dc3ecb7f85a5c/LeanAportes/TwoCliques"
+    relationship: "independent"
+    note: >-
+      Proves the conjecture with gamma(G)/2 for digraphs covered by two cliques. No result of it is used
+      here.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C35"
+    - "05C38"
+
+status:
+  scope: >-
+    Proves `ChudnovskySeymourSullivan.five_sixths` and, from it, the two bounds with 0.8616 and 0.88 of
+    formal-conjectures. The conjecture with gamma(G)/2 is neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ChudnovskySeymourSullivan.five_sixths"
+      file: "LeanAportes/FeedbackFiveSixths/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FeedbackFiveSixths/comparator.json"
+    - declaration: "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.chen_karson_liu_shen"
+      file: "LeanAportes/FeedbackFiveSixths/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FeedbackFiveSixths/comparator.json"
+    - declaration: "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.dunkum_hamburger_por"
+      file: "LeanAportes/FeedbackFiveSixths/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FeedbackFiveSixths/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The statement with 5/6, the argument and the Lean proof were written by Claude Opus 5.6 in Claude
+        Code, in this standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the
+        work and is responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The search for
+    earlier improvements of 0.8616, on 2026-12-23, was not exhaustive.

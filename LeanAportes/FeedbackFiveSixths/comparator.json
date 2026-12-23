@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LeanAportes.FeedbackFiveSixths.Challenge",
+  "solution_module": "LeanAportes.FeedbackFiveSixths.Solution",
+  "theorem_names": [
+    "ChudnovskySeymourSullivan.five_sixths",
+    "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.chen_karson_liu_shen",
+    "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.dunkum_hamburger_por"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

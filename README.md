@@ -690,3 +690,30 @@ deletion argument, with another way of sampling.
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Feedback arc sets of at most 5/6 of the nonadjacent pairs
+
+`LeanAportes/FeedbackFiveSixths/` proves a new bound for a conjecture of Chudnovsky, Seymour and Sullivan. Let G be a
+finite digraph without directed cycles of length at most three and let γ be the number of pairs of distinct vertices
+joined by no arc. Some set of at most 5γ/6 arcs meets every directed cycle of G. The conjecture is γ/2, and the best
+constant that we found in the literature was 0.8616 (Chen, Karson, Liu and Shen).
+
+- `five_sixths`: the bound 5γ/6. The bounds with 0.8616 and 0.88 from
+  `FormalConjectures/Other/ChudnovskySeymourSullivan.lean` follow from it and are also proved.
+- `Challenge.lean`: the statements. The definitions and the two earlier bounds are copied verbatim from
+  formal-conjectures at commit `c92e9b90b` (Apache-2.0). It imports only Mathlib.
+- `Solution.lean`: induction with a cut around a vertex v. Each vertex not adjacent to v goes to the side where it costs
+  fewer arcs with a probability between 1/2 and 19/30 that depends on the difference of the two costs, and the cuts are
+  averaged over v.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical sources: the cut, the induction and the counting come from K. Chen, S. Karson, D. Liu and J. Shen, *On the
+Chudnovsky-Seymour-Sullivan conjecture on cycles in triangle-free digraphs*, Electron. J. Linear Algebra 28 (2015),
+[arXiv:0909.2468](https://arxiv.org/abs/0909.2468), and from M. Dunkum, P. Hamburger and A. Pór, *Destroying cycles in
+digraphs*, Combinatorica 31 (2011), 55-66, through the previous paper. The biased choice of sides is new, as far as a web
+search on 2026-12-23 shows; the search was not exhaustive.
+
+The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
