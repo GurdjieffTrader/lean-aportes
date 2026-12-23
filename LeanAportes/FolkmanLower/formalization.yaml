@@ -1,0 +1,121 @@
+version: "v0.4"
+
+project:
+  name: "A doubly exponential lower bound for Folkman numbers (Balogh, Eberhard, Narayanan, Treglown and Wagner)"
+  description: >-
+    The two-colour Folkman number F(k) is the least N such that every colouring of {1, ..., N} with
+    two colours has a set of k positive integers whose nonempty subset sums lie in {1, ..., N} and
+    have the same colour. Proves that F(k) is at least 2^(2^(k-1)/k) for every k at least 2.
+    The statement is copied verbatim from Google DeepMind's formal-conjectures repository, where it
+    is recorded as solved without a formal proof. The paper states the bound for every positive
+    integer k. With the sums in {1, ..., N}, as in the paper, F(1) = 1, so the case k = 1 is left
+    out, as formal-conjectures does.
+
+    The proof follows the paper. The odd numbers are coloured arbitrarily, and 2n receives the colour
+    opposite to that of n. A set whose subset sums all have one colour then has distinct subset sums,
+    and 2^(k-1) of them have different odd parts, which must share a colour. The random colouring of
+    the paper is replaced by a count of all these colourings. The definition of F(k) as an infimum
+    also needs Folkman's theorem, that F(k) exists. It is deduced here from Hindman's theorem, which
+    is in Mathlib, by compactness.
+
+    Research context: Folkman's theorem extends Schur's theorem on x + y = z to all sums of a finite
+    set. Erdős and Spencer proved in 1989 that F(k) is at least 2^(c k^2 / log k) with a uniformly
+    random colouring, and the paper shows that a structured random colouring gives a doubly
+    exponential bound. The paper notes that the best upper bound known to its authors is of tower
+    type, so the growth of F(k) is far from settled; it is Erdős Problem 531. The audience is
+    researchers in Ramsey theory and additive combinatorics, and Lean users who work on partition
+    regularity. For them the formal proof gives the inequality 2^(2^(k-1)) <= N^k for every N with
+    the Folkman property (`FolkmanLower.pow_le_of_forces`) and the finite form of Folkman's theorem
+    for sets of k distinct integers (`FolkmanLower.exists_forces`).
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "An improved lower bound for Folkman's theorem"
+    authors:
+      - "József Balogh"
+      - "Sean Eberhard"
+      - "Bhargav Narayanan"
+      - "Andrew Treglown"
+      - "Adam Zsolt Wagner"
+    id: "https://doi.org/10.1112/blms.12058"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Bull. Lond. Math. Soc. 49 (2017), no. 4, 745-747; arXiv:1703.02473. Its only theorem, for k at
+      least 2, with the proof of the paper.
+  - title: "Monochromatic sumsets"
+    authors:
+      - "Paul Erdős"
+      - "Joel Spencer"
+    id: "https://doi.org/10.1016/0097-3165(89)90011-3"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. A 50 (1989), 162-163. The earlier lower bound. Cited from the paper above;
+      the text was not read.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/531.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/74ceaac195f51a0d17396ba0882964613a3050aa/FormalConjectures/ErdosProblems/531.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `SubsetSumsMonochromatic`, `Forces` and `F` and the statement
+      `erdos_531.variants.bentw` verbatim at commit 74ceaac19, without the `@[category]` attribute.
+      Novelty of the theorem is not claimed: it is from the 2017 paper, and the contribution of this
+      entry is a checked Lean proof of the formal-conjectures statement.
+  - title: "open-math-agents (Left to Solve): proofs/erdos-531.lean"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/ef0e543b1bf563798bfe62fa2e27599a9bf6d402/proofs/erdos-531.lean"
+    relationship: "independent"
+    note: >-
+      Proves that the Folkman numbers exist, also from Hindman's theorem and an ultrafilter, and a
+      characterization of their bounds. It does not contain the lower bound proved here. No code was
+      taken from it; it was read after the proof here was written.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D10"
+    - "05D40"
+    - "11B75"
+
+status:
+  scope: >-
+    Proves `Erdos531.erdos_531.variants.bentw`. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos531.erdos_531.variants.bentw"
+      file: "LeanAportes/FolkmanLower/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FolkmanLower/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.6 in Claude Code and compiled in this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is responsible
+        for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness
+    rests on the Lean kernel, Comparator and the axiom check.

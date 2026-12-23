@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.FolkmanLower.Challenge",
+  "solution_module": "LeanAportes.FolkmanLower.Solution",
+  "theorem_names": [
+    "Erdos531.erdos_531.variants.bentw"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

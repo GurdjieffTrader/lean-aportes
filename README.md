@@ -811,3 +811,26 @@ proof reduces to a bipartite digraph and uses theorems on crossing submodular fu
 
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Balogh, Eberhard, Narayanan, Treglown and Wagner: a lower bound for Folkman numbers
+
+`LeanAportes/FolkmanLower/` proves `erdos_531.variants.bentw` from `FormalConjectures/ErdosProblems/531.lean`: for
+`k ≥ 2`, some colouring of the positive integers less than `2^(2^(k-1)/k)` with two colours has no set of `k` positive
+integers whose nonempty subset sums all lie below that bound and have the same colour. In the notation of the file,
+`F(k) ≥ 2^(2^(k-1)/k)`.
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commit
+  `74ceaac19` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the proof of the paper, with a count of colourings in place of a random one. The colour of `2n` is
+  opposite to that of `n`, so monochromatic subset sums are distinct and `2^(k-1)` of them have different odd parts.
+  That `F(k)` exists (Folkman's theorem) is deduced from Hindman's theorem in Mathlib.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: J. Balogh, S. Eberhard, B. Narayanan, A. Treglown and A. Z. Wagner, *An improved lower bound for
+Folkman's theorem*, Bull. Lond. Math. Soc. 49 (2017), 745-747, [arXiv:1703.02473](https://arxiv.org/abs/1703.02473). The
+theorem and the proof are theirs.
+
+The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

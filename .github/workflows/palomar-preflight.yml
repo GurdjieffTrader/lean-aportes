@@ -517,3 +517,14 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/DijoinComplement/comparator.json","formalization_metadata_path":"LeanAportes/DijoinComplement/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  folkmanlower:
+    if: ${{ inputs.solo == '' || inputs.solo == 'folkmanlower' }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preflightfkl
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"LeanAportes/FolkmanLower/comparator.json","formalization_metadata_path":"LeanAportes/FolkmanLower/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
