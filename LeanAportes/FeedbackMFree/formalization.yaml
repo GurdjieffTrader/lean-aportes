@@ -1,0 +1,189 @@
+version: "v0.4"
+
+project:
+  name: "Feedback arc sets in digraphs without directed cycles of length at most 4, 5 or 6"
+  description: >-
+    Let G be a finite digraph without directed cycles of length at most m (an m-free digraph) and let
+    gamma(G) be the number of unordered pairs of distinct vertices joined by no arc. Proves that some set
+    of at most c gamma(G) arcs meets every directed cycle of G, with c = 2/7 for m = 4
+    (`ChudnovskySeymourSullivan.two_sevenths`), c = 3/13 for m = 5 (`three_thirteenths`) and c = 4/25 for
+    m = 6 (`four_twentyfifths`). These three bounds are new, as far as a search of the literature that was
+    not exhaustive shows. The constants that we found in the literature are (3 - sqrt 5)/2 = 0.3819... for
+    m = 4 and 2 - sqrt 3 = 0.2679... for m = 5, by Liang and Xu (Acta Math. Sin. 2013), and 1/(m - 2) for
+    m >= 6, also by Liang and Xu (Inform. Process. Lett. 2013). The new constants are 0.2857..., 0.2307...
+    and 0.16. An m-free digraph with m >= 6 is 6-free, so 4/25 also improves 1/(m - 2) for m = 7 and m = 8.
+
+    It also proves the bound gamma(G)/(m - 2) of Liang and Xu for every m >= 4
+    (`chudnovsky_seymour_sullivan.variants.liang_xu`), as it is stated in Google DeepMind's
+    formal-conjectures repository, where it is recorded as solved without a formal proof. That proof
+    follows the paper. The case m = 4 of this bound already had a formal proof in the repository
+    open-math-agents.
+
+    All the proofs use induction with a cut around a vertex v, as in the earlier papers. The in-neighbours
+    of v go to one part, the out-neighbours to the other, and each vertex not adjacent to v is given to one
+    of the two. For the three new constants the side of a vertex u depends only on a label that records
+    whether there is an arc or a directed walk of length two or three between u and v. A finite list of
+    such cuts, with weights, is averaged over v. The average gain minus a nonnegative quadratic form in the
+    numbers of vertices with each label is a sum over triples of vertices, and the contribution of each
+    triple is nonnegative for every choice of labels that an m-free digraph allows. This last statement is
+    a finite check with integers, done by the Lean kernel (`decide +kernel`). The cuts, the weights and the
+    quadratic forms were found with linear, semidefinite and integer programming outside Lean. No result
+    of those programs is trusted.
+
+    Research context: Sullivan conjectures the constant 2/((m + 1)(m - 2)), that is 1/5, 1/9 and 1/14 for
+    m = 4, 5 and 6. For m = 3 this is the conjecture of Chudnovsky, Seymour and Sullivan (Combinatorica 28,
+    2008), which is related to the Caccetta-Häggkvist conjecture on short directed cycles. Both are open and
+    the theorems here do not prove them. The audience is researchers in graph theory who work on feedback
+    arc sets and short cycles in digraphs.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Minimum feedback arc set of m-free digraphs"
+    authors:
+      - "Hao Liang"
+      - "Jun-Ming Xu"
+    id: "https://arxiv.org/abs/1204.4516"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Inform. Process. Lett. 113 (2013), 260-264. Source of the bound gamma(G)/(m - 2) for m >= 4 and of
+      its proof, which the Lean proof of `chudnovsky_seymour_sullivan.variants.liang_xu` follows: the cuts
+      given by the distance from a vertex and the count of shortest paths. The cut around a vertex and the
+      induction are also used for the constants 2/7, 3/13 and 4/25, which are not in the paper. These
+      constants, the cuts by labels, the quadratic forms and the check over triples are first presented in
+      this entry, as far as a web search and the reading of related papers on 2026-12-23 show; the search
+      was not exhaustive.
+  - title: "On Sullivan's conjecture on cycles in 4-free and 5-free digraphs"
+    authors:
+      - "Hao Liang"
+      - "Jun-Ming Xu"
+    id: "https://doi.org/10.1007/s10114-012-1538-5"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Acta Math. Sin. (Engl. Ser.) 29 (2013), 53-64. States the earlier constants 0.3819 for 4-free and
+      0.2679 for 5-free digraphs. Nothing of its proof is used, and the paper was not read: they come from its
+      abstract and from the paper of Ismailescu, Lee and Yang.
+  - title: "Outdegree conditions forcing short cycles in digraphs"
+    authors:
+      - "Dan Ismailescu"
+      - "Joonsoo Lee"
+      - "Andrew Yang"
+    id: "https://arxiv.org/abs/2008.09171"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Lists the best known constants for every m in 2020, in its formula (7), and uses them for bounds on the
+      Caccetta-Häggkvist conjecture.
+  - title: "Cycles in dense digraphs"
+    authors:
+      - "Maria Chudnovsky"
+      - "Paul Seymour"
+      - "Blair D. Sullivan"
+    id: "https://doi.org/10.1007/s00493-008-2331-z"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 28 (2008), 1-18; arXiv:math/0702147. Proves the first bound of this kind, gamma(G) for
+      3-free digraphs, and conjectures gamma(G)/2.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Other/ChudnovskySeymourSullivan.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/Other/ChudnovskySeymourSullivan.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions and the statement of the bound of Liang and Xu are copied verbatim, without the
+      `@[category]` attribute. It has no proof of it.
+  - title: "lean-aportes: LeanAportes/FeedbackFiveSixths"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/0b708ff7e74fbfa8d65e6d16461b551797ce2124/LeanAportes/FeedbackFiveSixths"
+    relationship: "builds-on"
+    note: >-
+      Proves the bound (5/6) gamma(G) for 3-free digraphs with a different choice of sides. The induction,
+      the passage from weights to a set and the count of nonadjacent pairs are adapted from it.
+  - title: "lean-aportes: LeanAportes/FeedbackGirth"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/20700795e361c67e9bb5ffbd54edc0e0aff25661/LeanAportes/FeedbackGirth"
+    relationship: "independent"
+    note: >-
+      Proves the bound c gamma(G)/r^2 of Fox, Keevash and Sudakov in terms of the girth r, with a constant
+      that does not improve the bounds proved here for small m. No result of it is used.
+  - title: "Open Math Agents: opg-non-edges-vs-feedback-edge-sets-in-digraphs.R5.H2"
+    authors:
+      - "Contributors of open-math-agents"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/f08375248bc516d48ac65ab0622820cb107592b1/proofs/opg-non-edges-vs-feedback-edge-sets-in-digraphs.R5.H2.lean"
+    relationship: "independent"
+    note: >-
+      Proves the case m = 4 of the bound of Liang and Xu, gamma(G)/2 for 4-free digraphs. It was found
+      after the proofs in this entry were complete and nothing of it is used.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C35"
+    - "05C38"
+
+status:
+  scope: >-
+    Proves the bounds with 2/7, 3/13 and 4/25 for 4-free, 5-free and 6-free digraphs, and the bound of Liang
+    and Xu for every m >= 4. Sullivan's conjecture is neither stated nor proved. No `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ChudnovskySeymourSullivan.two_sevenths"
+      file: "LeanAportes/FeedbackMFree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FeedbackMFree/comparator.json"
+    - declaration: "ChudnovskySeymourSullivan.three_thirteenths"
+      file: "LeanAportes/FeedbackMFree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FeedbackMFree/comparator.json"
+    - declaration: "ChudnovskySeymourSullivan.four_twentyfifths"
+      file: "LeanAportes/FeedbackMFree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FeedbackMFree/comparator.json"
+    - declaration: "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.liang_xu"
+      file: "LeanAportes/FeedbackMFree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/FeedbackMFree/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: >-
+        The three new statements, the argument and the Lean proof were written by Claude Opus 5.6 in Claude
+        Code, in this standalone Mathlib-only project (Lean 4.36.0). The cuts and the quadratic forms were
+        found with SciPy (HiGHS). The human maintainer directed the work and is responsible for the
+        submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The search for
+    earlier improvements of the constants, on 2026-12-23, was not exhaustive.

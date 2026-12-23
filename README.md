@@ -717,3 +717,37 @@ search on 2026-12-23 shows; the search was not exhaustive.
 
 The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Feedback arc sets in digraphs without cycles of length at most 4, 5 or 6
+
+`LeanAportes/FeedbackMFree/` proves new bounds for a conjecture of Sullivan. Let G be a finite digraph without directed
+cycles of length at most m and let γ be the number of pairs of distinct vertices joined by no arc. Some set of at most cγ
+arcs meets every directed cycle of G, with these constants c:
+
+| m | here | best constant that we found in the literature | conjecture |
+|---|---|---|---|
+| 4 | 2/7 = 0.2857 | 0.3819 (Liang and Xu) | 1/5 |
+| 5 | 3/13 = 0.2308 | 0.2679 (Liang and Xu) | 1/9 |
+| 6 | 4/25 = 0.16 | 1/4 (Liang and Xu) | 1/14 |
+
+- `two_sevenths`, `three_thirteenths`, `four_twentyfifths`: the three bounds. The last one also improves the earlier
+  constant 1/(m - 2) for m = 7 and m = 8.
+- `chudnovsky_seymour_sullivan.variants.liang_xu`: the bound γ/(m - 2) of Liang and Xu for every m ≥ 4, stated in
+  `FormalConjectures/Other/ChudnovskySeymourSullivan.lean`. Its case m = 4 already had a formal proof in
+  [open-math-agents](https://github.com/lefttosolve2/open-math-agents).
+- `Challenge.lean`: the statements. The definitions and the bound of Liang and Xu are copied verbatim from
+  formal-conjectures at commit `c92e9b90b` (Apache-2.0). It imports only Mathlib.
+- `Solution.lean`: induction with a cut around a vertex v. The side of a vertex not adjacent to v depends on the directed
+  walks of length two and three between them. The average over a few cuts and over v is a sum over triples of vertices,
+  and the kernel checks the finite number of possible triples.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical sources: H. Liang and J.-M. Xu, *Minimum feedback arc set of m-free digraphs*, Inform. Process. Lett. 113
+(2013), 260-264, [arXiv:1204.4516](https://arxiv.org/abs/1204.4516), for the bound γ/(m - 2), its proof and the cuts around a
+vertex. The constants 2/7, 3/13 and 4/25 and the check over triples are new, as far as a web search on 2026-12-23 shows;
+the search was not exhaustive.
+
+The argument and the Lean proof were written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

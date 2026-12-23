@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LeanAportes.FeedbackMFree.Challenge",
+  "solution_module": "LeanAportes.FeedbackMFree.Solution",
+  "theorem_names": [
+    "ChudnovskySeymourSullivan.two_sevenths",
+    "ChudnovskySeymourSullivan.three_thirteenths",
+    "ChudnovskySeymourSullivan.four_twentyfifths",
+    "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.liang_xu"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
