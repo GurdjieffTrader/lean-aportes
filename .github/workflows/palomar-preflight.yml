@@ -561,3 +561,15 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/QuadraticMatchings/comparator.json","formalization_metadata_path":"LeanAportes/QuadraticMatchings/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  signpermanentzero:
+    if: ${{ inputs.solo == '' || inputs.solo == 'signpermanentzero' }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preflightspz
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"LeanAportes/SignPermanentZero/comparator.json","formalization_metadata_path":"LeanAportes/SignPermanentZero/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

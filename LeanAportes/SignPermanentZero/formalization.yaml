@@ -1,0 +1,143 @@
+version: "v0.4"
+
+project:
+  name: "Sign matrices with zero permanent: Teichert's characterization"
+  description: >-
+    Proves that for n > 0 the probability that a uniformly random n x n matrix of signs +1 and -1 has
+    zero permanent is 0 exactly when n + 1 is a power of 2; equivalently, some sign matrix of order n
+    has zero permanent exactly when n + 1 is not a power of 2. The definitions and the statement are
+    copied verbatim from Google DeepMind's formal-conjectures repository, where the statement is
+    recorded as solved without a formal proof.
+
+    When n + 1 is a power of 2, each entry is written as 1 - 2b with b in {0, 1} and the permanent is
+    expanded over the sets t of columns where the term b is taken. The sum for a set t is a multiple of
+    2^|t| (n - |t|)!, because it is constant on the cosets of the subgroup fixing t. Legendre's formula
+    with binary digit sums shows that 2^(n - k + 1), where n + 1 = 2^k, divides every term except n!,
+    and does not divide n!. For the other orders the proof builds a matrix with zero permanent. For n
+    even, its first row alternates 1 and -1, and swapping the columns 2t and 2t + 1 changes the sign of
+    each term. For n odd, write n + 1 = m r with m a power of 2 and r odd; m is even and r is at least
+    3. The matrix is Teichert's: -1 in the first m rows where (j - i) mod 2m is at least m, and 1
+    elsewhere. An involution on permutations changes the sign of each term, following the argument
+    reproduced by Wanless.
+
+    Research context: Wang asked in 1974 for which orders a sign matrix can have zero permanent.
+    Kräuter and Seifter, and independently Simion and Schmidt, showed in 1983 that there is none when
+    n + 1 is a power of 2, and Teichert proved that these are the only such orders; Wanless (2005)
+    writes that Teichert never published his proof, which is reproduced in a 1993 report of Kräuter.
+    The statement is a variant in formal-conjectures of Vu's conjecture on the probability of a zero
+    permanent, which stays open and is not addressed here. The audience is researchers in
+    combinatorial matrix theory who work on permanents of sign matrices.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Permanents of matrices of signed ones"
+    authors:
+      - "Ian M. Wanless"
+    id: "https://doi.org/10.1080/03081080500093990"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Linear Multilinear Algebra 53(6) (2005), 427-433, Theorem 1: there exists a square (+1, -1)-matrix
+      A of order n such that per(A) = 0 if and only if n + 1 is not a power of 2. Wanless gives
+      Teichert's construction for n = 2^k r - 1 with k at least 2 and r odd at least 3, and takes the
+      other orders from Wang and from Kräuter and Seifter and Simion and Schmidt. Read through the
+      Internet Archive copy of the author's version (2023-03-20). Differences: the construction is used
+      for every odd n + 1 = m r with m = 2^k, k at least 1, so the case n = 1 mod 4 does not rely on
+      Wang; even orders use the alternating first row; and the involution is written on permutations
+      instead of on m x m submatrices. In the proof the map on submatrices fixes the submatrix on the
+      columns 1, ..., m, so its sign argument does not cover that one; that block has -1 strictly below
+      the diagonal and 1 elsewhere, and it is handled here by a second involution (`entry_stair`).
+  - title: "On some questions concerning permanents of (1, -1)-matrices"
+    authors:
+      - "Arnold R. Kräuter"
+      - "Norbert Seifter"
+    id: "https://doi.org/10.1007/BF02760670"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Israel J. Math. 45 (1983), 53-62, as cited by Wanless: no (1, -1)-matrix of order 2^k - 1 has zero
+      permanent. The paper was not read; the proof here (`per_ne_zero`) is an argument written for this
+      entry, by valuations of factorials.
+  - title: "On (+1, -1)-matrices with vanishing permanent"
+    authors:
+      - "Rodica Simion"
+      - "Frank W. Schmidt"
+    id: "https://doi.org/10.1016/0012-365X(83)90279-0"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Discrete Math. 46 (1983), 107-108, as cited by Wanless: the same result for the orders 2^k - 1.
+      The paper was not read.
+  - title: "On permanents of (1, -1)-matrices"
+    authors:
+      - "Edward Tzu-Hsia Wang"
+    id: "https://doi.org/10.1007/BF02760844"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Israel J. Math. 18 (1974), 353-361, as cited by Wanless: the question, and examples of zero
+      permanent for the orders n > 1 with n not congruent to 3 mod 4. The paper was not read and its
+      examples are not used.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Arxiv/2005.02797/ZeroPermanent.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/ba9d8e565/FormalConjectures/Arxiv/2005.02797/ZeroPermanent.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `signPermanent`, `permanentProbability` and the statement
+      `vu_permanent.variants.zero_probability_iff` verbatim at commit ba9d8e565, without the
+      `@[category]` attribute.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "15A15"
+    - "05A05"
+    - "15B36"
+
+status:
+  scope: >-
+    Proves `Arxiv.«2005.02797».vu_permanent.variants.zero_probability_iff`. Vu's conjecture
+    `vu_permanent` and the exponential bound of Hunter, Kwan and Sauermann in the same file are neither
+    stated nor proved. No `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Arxiv.«2005.02797».vu_permanent.variants.zero_probability_iff"
+      file: "LeanAportes/SignPermanentZero/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/SignPermanentZero/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code from Wanless's paper, in this
+        standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions and statement were compared as text with the formal-conjectures file.

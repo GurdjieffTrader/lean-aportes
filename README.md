@@ -911,3 +911,27 @@ all matchings is open and is not addressed.
 
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Teichert: sign matrices with zero permanent
+
+`LeanAportes/SignPermanentZero/` proves `vu_permanent.variants.zero_probability_iff` from
+`FormalConjectures/Arxiv/2005.02797/ZeroPermanent.lean`: for n > 0, the probability that a random n × n matrix of signs
+has zero permanent is 0 exactly when n + 1 is a power of 2.
+
+- `Challenge.lean`: the statement and the definitions `signPermanent` and `permanentProbability`, copied verbatim from
+  formal-conjectures at commit `ba9d8e565` (Apache-2.0), importing only Mathlib.
+- `Solution.lean` and the four files it imports. `Valuation.lean`: when n + 1 = 2^k, every term of the expansion of the
+  permanent in the entries 1 - 2b except n! is a multiple of 2^(n - k + 1), which does not divide n!. `Teichert.lean`:
+  for n + 1 = m r with m = 2^k ≥ 2 and r odd ≥ 3, Teichert's matrix and an involution on permutations that changes the
+  sign of each term. `Construction.lean`: the even orders, with an alternating first row, and the choice of m.
+  `Final.lean`: the statement with `permanentProbability`.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical source: I. M. Wanless, *Permanents of matrices of signed ones*, Linear Multilinear Algebra 53 (2005),
+427-433, [doi:10.1080/03081080500093990](https://doi.org/10.1080/03081080500093990), Theorem 1, which reproduces
+Teichert's proof. Vu's conjecture in the same file is open and is not addressed.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
