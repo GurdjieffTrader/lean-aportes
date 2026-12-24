@@ -7,7 +7,7 @@ project:
     zero permanent is 0 exactly when n + 1 is a power of 2; equivalently, some sign matrix of order n
     has zero permanent exactly when n + 1 is not a power of 2. The definitions and the statement are
     copied verbatim from Google DeepMind's formal-conjectures repository, where the statement is
-    recorded as solved without a formal proof.
+    recorded as solved without a formal proof; only the namespace is renamed.
 
     When n + 1 is a power of 2, each entry is written as 1 - 2b with b in {0, 1} and the permanent is
     expanded over the sets t of columns where the term b is taken. The sum for a set t is a multiple of
@@ -96,7 +96,8 @@ related_formalizations:
     note: >-
       Copies `signPermanent`, `permanentProbability` and the statement
       `vu_permanent.variants.zero_probability_iff` verbatim at commit ba9d8e565, without the
-      `@[category]` attribute.
+      `@[category]` attribute. The namespace `Arxiv.«2005.02797»` is renamed `Arxiv.arXiv_2005_02797`,
+      because Palomar accepts only declaration names whose components are plain identifiers.
 
 classification:
   arxiv:
@@ -108,7 +109,7 @@ classification:
 
 status:
   scope: >-
-    Proves `Arxiv.«2005.02797».vu_permanent.variants.zero_probability_iff`. Vu's conjecture
+    Proves `Arxiv.arXiv_2005_02797.vu_permanent.variants.zero_probability_iff`. Vu's conjecture
     `vu_permanent` and the exponential bound of Hunter, Kwan and Sauermann in the same file are neither
     stated nor proved. No `native_decide` and no `decide`.
   sorry_count: 0
@@ -118,7 +119,7 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - declaration: "Arxiv.«2005.02797».vu_permanent.variants.zero_probability_iff"
+    - declaration: "Arxiv.arXiv_2005_02797.vu_permanent.variants.zero_probability_iff"
       file: "LeanAportes/SignPermanentZero/Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]

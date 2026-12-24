@@ -31,7 +31,7 @@ definitions, copied below: for `n > 0`, no sign matrix of order `n` has zero per
   427--433, Theorem 1, which gives Teichert's proof.
 -/
 
-namespace Arxiv.«2005.02797»
+namespace Arxiv.arXiv_2005_02797
 
 open Filter
 open scoped Topology NNRat
@@ -50,4 +50,4 @@ theorem vu_permanent.variants.zero_probability_iff {n : ℕ} (hn : 0 < n) :
     permanentProbability n 0 = 0 ↔ ∃ k : ℕ, n + 1 = 2 ^ k :=
   LeanAportes.SignPermanentZero.main hn
 
-end Arxiv.«2005.02797»
+end Arxiv.arXiv_2005_02797

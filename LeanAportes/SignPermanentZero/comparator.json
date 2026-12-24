@@ -2,7 +2,7 @@
   "challenge_module": "LeanAportes.SignPermanentZero.Challenge",
   "solution_module": "LeanAportes.SignPermanentZero.Solution",
   "theorem_names": [
-    "Arxiv.«2005.02797».vu_permanent.variants.zero_probability_iff"
+    "Arxiv.arXiv_2005_02797.vu_permanent.variants.zero_probability_iff"
   ],
   "permitted_axioms": [
     "propext",

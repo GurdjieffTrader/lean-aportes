@@ -23,13 +23,14 @@ public import Mathlib
 /-! The definitions `signPermanent` and `permanentProbability` and the statement
 `vu_permanent.variants.zero_probability_iff` are copied verbatim from google-deepmind/formal-conjectures
 (commit ba9d8e565), FormalConjectures/Arxiv/2005.02797/ZeroPermanent.lean, without the `@[category]`
-attribute.
+attribute. The namespace `Arxiv.«2005.02797»` is renamed `Arxiv.arXiv_2005_02797`: Palomar accepts only
+declaration names whose components are plain identifiers.
 
 * I. M. Wanless, *Permanents of matrices of signed ones*, Linear Multilinear Algebra 53 (2005),
   427--433, Theorem 1, which gives Teichert's proof.
 -/
 
-namespace Arxiv.«2005.02797»
+namespace Arxiv.arXiv_2005_02797
 
 open Filter
 open scoped Topology NNRat
@@ -48,4 +49,4 @@ theorem vu_permanent.variants.zero_probability_iff {n : ℕ} (hn : 0 < n) :
     permanentProbability n 0 = 0 ↔ ∃ k : ℕ, n + 1 = 2 ^ k := by
   sorry
 
-end Arxiv.«2005.02797»
+end Arxiv.arXiv_2005_02797

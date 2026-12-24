@@ -919,7 +919,8 @@ Velázquez. There was no separate human review; correctness rests on the Lean ke
 has zero permanent is 0 exactly when n + 1 is a power of 2.
 
 - `Challenge.lean`: the statement and the definitions `signPermanent` and `permanentProbability`, copied verbatim from
-  formal-conjectures at commit `ba9d8e565` (Apache-2.0), importing only Mathlib.
+  formal-conjectures at commit `ba9d8e565` (Apache-2.0), importing only Mathlib. The namespace `Arxiv.«2005.02797»` is
+  renamed `Arxiv.arXiv_2005_02797`, because Palomar accepts only declaration names made of plain identifiers.
 - `Solution.lean` and the four files it imports. `Valuation.lean`: when n + 1 = 2^k, every term of the expansion of the
   permanent in the entries 1 - 2b except n! is a multiple of 2^(n - k + 1), which does not divide n!. `Teichert.lean`:
   for n + 1 = m r with m = 2^k ≥ 2 and r odd ≥ 3, Teichert's matrix and an involution on permutations that changes the
