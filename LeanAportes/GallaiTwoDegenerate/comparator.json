@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LeanAportes.GallaiTwoDegenerate.Challenge",
+  "solution_module": "LeanAportes.GallaiTwoDegenerate.Solution",
+  "theorem_names": [
+    "Erdos583.erdos_583.variants.two_degenerate",
+    "Erdos583.erdos_583.variants.two_degenerate_floor",
+    "Erdos583.erdos_583.variants.two_degenerate_no_triangle_component"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

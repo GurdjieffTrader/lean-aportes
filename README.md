@@ -993,3 +993,37 @@ Corollary 1, proved here by a different argument. The main question of Erdős pr
 
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Gallai's path decomposition for 2-degenerate graphs
+
+`LeanAportes/GallaiTwoDegenerate/` proves Theorem 1 and Corollary 1 of Anto and Basavaraju and, as a consequence,
+Gallai's conjecture (`erdos_583` in `FormalConjectures/ErdosProblems/583.lean`) for connected 2-degenerate graphs:
+
+- `erdos_583.variants.two_degenerate`: a connected 2-degenerate graph on n vertices is partitioned into at most
+  ⌈n/2⌉ edge-disjoint paths;
+- `erdos_583.variants.two_degenerate_floor` (Theorem 1): at most ⌊n/2⌋ paths if, besides, the graph is not a
+  triangle;
+- `erdos_583.variants.two_degenerate_no_triangle_component` (Corollary 1): at most ⌊n/2⌋ paths for a 2-degenerate
+  graph none of whose components is a triangle.
+
+Files:
+
+- `Challenge.lean`: the three statements, with `SimpleGraph.IsDecomposition`, `SimpleGraph.neighborsWithin`,
+  `SimpleGraph.IsDegenerate` and `Erdos583.IsPathSubgraph` copied verbatim from formal-conjectures at commit
+  `6537f5643` (Apache-2.0), importing only Mathlib. The statements are new.
+- `Paths.lean` to `Induction.lean`: the paper's proof for finite edge sets, with paths as lists of vertices. A
+  loopless 2-degenerate edge set without triangle components decomposes into at most ⌊m/2⌋ paths, m the number of
+  non-isolated vertices, by strong induction on the number of edges: Lemma 1, Claim 1 (with Subclaims 1 and 2),
+  Claim 2 (Cases 1, 2, 2.1 and 2.2), Claims 3 and 4 and the final cases rule out a minimal counterexample.
+- `Solution.lean`: the passage to `SimpleGraph`, one walk with no repeated vertices for each path, and the three
+  theorems; a connected triangle takes two paths.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide`.
+
+Mathematical source: N. Anto and M. Basavaraju, *Gallai's Path Decomposition for 2-degenerate Graphs*, Discrete
+Mathematics & Theoretical Computer Science 25:1 (2023), [doi:10.46298/dmtcs.10313](https://doi.org/10.46298/dmtcs.10313),
+arXiv:2211.07159, Theorem 1 and Corollary 1.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

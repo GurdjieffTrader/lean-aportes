@@ -1,0 +1,135 @@
+version: "v0.4"
+
+project:
+  name: "Gallai's path decomposition for 2-degenerate graphs (Anto and Basavaraju)"
+  description: >-
+    Proves Theorem 1 and Corollary 1 of Anto and Basavaraju: a 2-degenerate graph on n vertices none
+    of whose connected components is a triangle can be partitioned into at most floor(n/2)
+    edge-disjoint paths, and so can a connected 2-degenerate graph that is not a triangle. As a
+    consequence, Gallai's conjecture (Erdős problem 583, `erdos_583` in Google DeepMind's
+    formal-conjectures) holds for connected 2-degenerate graphs: at most ceil(n/2) paths, the triangle
+    included. The statements use the definitions `SimpleGraph.IsDecomposition`,
+    `SimpleGraph.IsDegenerate` and `Erdos583.IsPathSubgraph`, copied verbatim from formal-conjectures;
+    the three statements themselves are not in formal-conjectures.
+
+    The proof follows the paper. It works with finite sets of edges and lists of vertices for paths,
+    and proves, by strong induction on the number of edges, that a loopless 2-degenerate edge set
+    without triangle components decomposes into at most floor(m/2) paths, where m is the number of
+    non-isolated vertices. A minimal counterexample is ruled out by the paper's argument: Lemma 1
+    (triangle components left after removing a path are absorbed by that path), Claim 1 (no two
+    vertices of degree at most 2, with Subclaims 1 and 2 on short cycles), Claim 2 (no vertex of
+    degree 1, with Cases 1, 2, 2.1 and 2.2), Claims 3 and 4, and the final cases on the neighbours of
+    the vertex x of degree 3. Each case removes a path P, decomposes the rest by induction after
+    setting aside its triangle components, and extends one path through the removed edges. The
+    result is then transferred to `SimpleGraph`, with a walk with no repeated vertices for each path.
+
+    Research context: Gallai conjectured that every connected graph on n vertices decomposes into at
+    most ceil(n/2) paths. Lovász proved the bound for paths and cycles; Pyber, Fan, Bonamy and Perrett
+    (maximum degree at most 5), Botler, Jiménez and Sambinelli, and others proved it for further
+    classes. Anto and Basavaraju settled 2-degenerate graphs, a class that contains outerplanar and
+    series-parallel graphs and planar graphs of girth at least 5, with the sharper floor(n/2) unless
+    the graph is a triangle. A non-exhaustive search found no earlier Lean formalization of their
+    result. The audience is researchers on path decompositions and Gallai's conjecture.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Gallai's Path Decomposition for 2-degenerate Graphs"
+    authors:
+      - "Nevil Anto"
+      - "Manu Basavaraju"
+    id: "https://doi.org/10.46298/dmtcs.10313"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Discrete Mathematics & Theoretical Computer Science 25:1 (2023), published 2023-05-30; read in
+      the arXiv version, arXiv:2211.07159v2. Theorem 1: let G be a connected 2-degenerate graph on n
+      vertices; then the edges of G can be decomposed into at most floor(n/2) paths unless G is a
+      triangle. Corollary 1: let G be a 2-degenerate graph on n vertices such that none of the
+      components of G is a triangle; then the edges of G can be decomposed into at most floor(n/2)
+      paths. Both are formalized, following Section 3 (Lemma 1, Claims 1 to 4 and the final cases).
+      The paper calls G 2-degenerate if every subgraph has a vertex of degree at most 2; the statements
+      use the induced-subgraph form of formal-conjectures, which is equivalent.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/583.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/6537f5643/FormalConjectures/ErdosProblems/583.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos583.IsPathSubgraph` verbatim at commit 6537f5643, and `SimpleGraph.IsDecomposition`,
+      `SimpleGraph.neighborsWithin` and `SimpleGraph.IsDegenerate` from
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Decomposition.lean and Degeneracy.lean at
+      the same commit. The statement `erdos_583.variants.two_degenerate` has the form of `erdos_583`
+      with the added hypothesis `G.IsDegenerate 2`. The open statement `erdos_583` and the other
+      variants in that file are not proved here.
+  - title: "Left to Solve: Erdos583.erdos_583.R3.H2.R1.H3.R1"
+    authors:
+      - "Left to Solve"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/HEAD/reductions/Erdos583.erdos_583.R3.H2.R1.H3.R1.lean"
+    relationship: "independent"
+    note: >-
+      A reduction step of `erdos_583` that proves the ceil(n/2) bound for acyclic graphs, a proper
+      subclass of 2-degenerate graphs, and leaves the cyclic graphs as open hypotheses. Nothing from
+      it is used here. Other files of the same repository prove further subcases (maximum degree at
+      most 2, at most six vertices, Lovász's odd-degree case); none treats 2-degenerate graphs.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C38"
+    - "05C70"
+
+status:
+  scope: >-
+    Proves `Erdos583.erdos_583.variants.two_degenerate` (connected and 2-degenerate, at most
+    ceil(n/2) paths), `Erdos583.erdos_583.variants.two_degenerate_floor` (Theorem 1 of the paper) and
+    `Erdos583.erdos_583.variants.two_degenerate_no_triangle_component` (Corollary 1). Gallai's
+    conjecture for general graphs is not proved. No `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos583.erdos_583.variants.two_degenerate"
+      file: "LeanAportes/GallaiTwoDegenerate/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/GallaiTwoDegenerate/comparator.json"
+    - declaration: "Erdos583.erdos_583.variants.two_degenerate_floor"
+      file: "LeanAportes/GallaiTwoDegenerate/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/GallaiTwoDegenerate/comparator.json"
+    - declaration: "Erdos583.erdos_583.variants.two_degenerate_no_triangle_component"
+      file: "LeanAportes/GallaiTwoDegenerate/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/GallaiTwoDegenerate/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code from the paper, in this
+        standalone Mathlib-only project (Lean 4.36.0). Claude Sonnet translated the code comments from
+        Spanish to English. The human maintainer directed the work and is responsible for the
+        submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions were compared as text with the formal-conjectures files.
