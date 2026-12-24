@@ -27,8 +27,9 @@ project:
     most ceil(n/2) paths. Lovász proved the bound for paths and cycles; Pyber, Fan, Bonamy and Perrett
     (maximum degree at most 5), Botler, Jiménez and Sambinelli, and others proved it for further
     classes. Anto and Basavaraju settled 2-degenerate graphs, a class that contains outerplanar and
-    series-parallel graphs and planar graphs of girth at least 5, with the sharper floor(n/2) unless
-    the graph is a triangle. A non-exhaustive search found no earlier Lean formalization of their
+    series-parallel graphs and planar graphs of girth at least 6, with the sharper floor(n/2) unless
+    the graph is a triangle. Their paper lists planar graphs of girth at least 5, but the
+    dodecahedral graph is planar, has girth 5 and is 3-regular, so it is not 2-degenerate. A non-exhaustive search found no earlier Lean formalization of their
     result. The audience is researchers on path decompositions and Gallai's conjecture.
   authors:
     - "Gonzalo Olivares Velázquez"
