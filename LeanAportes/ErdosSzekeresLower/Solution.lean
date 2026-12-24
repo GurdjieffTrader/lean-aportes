@@ -199,7 +199,8 @@ namespace Erdos256
 open Real
 
 /--
-Erdős and Szekeres [ErSz59] proved that $f(n) > \sqrt{2n}$.
+Erdős and Szekeres [ErSz59] stated that $f(n) > \sqrt{2n}$. Their argument has a gap; the proof here is
+the one described in the module docstring, from Tang's bound and Parseval.
 -/
 theorem erdos_256.variants.sqrt_two_mul_lt_f (n : ℕ) (hn : 0 < n) :
     √(2 * (n : ℝ)) < f n := by

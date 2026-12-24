@@ -945,8 +945,9 @@ Velázquez. There was no separate human review; correctness rests on the Lean ke
 
 - `Challenge.lean`: the statement and the definitions `supNorm` and `f`, copied verbatim from formal-conjectures at
   commit `5f2098d5a` (Apache-2.0), importing only Mathlib.
-- `Tang.lean`: Tang's Theorem 3.2. A nonzero integer polynomial divisible by (X - 1)ⁿ has coefficients whose absolute
-  values add up to at least 2n, by the vanishing moments and Newton's identities.
+- `Tang.lean`: the remark after Tang's Theorem 3.2, which implies the theorem. A nonzero integer polynomial divisible by
+  (X - 1)ⁿ has coefficients whose absolute values add up to at least 2n, by the vanishing moments and Newton's
+  identities; as the coefficients are integers, the sum of their squares is at least 2n, which is Theorem 3.2.
 - `Solution.lean`: with S = ∑ cₖ² ≥ 2n and T the sum of the squares of the coefficients of P², Parseval gives
   T ≤ max|P|² · S, and T ≥ S² + 1 because |P|² is not constant (P(1) = 0) and T, S are integers. Hence
   max|P|² ≥ 2n + 1/(2n) for every choice of exponents, and f(n) ≥ √(2n + 1/(2n)).
@@ -955,7 +956,7 @@ Velázquez. There was no separate human review; correctness rests on the Lean ke
 Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
 
 Mathematical sources: Q. Tang, *An improved lower bound for Erdős–Szekeres products*, Proc. Amer. Math. Soc. 154
-(2026), 3381-3388, [doi:10.1090/proc/17668](https://doi.org/10.1090/proc/17668), arXiv:2509.14182, Theorem 3.2.
+(2026), 3381-3388, [doi:10.1090/proc/17668](https://doi.org/10.1090/proc/17668), arXiv:2509.14182, Theorem 3.2 and the remark after it.
 Erdős and Szekeres stated the bound in 1959; Billsborough, Freedman, Hart, Kowalsky, Lubinsky, Pomeranz and Sammel,
 [doi:10.1090/proc/15503](https://doi.org/10.1090/proc/15503), pointed out the gap in their argument and proved
 f(n) ≥ √(2n) with the O'Hara–Rodriguez inequality, which is not used here. Tang's bound f(n) ≥ 2√n is formalized in
@@ -972,8 +973,9 @@ Tang (2026).
 
 - `Challenge.lean`: the definitions `supNorm` and `f`, copied verbatim from `FormalConjectures/ErdosProblems/256.lean`
   at commit `5f2098d5a` (Apache-2.0), and the statement, which is not in that file. Imports only Mathlib.
-- `Tang.lean`: Tang's Theorem 3.2, copied from `ErdosSzekeresLower`. A nonzero integer polynomial divisible by
-  (X - 1)ⁿ has coefficients whose absolute values add up to at least 2n.
+- `Tang.lean`: the remark after Tang's Theorem 3.2, copied from `ErdosSzekeresLower`. A nonzero integer polynomial
+  divisible by (X - 1)ⁿ has coefficients whose absolute values add up to at least 2n, so the sum of their squares is
+  at least 2n, which is Theorem 3.2.
 - `Lax.lean`: for a nonconstant P ∈ ℂ[X] of degree N with all roots on the unit circle, max|P'| ≤ (N/2) max|P|
   (`lax`) and ∑ |cₖ|² ≤ max|P|²/2 (`ohara_rodriguez`, Corollary 1 of O'Hara and Rodriguez, 1974). The first comes
   from comparing P with c zᴺ - P, whose roots lie in the open disk when |c| > max|P|; the second from the average 1

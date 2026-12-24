@@ -26,7 +26,7 @@ for `j < n`. The positive and negative coefficients give two multisets of the sa
 same power sums up to order `n - 1`, and Newton's identities show that they coincide if `m < n`.
 
 * Q. Tang, *An improved lower bound for Erdős–Szekeres products*, arXiv:2509.14182 (2025),
-  Theorem 3.2.
+  Theorem 3.2 and the remark after it.
 -/
 
 open Polynomial Finset
@@ -174,8 +174,9 @@ theorem count_rep (s : Finset ℕ) (e : ℕ → ℕ) (i : ℕ) (hi : i ∈ s) :
   · intro b _ hb; simp [Multiset.count_replicate]; intro h; exact absurd h hb
   · intro h; exact absurd hi h
 
-/-- **Tang, Theorem 3.2**: a nonzero integer polynomial divisible by `(X - 1)ⁿ` has coefficients whose
-absolute values add up to at least `2n`. -/
+/-- **Tang, the remark after Theorem 3.2**: a nonzero integer polynomial divisible by `(X - 1)ⁿ` has
+coefficients whose absolute values add up to at least `2n`. As the coefficients are integers, the sum of
+their squares is then at least `2n`, which is Theorem 3.2. -/
 theorem two_mul_le_sum_natAbs (p : ℤ[X]) (hp : p ≠ 0) (n : ℕ) (h : (X - C 1) ^ n ∣ p) :
     2 * n ≤ ∑ i ∈ range (p.natDegree + 1), (p.coeff i).natAbs := by
   set R := range (p.natDegree + 1)

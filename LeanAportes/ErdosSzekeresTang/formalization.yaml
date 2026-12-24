@@ -46,8 +46,9 @@ sources:
       Proc. Amer. Math. Soc. 154 (2026), 3381-3388; read in the arXiv version, arXiv:2509.14182.
       Theorem 1.2: for all n in N, f(n) >= 2 sqrt(n), formalized as `Erdos256.two_mul_sqrt_le_f`.
       Theorem 3.2: let n be a natural number and let p(z) = sum a_k z^k in Z[z] be a nonzero
-      polynomial such that (1 - z)^n divides p(z); then sum |a_k|^2 >= 2n. Its proof is formalized in
-      `Tang.lean`, as in the entry `ErdosSzekeresLower` of this repository.
+      polynomial such that (1 - z)^n divides p(z); then sum |a_k|^2 >= 2n. Its proof, and the remark after
+      it that sum |a_k| >= 2n, are formalized in `Tang.lean`, as in the entry `ErdosSzekeresLower` of this
+      repository.
   - title: "Some properties of self-inversive polynomials"
     authors:
       - "P. J. O'Hara"
