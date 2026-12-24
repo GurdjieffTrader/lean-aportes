@@ -57,12 +57,14 @@ sources:
       - "George Szekeres"
     id: "https://static.renyi.hu/~p_erdos/1959-17.pdf"
     type: "paper"
-    relationship: "background"
+    relationship: "independently-proves"
     author_endorsement: "n/a"
     note: >-
       Publ. Inst. Math. (Beograd) 13 (1959), 29-34, read in the copy of the Alfréd Rényi Institute of
       Mathematics (Hungary). The bound f(n) > sqrt(2n) is stated as nearly trivial, without a proof
-      that covers the general case.
+      that covers the general case: the argument assumes that P has at least 2n nonzero
+      coefficients. The proof in this entry does not follow it; it uses Tang's Theorem 3.2 and
+      Parseval for P and P^2.
   - title: "On lower bounds for Erdős–Szekeres products"
     authors:
       - "C. Billsborough"
