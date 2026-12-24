@@ -10,7 +10,8 @@ project:
     repository; the statement is written for this entry over them.
 
     Write P(z) = (1 - z^a_1) ... (1 - z^a_n) = sum c_k z^k. Tang's Theorem 3.2 gives sum c_k^2 >= 2n,
-    because (1 - z)^n divides P. All roots of P lie on the unit circle, and Corollary 1 of O'Hara and
+    because (1 - z)^n divides P; `Tang.lean` proves the remark after that theorem, sum |c_k| >= 2n,
+    from which the bound on the squares follows since the c_k are integers. All roots of P lie on the unit circle, and Corollary 1 of O'Hara and
     Rodriguez (1974) gives max|P|^2 >= 2 sum c_k^2 for such polynomials, so max|P| >= 2 sqrt(n).
 
     The Corollary is proved here for every nonconstant complex polynomial P of degree N whose roots
@@ -69,7 +70,7 @@ sources:
       - "Peter D. Lax"
     id: "https://doi.org/10.1090/S0002-9904-1944-08177-9"
     type: "paper"
-    relationship: "independently-proves"
+    relationship: "adapts"
     author_endorsement: "n/a"
     note: >-
       Bull. Amer. Math. Soc. 50 (1944), 509-513. Not consulted for this entry; cited as the source of
