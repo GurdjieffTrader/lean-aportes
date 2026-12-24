@@ -22,10 +22,14 @@ public import Mathlib
 
 /-! The definitions `supNorm` and `f` and the statement `erdos_256.variants.sqrt_two_mul_lt_f` are
 copied verbatim from google-deepmind/formal-conjectures (commit 5f2098d5a),
-FormalConjectures/ErdosProblems/256.lean, without the `@[category]` attribute.
+FormalConjectures/ErdosProblems/256.lean, without the `@[category]` attribute. The docstring of the
+statement is changed: in formal-conjectures it says that Erdős and Szekeres proved the bound.
 
 * [ErSz59] Erdős, P. and Szekeres, G., *On the product $\prod_{k=1}^{n}(1-z^{a_k})$*. Acad. Serbe
   Sci. Publ. Inst. Math. (1959), 29-34.
+* [BFHKLPS21] C. Billsborough, M. Freedman, S. Hart, G. Kowalsky, D. S. Lubinsky, A. Pomeranz and
+  A. Sammel, *On lower bounds for Erdős–Szekeres products*. Proc. Amer. Math. Soc. 149 (2021),
+  4233-4246.
 * Q. Tang, *An improved lower bound for Erdős–Szekeres products*, arXiv:2509.14182 (2025).
 * [erdosproblems.com/256](https://www.erdosproblems.com/256) -/
 
@@ -52,7 +56,8 @@ namespace Erdos256
 open Real
 
 /--
-Erdős and Szekeres [ErSz59] proved that $f(n) > \sqrt{2n}$.
+Erdős and Szekeres [ErSz59] stated that $f(n) > \sqrt{2n}$. Billsborough et al. [BFHKLPS21]
+observed that their argument has a gap.
 -/
 theorem erdos_256.variants.sqrt_two_mul_lt_f (n : ℕ) (hn : 0 < n) :
     √(2 * (n : ℝ)) < f n := by
