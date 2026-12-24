@@ -1,0 +1,173 @@
+version: "v0.4"
+
+project:
+  name: "Erdős problem 256: Tang's lower bound f(n) >= 2 sqrt(n)"
+  description: >-
+    Proves that for every n the quantity f(n), the infimum over integers 1 <= a_1 <= ... <= a_n of the
+    maximum of |(1 - z^a_1) ... (1 - z^a_n)| on the unit circle, is at least 2 sqrt(n). This is
+    Theorem 1.2 of Tang (2026), the first improvement since 1959 of the general lower bound sqrt(2n).
+    The definitions supNorm and f are copied verbatim from Google DeepMind's formal-conjectures
+    repository; the statement is written for this entry over them.
+
+    Write P(z) = (1 - z^a_1) ... (1 - z^a_n) = sum c_k z^k. Tang's Theorem 3.2 gives sum c_k^2 >= 2n,
+    because (1 - z)^n divides P. All roots of P lie on the unit circle, and Corollary 1 of O'Hara and
+    Rodriguez (1974) gives max|P|^2 >= 2 sum c_k^2 for such polynomials, so max|P| >= 2 sqrt(n).
+
+    The Corollary is proved here for every nonconstant complex polynomial P of degree N whose roots
+    all lie on the unit circle. First, max|P'| <= (N/2) max|P| on the circle (Lax's inequality in
+    this case): for |c| > max|P| all roots of c z^N - P lie in the open disk, so the real part of the
+    logarithmic derivative of that polynomial exceeds N/2 on the circle, which gives
+    |z P'(z)| < |N c z^N - z P'(z)|, and choosing the argument of c yields the bound. Second, on the
+    circle of radius R > 1, N^2 |P|^2 <= 2 Re(N P / (z P')) |z P'|^2 and the average of N P / (z P')
+    is 1, by the mean value property of the reflected rational function on the disk. With the bound
+    on P' outside the disk and Parseval, sum c_k^2 <= R^(2N) max|P|^2 / 2, and R -> 1 finishes.
+
+    Research context: Erdős and Szekeres (1959) stated f(n) > sqrt(2n). Billsborough, Freedman, Hart,
+    Kowalsky, Lubinsky, Pomeranz and Sammel (2021) pointed out a gap in that argument and proved
+    f(n) >= sqrt(2n) with the O'Hara–Rodriguez inequality. Tang combined that inequality with his
+    Theorem 3.2 to get 2 sqrt(n). Whether f(n) grows faster than any power of n, the main question of
+    Erdős problem 256, is not addressed. The audience is researchers on extremal problems for
+    polynomials on the unit circle and on Erdős–Szekeres products.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "An improved lower bound for Erdős–Szekeres products"
+    authors:
+      - "Quanyu Tang"
+    id: "https://doi.org/10.1090/proc/17668"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proc. Amer. Math. Soc. 154 (2026), 3381-3388; read in the arXiv version, arXiv:2509.14182.
+      Theorem 1.2: for all n in N, f(n) >= 2 sqrt(n), formalized as `Erdos256.two_mul_sqrt_le_f`.
+      Theorem 3.2: let n be a natural number and let p(z) = sum a_k z^k in Z[z] be a nonzero
+      polynomial such that (1 - z)^n divides p(z); then sum |a_k|^2 >= 2n. Its proof is formalized in
+      `Tang.lean`, as in the entry `ErdosSzekeresLower` of this repository.
+  - title: "Some properties of self-inversive polynomials"
+    authors:
+      - "P. J. O'Hara"
+      - "R. S. Rodriguez"
+    id: "https://doi.org/10.1090/S0002-9939-1974-0349967-5"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proc. Amer. Math. Soc. 44 (1974), 331-335. Corollary 1, p. 333: if P(z) = sum a_j z^j has all
+      its zeros on |z| = 1, then 2 sum |a_j|^2 <= ||P||^2, with ||P|| the maximum of |P| on the circle.
+      Formalized as `ohara_rodriguez` in `Lax.lean` for nonconstant P; for a nonzero constant the
+      inequality fails, so the statement is read for degree at least 1. The proof differs from the
+      paper's, which uses its Theorem 1 (from de Bruijn's theorem) and Theorem 2 (from the
+      Gauss–Lucas theorem); see the description.
+  - title: "Proof of a conjecture of P. Erdős on the derivative of a polynomial"
+    authors:
+      - "Peter D. Lax"
+    id: "https://doi.org/10.1090/S0002-9904-1944-08177-9"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Bull. Amer. Math. Soc. 50 (1944), 509-513. Not consulted for this entry; cited as the source of
+      the inequality max|P'| <= (N/2) max|P| on the unit circle for polynomials of degree N with no
+      zeros in the open unit disk. Only the case of all roots on the circle is proved here (`lax`),
+      by the argument in the description, which does not use Bernstein's inequality.
+  - title: "On the product prod_{k=1}^{n}(1 - z^{a_k})"
+    authors:
+      - "Paul Erdős"
+      - "George Szekeres"
+    id: "https://static.renyi.hu/~p_erdos/1959-17.pdf"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Publ. Inst. Math. (Beograd) 13 (1959), 29-34, read in the copy of the Alfréd Rényi Institute of
+      Mathematics (Hungary). Defines the problem and states f(n) > sqrt(2n).
+  - title: "On lower bounds for Erdős–Szekeres products"
+    authors:
+      - "C. Billsborough"
+      - "M. Freedman"
+      - "S. Hart"
+      - "G. Kowalsky"
+      - "D. S. Lubinsky"
+      - "A. Pomeranz"
+      - "A. Sammel"
+    id: "https://doi.org/10.1090/proc/15503"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Proc. Amer. Math. Soc. 149 (2021), 4233-4246, read in the authors' preprint. Section 3 proves
+      f(n) >= sqrt(2n) with the O'Hara–Rodriguez inequality.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/256.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/5f2098d5a/FormalConjectures/ErdosProblems/256.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the definitions `supNorm` and `f` verbatim at commit 5f2098d5a. Tang's bound is not
+      stated in that file; its auxiliary lemmas are not imported.
+  - title: "lean-aportes: LeanAportes/ErdosSzekeresLower"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/ed7cc360b1880203c40da0d9ef4691561f67ca00/LeanAportes/ErdosSzekeresLower"
+    relationship: "builds-on"
+    note: >-
+      Proves f(n) > sqrt(2n) from Tang's Theorem 3.2 and Parseval, without the O'Hara–Rodriguez
+      inequality. `Tang.lean` is copied from that entry into this namespace; nothing is imported from
+      it.
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.CV"
+    - "math.NT"
+  msc2020:
+    - "30C10"
+    - "11B83"
+    - "42A05"
+
+status:
+  scope: >-
+    Proves `Erdos256.two_mul_sqrt_le_f`, and on the way `ohara_rodriguez` and `lax` in
+    `Lax.lean`. The main question `erdos_256` and the variants of the formal-conjectures file are
+    neither stated nor proved. No `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos256.two_mul_sqrt_le_f"
+      file: "LeanAportes/ErdosSzekeresTang/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/ErdosSzekeresTang/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code from Tang's paper and the paper of
+        O'Hara and Rodriguez, in this standalone Mathlib-only project (Lean 4.36.0). The human
+        maintainer directed the work and is responsible for the submission, but did not write the Lean
+        code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions were compared as text with the formal-conjectures file. On 2026-12-23 a GitHub code
+    search for arXiv:2509.14182 and for self-inversive polynomials in Lean, and a reading of the
+    earlier formalizations of Erdős problem 256, found no formal proof of Tang's bound; the search was
+    not exhaustive.

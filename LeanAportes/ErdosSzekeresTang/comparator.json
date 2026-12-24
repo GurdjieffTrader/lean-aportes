@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.ErdosSzekeresTang.Challenge",
+  "solution_module": "LeanAportes.ErdosSzekeresTang.Solution",
+  "theorem_names": [
+    "Erdos256.two_mul_sqrt_le_f"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

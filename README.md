@@ -958,7 +958,36 @@ Mathematical sources: Q. Tang, *An improved lower bound for Erdős–Szekeres pr
 (2026), 3381-3388, [doi:10.1090/proc/17668](https://doi.org/10.1090/proc/17668), arXiv:2509.14182, Theorem 3.2.
 Erdős and Szekeres stated the bound in 1959; Billsborough, Freedman, Hart, Kowalsky, Lubinsky, Pomeranz and Sammel,
 [doi:10.1090/proc/15503](https://doi.org/10.1090/proc/15503), pointed out the gap in their argument and proved
-f(n) ≥ √(2n) with the O'Hara–Rodriguez inequality, which is not used here. Tang's bound f(n) ≥ 2√n is not formalized.
+f(n) ≥ √(2n) with the O'Hara–Rodriguez inequality, which is not used here. Tang's bound f(n) ≥ 2√n is formalized in
+`LeanAportes/ErdosSzekeresTang/`, below.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Erdős problem 256: Tang's lower bound f(n) ≥ 2√n
+
+`LeanAportes/ErdosSzekeresTang/` proves `Erdos256.two_mul_sqrt_le_f`: for every n, f(n) ≥ 2√n, where f(n) is the
+infimum over integers 1 ≤ a₁ ≤ ⋯ ≤ aₙ of the maximum of |∏ (1 - z^aᵢ)| on the unit circle. This is Theorem 1.2 of
+Tang (2026).
+
+- `Challenge.lean`: the definitions `supNorm` and `f`, copied verbatim from `FormalConjectures/ErdosProblems/256.lean`
+  at commit `5f2098d5a` (Apache-2.0), and the statement, which is not in that file. Imports only Mathlib.
+- `Tang.lean`: Tang's Theorem 3.2, copied from `ErdosSzekeresLower`. A nonzero integer polynomial divisible by
+  (X - 1)ⁿ has coefficients whose absolute values add up to at least 2n.
+- `Lax.lean`: for a nonconstant P ∈ ℂ[X] of degree N with all roots on the unit circle, max|P'| ≤ (N/2) max|P|
+  (`lax`) and ∑ |cₖ|² ≤ max|P|²/2 (`ohara_rodriguez`, Corollary 1 of O'Hara and Rodriguez, 1974). The first comes
+  from comparing P with c zᴺ - P, whose roots lie in the open disk when |c| > max|P|; the second from the average 1
+  of N P/(z P') on circles of radius R > 1 and Parseval, with R → 1.
+- `Solution.lean`: with P = ∏ (1 - z^aᵢ), ∑ cₖ² ≥ 2n by Theorem 3.2, and max|P|² ≥ 2 ∑ cₖ² ≥ 4n.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical sources: Q. Tang, *An improved lower bound for Erdős–Szekeres products*, Proc. Amer. Math. Soc. 154
+(2026), 3381-3388, [doi:10.1090/proc/17668](https://doi.org/10.1090/proc/17668), arXiv:2509.14182, Theorems 1.2 and
+3.2; P. J. O'Hara and R. S. Rodriguez, *Some properties of self-inversive polynomials*, Proc. Amer. Math. Soc. 44
+(1974), 331-335, [doi:10.1090/S0002-9939-1974-0349967-5](https://doi.org/10.1090/S0002-9939-1974-0349967-5),
+Corollary 1, proved here by a different argument. The main question of Erdős problem 256 is not addressed.
 
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
