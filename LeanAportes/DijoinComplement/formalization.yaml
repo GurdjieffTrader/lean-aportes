@@ -1,7 +1,7 @@
 version: "v0.4"
 
 project:
-  name: "A dijoin whose complement meets every dicut k - 1 times (Abdi, Cornuéjols and Zlatin)"
+  name: "A dijoin whose complement meets every dicut in at least k - 1 arcs (Abdi, Cornuéjols and Zlatin)"
   description: >-
     A dicut of a digraph is the set of arcs leaving a proper nonempty vertex set that no arc enters,
     and a dijoin is a set of arcs meeting every dicut. Proves that if every dicut of a finite digraph
