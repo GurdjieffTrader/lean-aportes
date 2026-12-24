@@ -1,0 +1,135 @@
+version: "v0.4"
+
+project:
+  name: "Erdős problem 256: the Erdős–Szekeres lower bound f(n) > sqrt(2n)"
+  description: >-
+    Proves that for n > 0 the quantity f(n), the infimum over integers 1 <= a_1 <= ... <= a_n of the
+    maximum of |(1 - z^a_1) ... (1 - z^a_n)| on the unit circle, is strictly greater than sqrt(2n).
+    The definitions and the statement are copied verbatim from Google DeepMind's formal-conjectures
+    repository, where the statement is recorded as solved without a formal proof.
+
+    Write P(z) = (1 - z^a_1) ... (1 - z^a_n) = sum c_k z^k. Tang's Theorem 3.2 is formalized first: a
+    nonzero polynomial with integer coefficients divisible by (1 - z)^n has sum |c_k| >= 2n. The
+    moments sum c_k k^j vanish for j < n, the positive and negative coefficients form two multisets of
+    the same size with the same power sums, and Newton's identities show that the size is at least n.
+    Hence S = sum c_k^2 >= 2n. By Parseval, S is the mean of |P|^2 on the circle and the integer T,
+    the sum of the squares of the coefficients of P^2, is the mean of |P|^4; so T <= max|P|^2 S. The
+    difference T - S^2 is the mean of (|P|^2 - S)^2, which is positive because P(1) = 0, so T >= S^2 +
+    1 and max|P|^2 >= S + 1/S >= 2n + 1/(2n). This bound does not depend on the exponents, which gives
+    f(n) >= sqrt(2n + 1/(2n)) > sqrt(2n). A non-exhaustive search found no earlier written account of
+    this last step, which yields the strict inequality without the O'Hara–Rodriguez inequality.
+
+    Research context: Erdős and Szekeres stated the lower bound in 1959 as nearly trivial. Their
+    argument assumed that P has at least 2n nonzero coefficients, which fails in general, as
+    Billsborough, Freedman, Hart, Kowalsky, Lubinsky, Pomeranz and Sammel observed in 2021; they gave
+    a correct proof of f(n) >= sqrt(2n) using the O'Hara–Rodriguez inequality. Tang (2025) proved
+    Theorem 3.2 and, with the O'Hara–Rodriguez inequality, f(n) >= 2 sqrt(n); that stronger bound is
+    not formalized here. The audience is researchers on extremal problems for polynomials on the unit
+    circle and on Erdős–Szekeres products.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "An improved lower bound for Erdős–Szekeres products"
+    authors:
+      - "Quanyu Tang"
+    id: "https://doi.org/10.1090/proc/17668"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proc. Amer. Math. Soc. 154 (2026), 3381-3388; read in the arXiv version, arXiv:2509.14182.
+      Theorem 3.2: let n be a natural number and let p(z) = sum a_k z^k in Z[z] be a nonzero polynomial
+      such that (1 - z)^n divides p(z); then sum |a_k|^2 >= 2n. The proof, and the remark after it that
+      sum |a_k| >= 2n, are formalized in `Tang.lean`; Lemma 3.1 (integer multisets of size m with equal
+      power sums of orders 1, ..., m coincide) is proved over the rationals from Mathlib's Newton
+      identities. Theorem 1.2 (f(n) >= 2 sqrt(n)) uses the O'Hara–Rodriguez inequality and is not
+      formalized; the strict bound here is obtained instead with Parseval for P and P^2.
+  - title: "On the product prod_{k=1}^{n}(1 - z^{a_k})"
+    authors:
+      - "Paul Erdős"
+      - "George Szekeres"
+    id: "https://static.renyi.hu/~p_erdos/1959-17.pdf"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Publ. Inst. Math. (Beograd) 13 (1959), 29-34, read in the copy of the Alfréd Rényi Institute of
+      Mathematics (Hungary). The bound f(n) > sqrt(2n) is stated as nearly trivial, without a proof
+      that covers the general case.
+  - title: "On lower bounds for Erdős–Szekeres products"
+    authors:
+      - "C. Billsborough"
+      - "M. Freedman"
+      - "S. Hart"
+      - "G. Kowalsky"
+      - "D. S. Lubinsky"
+      - "A. Pomeranz"
+      - "A. Sammel"
+    id: "https://doi.org/10.1090/proc/15503"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      Proc. Amer. Math. Soc. 149 (2021), 4233-4246, read in the authors' preprint. Section 3 points
+      out the gap in the 1959 argument and proves f(n) >= sqrt(2n) with the O'Hara–Rodriguez
+      inequality, on which the proof in this entry does not rely.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/256.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/5f2098d5a/FormalConjectures/ErdosProblems/256.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `supNorm`, `f` and the statement `erdos_256.variants.sqrt_two_mul_lt_f` verbatim at
+      commit 5f2098d5a, without the `@[category]` attribute. The same file proves f(n) >= sqrt(n + 1)
+      (`sqrt_le_f`); its auxiliary lemmas are not imported.
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.NT"
+  msc2020:
+    - "30C10"
+    - "11B83"
+    - "42A05"
+
+status:
+  scope: >-
+    Proves `Erdos256.erdos_256.variants.sqrt_two_mul_lt_f` and the stronger bound
+    f(n) >= sqrt(2n + 1/(2n)) on the way. The main question `erdos_256` and the other variants in the
+    same file are neither stated nor proved. No `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos256.erdos_256.variants.sqrt_two_mul_lt_f"
+      file: "LeanAportes/ErdosSzekeresLower/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/ErdosSzekeresLower/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code from Tang's paper, in this
+        standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions and statement were compared as text with the formal-conjectures file.

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.ErdosSzekeresLower.Challenge",
+  "solution_module": "LeanAportes.ErdosSzekeresLower.Solution",
+  "theorem_names": [
+    "Erdos256.erdos_256.variants.sqrt_two_mul_lt_f"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

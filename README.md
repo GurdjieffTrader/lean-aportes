@@ -936,3 +936,29 @@ Teichert's proof. Vu's conjecture in the same file is open and is not addressed.
 
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Erdős problem 256: the Erdős–Szekeres lower bound f(n) > √(2n)
+
+`LeanAportes/ErdosSzekeresLower/` proves `erdos_256.variants.sqrt_two_mul_lt_f` from
+`FormalConjectures/ErdosProblems/256.lean`: for n > 0, f(n) > √(2n), where f(n) is the infimum over integers
+1 ≤ a₁ ≤ ⋯ ≤ aₙ of the maximum of |∏ (1 - z^aᵢ)| on the unit circle.
+
+- `Challenge.lean`: the statement and the definitions `supNorm` and `f`, copied verbatim from formal-conjectures at
+  commit `5f2098d5a` (Apache-2.0), importing only Mathlib.
+- `Tang.lean`: Tang's Theorem 3.2. A nonzero integer polynomial divisible by (X - 1)ⁿ has coefficients whose absolute
+  values add up to at least 2n, by the vanishing moments and Newton's identities.
+- `Solution.lean`: with S = ∑ cₖ² ≥ 2n and T the sum of the squares of the coefficients of P², Parseval gives
+  T ≤ max|P|² · S, and T ≥ S² + 1 because |P|² is not constant (P(1) = 0) and T, S are integers. Hence
+  max|P|² ≥ 2n + 1/(2n) for every choice of exponents, and f(n) ≥ √(2n + 1/(2n)).
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide`.
+
+Mathematical sources: Q. Tang, *An improved lower bound for Erdős–Szekeres products*, Proc. Amer. Math. Soc. 154
+(2026), 3381-3388, [doi:10.1090/proc/17668](https://doi.org/10.1090/proc/17668), arXiv:2509.14182, Theorem 3.2.
+Erdős and Szekeres stated the bound in 1959; Billsborough, Freedman, Hart, Kowalsky, Lubinsky, Pomeranz and Sammel,
+[doi:10.1090/proc/15503](https://doi.org/10.1090/proc/15503), pointed out the gap in their argument and proved
+f(n) ≥ √(2n) with the O'Hara–Rodriguez inequality, which is not used here. Tang's bound f(n) ≥ 2√n is not formalized.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
