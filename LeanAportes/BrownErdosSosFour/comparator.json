@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.BrownErdosSosFour.Challenge",
+  "solution_module": "LeanAportes.BrownErdosSosFour.Solution",
+  "theorem_names": [
+    "Erdos1076.erdos_1076.variants.four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

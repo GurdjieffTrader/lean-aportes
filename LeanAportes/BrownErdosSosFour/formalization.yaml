@@ -1,0 +1,120 @@
+version: "v0.4"
+
+project:
+  name: "Triple systems with no two triples on four points"
+  description: >-
+    Proves the case k = 4 of the extremal functions of Brown, Erdős and Sós: the maximum number of triples on
+    n points, no two of which lie within four points, is asymptotic to n^2/6
+    (`Erdos1076.erdos_1076.variants.four`). Two triples lie within four points exactly when they share two
+    points, so these are the linear triple systems (partial Steiner triple systems). The statement is copied
+    verbatim from Google DeepMind's formal-conjectures repository, where it belongs to Erdős Problem 1076 and
+    is recorded as solved, attributed to Brown, Erdős and Sós (1973), without a formal proof. The Lean proof
+    gives an explicit error term: for n >= 1 the maximum differs from n^2/6 by at most n.
+
+    The upper bound counts pairs: in a linear system a pair of points lies in at most one triple and a triple
+    contains three pairs, so 3 times the number of triples is at most n(n-1)/2.
+
+    The lower bound uses the triples {x, y, z} of distinct residues modulo n with x + y + z = 0. Two points x and
+    y of such a triple determine the third, -(x + y), so the system is linear. Every pair {x, y} lies in one of
+    these triples unless -(x + y) is x or y, that is, unless the pair is {x, -2x} for some x; there are at most n
+    such pairs. Hence 3 times the number of triples is at least n(n-1)/2 - n. The construction works in any
+    finite abelian group and is applied to ZMod n.
+
+    Research context: Brown, Erdős and Sós introduced the functions f(n; k, k-2) in 1973 and conjectured that
+    n^(-2) f(n; k, k-2) converges for every k; the case k = 4 is the base case, the case k = 5 is Glock's theorem
+    (formalized in `LeanAportes/ThreeTriples`), and Delcourt and Postle settled every k. The audience is
+    researchers in extremal hypergraph theory and design theory, and Lean users who need Turán-type bounds for
+    linear hypergraphs, for example as a starting point for the Ruzsa-Szemerédi (6,3) problem or for the
+    packing number of triples.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Some extremal problems on r-graphs"
+    authors:
+      - "W. G. Brown"
+      - "P. Erdős"
+      - "V. T. Sós"
+    id: "https://www.erdosproblems.com/1076"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      In New Directions in the Theory of Graphs (Proc. Third Ann Arbor Conf. on Graph Theory, 1971), Academic
+      Press, New York, 1973, 53-63. The paper was not read; the attribution of f(n; 4, 2) ~ n^2/6 to it is the one
+      given by formal-conjectures and by erdosproblems.com/1076, the page linked as the identifier. The proof
+      here is not claimed to be the paper's: the lower bound uses the triples with sum zero modulo n.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1076.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/2413e93dbd558c851e41a1e31b7f39c20568e909/FormalConjectures/ErdosProblems/1076.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `erdos_1076.variants.four` and the definitions it uses verbatim at commit 2413e93db,
+      without the `@[category]` attribute.
+  - title: "Lean Aportes: LeanAportes/ThreeTriples"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/96dd03d1d68c3cef8e66c02ac49c7ff6259a8838/LeanAportes/ThreeTriples"
+    relationship: "builds-on"
+    note: >-
+      Glock's theorem, the case k = 5 of the same file. The passage from a bound on edge sets to the extremal
+      number and the final asymptotic argument follow the same pattern; nothing is imported from it.
+  - title: "lean-proofs: ErdosProblems/Erdos1076.lean"
+    authors:
+      - "Boris Alexeev"
+      - "Codex"
+    id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1076.lean"
+    relationship: "independent"
+    note: >-
+      Disproves the original question of Problem 1076 with systems that have 4n^2/23 triples and no three on
+      five points. It does not treat the case k = 4. No proof is taken from it.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C65"
+    - "05D05"
+    - "05B07"
+
+status:
+  scope: >-
+    Proves `Erdos1076.erdos_1076.variants.four` in full. The other statements of the same file (`erdos_1076`,
+    `variants.five` and `variants.up_to`) are not part of this package. No `native_decide` and no `decide`
+    tactic.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos1076.erdos_1076.variants.four"
+      file: "LeanAportes/BrownErdosSosFour/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/BrownErdosSosFour/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The construction and the Lean proof were written by Claude Opus 5.5 in Claude Code, in this standalone
+        Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is responsible for the
+        submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the Lean proof beyond the maintainer's direction. Correctness rests on the
+    Lean kernel, Comparator and the axiom check. The copied definitions are the same text as in
+    `LeanAportes/ThreeTriples`, which was compared with formal-conjectures.

@@ -1063,3 +1063,25 @@ Mathematical source: X. Chen and B. Wu, *Gallai's path decomposition conjecture 
 
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Triple systems with no two triples on four points
+
+`LeanAportes/BrownErdosSosFour/` proves `erdos_1076.variants.four` (`FormalConjectures/ErdosProblems/1076.lean`):
+the maximum number of triples on n points, no two of which lie within four points, is asymptotic to n^2/6, the case
+k = 4 of the extremal functions of Brown, Erdős and Sós. For n ≥ 1 the maximum differs from n^2/6 by at most n.
+
+Files:
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commit
+  `2413e93db` (Apache-2.0), importing only Mathlib.
+- `Solution.lean`: the upper bound by counting pairs, and the lower bound from the triples {x, y, z} of distinct
+  residues modulo n with x + y + z = 0, in which two points determine the third.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: W. G. Brown, P. Erdős and V. T. Sós, *Some extremal problems on r-graphs*, in New Directions in
+the Theory of Graphs, Academic Press, 1973, 53-63, as cited in [erdosproblems.com/1076](https://www.erdosproblems.com/1076).
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
