@@ -1,0 +1,175 @@
+version: "v0.4"
+
+project:
+  name: "Gallai's path decomposition for graphs of treewidth at most 3 (Botler, Sambinelli, Coelho and Lee)"
+  description: >-
+    Proves Theorem 3.2 of Botler, Sambinelli, Coelho and Lee: a connected partial 3-tree on n vertices
+    can be partitioned into at most floor(n/2) edge-disjoint paths, unless it is a triangle or K_5 minus
+    an edge. A triangle takes two paths and K_5 minus an edge takes three, so Gallai's conjecture
+    (Erdős problem 583, `erdos_583` in Google DeepMind's formal-conjectures) holds for every connected
+    partial 3-tree. The statements use the definitions `SimpleGraph.IsDecomposition` and
+    `Erdos583.IsPathSubgraph`, copied verbatim from formal-conjectures, and two new definitions:
+    `SimpleGraph.IsKTree k W H` (H is the complete graph on a set W of k vertices, or is obtained from a
+    k-tree on W by adding a new vertex joined to a k-clique) and `SimpleGraph.IsPartialKTree k G` (G is
+    a subgraph of a k-tree). The graphs with at least k vertices and treewidth at most k are exactly
+    the partial k-trees; that equivalence is classical and is not formalized here, so the statements are
+    about partial 3-trees. The two statements are not in formal-conjectures.
+
+    The proof follows the paper. It works with finite sets of edges and lists of vertices for paths,
+    on the modules of `LeanAportes/GallaiTwoDegenerate`, and goes through a minimal counterexample:
+    Lemma 2.3 and Corollary 2.4 (a path and a cycle of length at most 5 that meet), Proposition 2.8 (the
+    subdivisions of one edge of K_5 minus an edge), the reducing subgraphs and the liftings of Lemmas
+    2.10 and 2.11, the facts on k-trees, Claims 1 to 8 and Properties 1 to 3. The final case uses two
+    outside theorems, both proved here: Lovász's theorem (a graph in which at most one vertex has
+    positive even degree decomposes into paths with each vertex the end of as many paths as the parity
+    of its degree) and Pyber's theorem (if the vertices of positive even degree induce a forest, floor(n/2)
+    paths suffice). Both proofs are new and rest on Lemmas 3.4 and 3.5 of Fan (2005), also formalized
+    here; Pyber's paper was not consulted. The result is then transferred to `SimpleGraph`, with a walk
+    with no repeated vertices for each path.
+
+    Two points of the paper needed repair. Proposition 3.1 (in a double centered 3-tree with at least 5
+    vertices, deleting the two centers leaves a forest) is false as stated: the 3-tree on 1, ..., 7 in
+    which i is adjacent to i - 1, i - 2 and i - 3 has only the terminals 1 and 7, so it is double centered
+    with centers 1 and 7 for lack of other terminals, and deleting them leaves the triangle 2, 3, 4; its
+    base case n = 3 is also not a 3-tree. In the proof of Theorem 3.2 the two centers are adjacent, and
+    with that hypothesis the induction goes through; that is the lemma used here (`KTree.dc_forest`).
+    The connectivity of G - u - v in Claim 8, stated without proof, is proved from Claim 4.
+
+    Research context: Gallai conjectured that every connected graph on n vertices decomposes into at
+    most ceil(n/2) paths. Lovász proved the bound for graphs whose vertices all have odd degree; Pyber,
+    Fan, Bonamy and Perrett (maximum degree at most 5), Botler, Jiménez and Sambinelli, and Anto and
+    Basavaraju (2-degenerate graphs, formalized in `LeanAportes/GallaiTwoDegenerate`) proved it for
+    further classes. Botler, Sambinelli, Coelho and Lee settled graphs of treewidth at most 3, which
+    include the series-parallel graphs and are not 2-degenerate in general (K_4 has treewidth 3). A
+    non-exhaustive search found no earlier Lean formalization of their result. The audience is
+    researchers on path decompositions and Gallai's conjecture.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Gallai's path decomposition conjecture for graphs with treewidth at most 3"
+    authors:
+      - "Fábio Botler"
+      - "Maycon Sambinelli"
+      - "Rafael S. Coelho"
+      - "Orlando Lee"
+    id: "https://doi.org/10.1002/jgt.22489"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      J. Graph Theory 93(3) (2020), 328-349. Preprint: arXiv:1706.04334, "On Gallai's and Hajós'
+      Conjectures for graphs with treewidth at most 3", which also treats Hajós' conjecture (not
+      formalized here). The formalization was written from the arXiv version. Theorem 3.2: let G be a
+      connected partial 3-tree with n vertices; then pn(G) <= floor(n/2) or G is isomorphic to K_3 or to
+      K_5 minus an edge, where pn(G) is the minimum number of paths in a path decomposition of G. The
+      statement `partial_three_tree_floor` gives the two exceptions as G = complete graph on 3 vertices
+      and G = complete graph on 5 vertices minus one edge, which is the same as being isomorphic to them.
+  - title: "Path decompositions and Gallai's conjecture"
+    authors:
+      - "Genghua Fan"
+    id: "https://doi.org/10.1016/j.jctb.2004.09.008"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. B 93 (2005), 117-125. Lemmas 3.4 and 3.5 (adding an edge or a star at a
+      vertex of a path decomposition without increasing its size) are formalized in `FanDonors.lean`
+      and `EndParity.lean`, and used for the proofs of Lovász's and Pyber's theorems.
+  - title: "Covering the edges of a connected graph by paths"
+    authors:
+      - "László Pyber"
+    id: "https://doi.org/10.1006/jctb.1996.0012"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. B 66 (1996), 152-159. The theorem used by Botler, Sambinelli, Coelho and Lee
+      (if every cycle of G contains a vertex of odd degree, G decomposes into floor(n/2) paths) is
+      formalized in the form needed there, the even vertices inducing a forest, with a new proof
+      (`Pyber.lean`); the paper itself was not consulted.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/583.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/6537f5643/FormalConjectures/ErdosProblems/583.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos583.IsPathSubgraph` verbatim at commit 6537f5643, and `SimpleGraph.IsDecomposition`
+      from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Decomposition.lean at the same commit.
+      The statement `erdos_583.variants.partial_three_tree` has the form of `erdos_583` with the added
+      hypothesis `IsPartialKTree 3 G`. The open statement `erdos_583` and the other variants in that file
+      are not proved here.
+  - title: "Lean Aportes: LeanAportes/GallaiTwoDegenerate"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/e6989dd26b2aa13fc83c991c558b2b930b26c282/LeanAportes/GallaiTwoDegenerate"
+    relationship: "builds-on"
+    note: >-
+      Imports its modules (paths as lists of vertices, decompositions of edge sets, reachability, Lemma 1
+      of Anto and Basavaraju and the theorem on 2-degenerate graphs, used for the small cases), and copies
+      from its Solution the transfer of a decomposition into lists to path subgraphs of a `SimpleGraph`.
+  - title: "gallai-two-exception (Idris Ali Shaik): Gallai/Inputs/LovaszDirect.lean"
+    authors:
+      - "Idris Ali Shaik"
+    id: "https://github.com/shaikidris/gallai-two-exception/blob/5f4130a2e14b836cfaa86cad6ae59beb9768b9ea/Gallai/Inputs/LovaszDirect.lean"
+    relationship: "independent"
+    note: >-
+      An Apache-2.0 Lean development on Gallai's conjecture that proves Lovász's theorem independently.
+      Nothing from it is used here.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C38"
+    - "05C70"
+    - "05C05"
+
+status:
+  scope: >-
+    Proves `Erdos583.erdos_583.variants.partial_three_tree_floor` (Theorem 3.2 of the paper) and
+    `Erdos583.erdos_583.variants.partial_three_tree` (connected partial 3-tree, at most ceil(n/2)
+    paths). Gallai's conjecture for general graphs is not proved, nor the equivalence between treewidth
+    at most 3 and partial 3-trees, nor Hajós' conjecture from the same paper. No `native_decide` and no
+    `decide` tactic.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos583.erdos_583.variants.partial_three_tree"
+      file: "LeanAportes/GallaiTreewidthThree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/GallaiTreewidthThree/comparator.json"
+    - declaration: "Erdos583.erdos_583.variants.partial_three_tree_floor"
+      file: "LeanAportes/GallaiTreewidthThree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/GallaiTreewidthThree/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code from the paper, in this
+        standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions were compared as text with the formal-conjectures files. The counterexample to
+    Proposition 3.1 was checked by hand, not in Lean.

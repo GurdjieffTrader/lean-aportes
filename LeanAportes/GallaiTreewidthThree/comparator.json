@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LeanAportes.GallaiTreewidthThree.Challenge",
+  "solution_module": "LeanAportes.GallaiTreewidthThree.Solution",
+  "theorem_names": [
+    "Erdos583.erdos_583.variants.partial_three_tree",
+    "Erdos583.erdos_583.variants.partial_three_tree_floor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

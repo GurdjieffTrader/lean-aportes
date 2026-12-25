@@ -1070,6 +1070,50 @@ Mathematical source: X. Chen and B. Wu, *Gallai's path decomposition conjecture 
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
 
+## Gallai's path decomposition for graphs of treewidth at most 3
+
+`LeanAportes/GallaiTreewidthThree/` proves Theorem 3.2 of Botler, Sambinelli, Coelho and Lee and, with its two
+exceptions, Gallai's conjecture (`erdos_583` in `FormalConjectures/ErdosProblems/583.lean`) for connected partial
+3-trees:
+
+- `erdos_583.variants.partial_three_tree_floor` (Theorem 3.2): a connected partial 3-tree on n vertices is partitioned
+  into at most ⌊n/2⌋ edge-disjoint paths, or it is a triangle, or K_5 minus an edge;
+- `erdos_583.variants.partial_three_tree`: a connected partial 3-tree on n vertices is partitioned into at most ⌈n/2⌉
+  edge-disjoint paths.
+
+`SimpleGraph.IsKTree k W H` says that H is a k-tree on W, built from a k-clique by adding vertices joined to
+k-cliques, and `SimpleGraph.IsPartialKTree k G` that G is a subgraph of a k-tree. The graphs with at least k vertices
+and treewidth at most k are the partial k-trees; that equivalence is not formalized.
+
+Files:
+
+- `Challenge.lean`: the two statements, with `SimpleGraph.IsDecomposition` and `Erdos583.IsPathSubgraph` copied
+  verbatim from formal-conjectures at commit `6537f5643` (Apache-2.0), importing only Mathlib. The definitions
+  `IsKTree`, `IsPartialKTree` and the statements are new.
+- `PathCycle.lean` to `KFiveMinus.lean`: Lemma 2.3, Corollary 2.4 and Proposition 2.8 of the paper.
+- `FanEnds.lean` to `Pyber.lean`: Lemmas 3.4 and 3.5 of Fan (2005) and, from them, new proofs of Lovász's theorem
+  (at most one vertex of positive even degree) and of Pyber's theorem (the even vertices induce a forest).
+- `Components.lean` to `TheoremThreeTwo.lean`: k-trees, the small cases, the minimal counterexample, the liftings of
+  Lemmas 2.10 and 2.11, Claims 1 to 8, Properties 1 to 3 and the induction (`tw3_gallai`). They import the modules of
+  `LeanAportes/GallaiTwoDegenerate`.
+- `Solution.lean`: the passage from `IsKTree` to edge sets, the decompositions of the two exceptions and the two
+  theorems.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Proposition 3.1 of the paper is false as stated (the 3-tree on 1, ..., 7 with i adjacent to i - 1, i - 2, i - 3 is a
+counterexample); the proof of Theorem 3.2 uses it only when the two centers are adjacent, and that case is proved here
+(`KTree.dc_forest`). See `formalization.yaml`.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: F. Botler, M. Sambinelli, R. S. Coelho and O. Lee, *Gallai's path decomposition conjecture for
+graphs with treewidth at most 3*, J. Graph Theory 93(3) (2020), 328-349,
+[doi:10.1002/jgt.22489](https://doi.org/10.1002/jgt.22489), preprint
+[arXiv:1706.04334](https://arxiv.org/abs/1706.04334), Theorem 3.2.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
 ## Triple systems with no two triples on four points
 
 `LeanAportes/BrownErdosSosFour/` proves `erdos_1076.variants.four` (`FormalConjectures/ErdosProblems/1076.lean`):
