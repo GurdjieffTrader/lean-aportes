@@ -1,0 +1,125 @@
+version: "v0.4"
+
+project:
+  name: "Hajós' cycle decomposition conjecture for graphs of treewidth at most 3 (Botler, Sambinelli, Coelho and Lee)"
+  description: >-
+    Proves Theorem 3.5 of Botler, Sambinelli, Coelho and Lee (arXiv:1706.04334v1): a connected partial
+    3-tree on n vertices in which every vertex has even degree can be partitioned into at most
+    floor((n - 1)/2) edge-disjoint cycles. This is Hajós' cycle decomposition conjecture (every Eulerian
+    graph on n vertices decomposes into at most floor((n - 1)/2) cycles, Conjecture 2 of the paper) for
+    connected partial 3-trees. The statement uses `SimpleGraph.IsDecomposition`, copied verbatim from
+    Google DeepMind's formal-conjectures, `SimpleGraph.IsKTree` and `SimpleGraph.IsPartialKTree`, copied
+    verbatim from `LeanAportes/GallaiTreewidthThree`, and a new definition
+    `HajosCycleConjecture.IsCycleSubgraph` (the subgraph traced out by a cycle of G, in the style of
+    `Erdos583.IsPathSubgraph`). The graphs with at least 3 vertices and treewidth at most 3 are exactly the
+    partial 3-trees; that equivalence is classical and is not formalized here. Hajós' cycle decomposition
+    conjecture is not in formal-conjectures, whose `HajosConjecture` file is about the colouring
+    conjecture of 1961.
+
+    The proof follows the paper, on the modules of `LeanAportes/GallaiTreewidthThree` and
+    `LeanAportes/GallaiTwoDegenerate` (finite sets of edges, lists of vertices for cycles, k-trees and
+    their terminals). A minimal counterexample with a cut vertex splits into two sides with even degrees
+    that share one vertex; the paper splits it into all its blocks at once, the formalization splits
+    once and uses the induction hypothesis on both sides. A minimal counterexample with no cut vertex
+    has two vertices of degree 2: two terminals of the 3-tree when it has at least 5 vertices, any two
+    vertices otherwise. By Whitney's theorem, proved here by induction on the distance, they lie on a
+    common cycle C, and they are isolated in G - E(C). Each component of G - E(C) has fewer vertices and
+    is covered by the induction hypothesis, which plays the role of Lemma 3.4 of the paper. The result is
+    then transferred to `SimpleGraph`, each cycle becoming a closed walk that is a cycle.
+
+    Research context: Hajós conjectured that every Eulerian graph on n vertices decomposes into at most
+    floor((n - 1)/2) cycles. Granville and Moisiadis proved it for maximum degree at most 4, Fan and Xu
+    for graphs embeddable in the projective plane or with no K_6^- minor (as reported by Fuchs, Gellert
+    and Heinrich, arXiv:1705.07066, who proved it for pathwidth at most 6). A graph of treewidth at most 3
+    has no K_5 minor, hence no K_6^- minor, so Theorem 3.5 also follows from the result of Fan and Xu,
+    whose paper was not consulted. Botler, Sambinelli, Coelho and Lee give a short direct proof with
+    their reducing subgraphs, the technique they use for Gallai's conjecture in the same paper (the
+    Gallai part is formalized in `LeanAportes/GallaiTreewidthThree`). A non-exhaustive search found no
+    earlier Lean formalization of a case of Hajós' cycle decomposition conjecture. The audience is
+    researchers on cycle and path decompositions.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On Gallai's and Hajós' Conjectures for graphs with treewidth at most 3"
+    authors:
+      - "Fábio Botler"
+      - "Maycon Sambinelli"
+      - "Rafael S. Coelho"
+      - "Orlando Lee"
+    id: "https://arxiv.org/abs/1706.04334v1"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      arXiv:1706.04334v1 (2017), Section 3.3. Theorem 3.5: let G be a connected Eulerian partial 3-tree
+      with n vertices; then cn(G) <= floor((n - 1)/2), where cn(G) is the minimum number of cycles in a
+      cycle decomposition of G. An Eulerian graph is one in which every vertex has even degree, as in the
+      statement here. The journal version, J. Graph Theory 93(3) (2020), 328-349,
+      doi:10.1002/jgt.22489, is titled "Gallai's path decomposition conjecture for graphs with treewidth
+      at most 3" and its abstract does not mention Hajós' conjecture, so the arXiv version is the source.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Decomposition.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/6537f5643/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Decomposition.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `SimpleGraph.IsDecomposition` verbatim at commit 6537f5643.
+  - title: "Lean Aportes: LeanAportes/GallaiTreewidthThree"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/cf3b8f1b9d4f1ace0b4735aae6111e20da3f6694/LeanAportes/GallaiTreewidthThree"
+    relationship: "builds-on"
+    note: >-
+      Copies `SimpleGraph.IsKTree` and `SimpleGraph.IsPartialKTree` verbatim from its Challenge, imports
+      its modules (k-trees and their terminals, components, cycles as lists) and those of
+      `LeanAportes/GallaiTwoDegenerate`, and adapts from its Solution the transfer to `SimpleGraph`.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C38"
+    - "05C70"
+    - "05C45"
+
+status:
+  scope: >-
+    Proves `HajosCycleConjecture.hajos_cycle_conjecture.variants.partial_three_tree` (Theorem 3.5 of the
+    paper). Hajós' conjecture for general Eulerian graphs is not proved, nor the equivalence between
+    treewidth at most 3 and partial 3-trees. No `native_decide` and no `decide` tactic.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "HajosCycleConjecture.hajos_cycle_conjecture.variants.partial_three_tree"
+      file: "LeanAportes/HajosTreewidthThree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/HajosTreewidthThree/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code from the paper, in this
+        standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions were compared as text with their sources.

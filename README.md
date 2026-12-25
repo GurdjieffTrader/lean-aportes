@@ -1114,6 +1114,42 @@ graphs with treewidth at most 3*, J. Graph Theory 93(3) (2020), 328-349,
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
 
+## Hajós' cycle decomposition conjecture for graphs of treewidth at most 3
+
+`LeanAportes/HajosTreewidthThree/` proves Theorem 3.5 of Botler, Sambinelli, Coelho and Lee, Hajós' cycle
+decomposition conjecture for connected partial 3-trees:
+
+- `HajosCycleConjecture.hajos_cycle_conjecture.variants.partial_three_tree` (Theorem 3.5): a connected partial 3-tree
+  on n vertices in which every vertex has even degree is partitioned into at most ⌊(n - 1)/2⌋ edge-disjoint cycles.
+
+Hajós' cycle decomposition conjecture is not in formal-conjectures (its `HajosConjecture` is the colouring conjecture).
+A graph of treewidth at most 3 has no K_5 minor, so the theorem also follows from the result of Fan and Xu (2002) on
+graphs with no K_6^- minor; the paper of Botler, Sambinelli, Coelho and Lee gives a short direct proof, formalized here.
+
+Files:
+
+- `Challenge.lean`: the statement, with `SimpleGraph.IsDecomposition` copied verbatim from formal-conjectures at commit
+  `6537f5643` (Apache-2.0) and `SimpleGraph.IsKTree`, `SimpleGraph.IsPartialKTree` from
+  `LeanAportes/GallaiTreewidthThree`, importing only Mathlib. `HajosCycleConjecture.IsCycleSubgraph` and the statement
+  are new.
+- `Whitney.lean`: in a connected graph with no cut vertex and at least 3 vertices, two vertices lie on a common cycle.
+- `CycleDecompositions.lean`: cycle decompositions, Hajós graphs, the union of two Hajós graphs sharing at most one
+  vertex, components, degrees of a cycle and the split at a cut vertex.
+- `TheoremThreeFive.lean`: the induction on the number of vertices (`hajos_tw3`). It imports the modules of
+  `LeanAportes/GallaiTreewidthThree`.
+- `Solution.lean`: the passage from `IsKTree` to edge sets, from cycles as lists to cycles of a `SimpleGraph`, and the
+  theorem.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: F. Botler, M. Sambinelli, R. S. Coelho and O. Lee, *On Gallai's and Hajós' Conjectures for graphs
+with treewidth at most 3*, [arXiv:1706.04334v1](https://arxiv.org/abs/1706.04334v1) (2017), Theorem 3.5. The journal
+version (J. Graph Theory 93(3) (2020), 328-349) covers only Gallai's conjecture.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
 ## Triple systems with no two triples on four points
 
 `LeanAportes/BrownErdosSosFour/` proves `erdos_1076.variants.four` (`FormalConjectures/ErdosProblems/1076.lean`):

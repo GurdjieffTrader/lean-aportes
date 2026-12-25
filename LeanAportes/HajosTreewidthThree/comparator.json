@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.HajosTreewidthThree.Challenge",
+  "solution_module": "LeanAportes.HajosTreewidthThree.Solution",
+  "theorem_names": [
+    "HajosCycleConjecture.hajos_cycle_conjecture.variants.partial_three_tree"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
