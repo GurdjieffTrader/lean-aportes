@@ -809,6 +809,12 @@ Mathematical source: A. Abdi, G. Cornuéjols and M. Zlatin, *On packing dijoins 
 J. Discrete Math. 37 (2023), 2417-2461, [arXiv:2202.00392](https://arxiv.org/abs/2202.00392). The theorem is theirs. Their
 proof reduces to a bipartite digraph and uses theorems on crossing submodular functions; the one here is different.
 
+A proof without the bipartite reduction was given by A. Abdi, G. Cornuéjols and G. Zambelli, *Arc connectivity and
+submodular flows in digraphs*, Combinatorica 44 (2024), 1069-1090, [arXiv:2310.19472](https://arxiv.org/abs/2310.19472):
+the theorem is the case `k = 1` of their Theorem 2, whose `τ` is the `k` used here. The proof here has the same outline,
+net outflows, an integral point and a flow. They quote the box-total dual integrality of the intersection of two base
+systems; here integrality is proved directly.
+
 The Lean proof was written by Claude Opus 5.6 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
 

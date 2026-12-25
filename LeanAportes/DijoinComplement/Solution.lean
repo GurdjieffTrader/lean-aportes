@@ -28,17 +28,21 @@ FormalConjectures/Other/WoodallConjecture.lean, without the `@[category]` attrib
 
 * [ACZ23] A. Abdi, G. Cornuéjols and M. Zlatin, *On packing dijoins in digraphs and weighted
   digraphs*, SIAM J. Discrete Math. 37 (2023), 2417-2461, arXiv:2202.00392.
+* [ACZ24] A. Abdi, G. Cornuéjols and G. Zambelli, *Arc connectivity and submodular flows in
+  digraphs*, Combinatorica 44 (2024), 1069-1090, arXiv:2310.19472.
 * [CLR25] G. Cornuéjols, S. Liu and R. Ravi, *Approximately packing dijoins via nowhere-zero flows*,
   Combinatorica 45 (2025), article 32, arXiv:2311.04337.
 
-The proof does not follow the paper, which reduces to a bipartite digraph and quotes theorems on
-crossing submodular functions and matroid base polytopes. Let `r v` be the outdegree minus the
-indegree of `v`, so that `r(X)` is the size of the dicut of a shore `X`. The vector `r / k` lies in
-the polytope of the zero-sum vectors `z` with `1 ≤ z(X) ≤ r(X) - (k - 1)` for every shore `X`. An
-extreme point of it is integral: the shores where one of the two inequalities is tight cut `V` into
-blocks with integer sums (`atom_int`), and a dimension count (`exists_dir`) moves any fractional
-point in two opposite directions. An integral `z` is the net outflow of a nonnegative integer flow
-(`exists_flow`), whose support is the dijoin. -/
+The proof does not follow [ACZ23], which reduces to a bipartite digraph and quotes theorems on
+crossing submodular functions and matroid base polytopes. It has the outline of [ACZ24], where the
+theorem is the case `k = 1` of Theorem 2 (its `τ` is the `k` used here), with a direct proof of
+integrality in place of the quoted theorem on the intersection of two base systems. Let `r v` be the
+outdegree minus the indegree of `v`, so that `r(X)` is the size of the dicut of a shore `X`. The
+vector `r / k` lies in the polytope of the zero-sum vectors `z` with `1 ≤ z(X) ≤ r(X) - (k - 1)` for
+every shore `X`. An extreme point of it is integral: the shores where one of the two inequalities is
+tight cut `V` into blocks with integer sums (`atom_int`), and a dimension count (`exists_dir`) moves
+any fractional point in two opposite directions. An integral `z` is the net outflow of a nonnegative
+integer flow (`exists_flow`), whose support is the dijoin. -/
 
 open Function
 

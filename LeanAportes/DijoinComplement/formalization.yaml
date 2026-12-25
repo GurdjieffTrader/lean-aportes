@@ -14,23 +14,27 @@ project:
     for digraphs without parallel arcs. The other results of the paper, on weighted digraphs with a
     given value of the parameter rho, are not formalized.
 
-    The proof does not follow the paper, which lifts the digraph to a bipartite one and quotes
-    theorems of Frank and Tardos and of Fujishige on crossing submodular functions. It keeps the
-    central idea of the paper, the integrality of a base polytope, and proves what is needed
-    directly: an extreme point of the polytope of possible net outflows is integral because the tight
+    The proof does not follow the 2023 paper, which lifts the digraph to a bipartite one and quotes
+    theorems of Frank and Tardos and of Fujishige on crossing submodular functions. A proof without
+    the bipartite lift was given by Abdi, Cornuéjols and Zambelli in 2024, in their paper on arc
+    connectivity and submodular flows: the theorem is the case k = 1 of their Theorem 2, whose tau
+    is the k used here. The proof here has the same outline as theirs. It passes to the net outflows
+    at the vertices, finds an integral point there and lifts it to a flow. They quote the box-total
+    dual integrality of the intersection of two base systems; here integrality is proved directly.
+    An extreme point of the polytope of possible net outflows is integral because the tight
     constraints cut the vertex set into blocks with integer sums, and a dimension count moves any
     fractional point in two opposite directions. An integral net outflow comes from a nonnegative
     integer flow, whose support is the dijoin.
 
-    Research context: Woodall conjectured in 1976 that the arcs contain k disjoint dijoins under this
-    hypothesis, and the conjecture is open. The theorem splits off the first of them and keeps the
-    number of remaining arcs in every dicut at k - 1 or more, as the conjecture would imply. It does
-    not settle the conjecture: the paper gives an example where the remaining arcs do not split into
-    k - 1 dijoins, and also notes that the theorem fails when arcs of weight zero are allowed, by
-    Schrijver's counterexample to the conjecture of Edmonds and Giles. The audience is
-    researchers in combinatorial optimisation who work on dijoins, submodular flows and packing common
-    bases, and Lean users in graph theory. For them the formal proof gives two reusable statements: a
-    decomposition theorem for zero-sum integer vectors over a ring family of sets
+    Research context: Woodall conjectured in 1976 that the arcs contain k disjoint dijoins under
+    this hypothesis, and the conjecture is open. The theorem splits off the first of them and keeps
+    the number of remaining arcs in every dicut at k - 1 or more, as the conjecture would imply. It
+    does not settle the conjecture: the 2023 paper gives an example where the remaining arcs do not
+    split into k - 1 dijoins, and also notes that the theorem fails when arcs of weight zero are
+    allowed, by Schrijver's counterexample to the conjecture of Edmonds and Giles. The audience is
+    researchers in combinatorial optimisation who work on dijoins, submodular flows and packing
+    common bases, and Lean users in graph theory. For them the formal proof gives two reusable
+    statements: a decomposition theorem for zero-sum integer vectors over a ring family of sets
     (`DijoinComplement.exists_int_point`) and a feasibility theorem for flows without capacities
     (`DijoinComplement.exists_flow`).
   authors:
@@ -53,6 +57,21 @@ sources:
       SIAM J. Discrete Math. 37 (2023), no. 4, 2417-2461; arXiv:2202.00392. The first result of the
       abstract, P1 in the introduction: a dijoin and a disjoint (tau - 1)-dijoin when all weights are
       one. The proof given here is different.
+  - title: "Arc Connectivity and Submodular Flows in Digraphs"
+    authors:
+      - "Ahmad Abdi"
+      - "Gérard Cornuéjols"
+      - "Giacomo Zambelli"
+    id: "https://doi.org/10.1007/s00493-024-00108-0"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "n/a"
+    note: >-
+      Combinatorica 44 (2024), 1069-1090; arXiv:2310.19472. The theorem is the case k = 1 of its
+      Theorem 2 (its tau is the k used here), proved there without the bipartite lift. The proof
+      here has the same outline, with a direct proof of integrality in place of the quoted theorem
+      on two base systems and with flows without capacities. Version 1 of this entry did not cite
+      it.
   - title: "Approximately Packing Dijoins via Nowhere-Zero Flows"
     authors:
       - "Gérard Cornuéjols"
