@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LeanAportes.GallaiBlockGraphs.Challenge",
+  "solution_module": "LeanAportes.GallaiBlockGraphs.Solution",
+  "theorem_names": [
+    "Erdos583.erdos_583.variants.block_graph",
+    "Erdos583.erdos_583.variants.block_graph_noncomplete"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1019,11 +1019,47 @@ Files:
   theorems; a connected triangle takes two paths.
 - `comparator.json`, `formalization.yaml`: Palomar submission metadata.
 
-Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide`.
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
 
 Mathematical source: N. Anto and M. Basavaraju, *Gallai's Path Decomposition for 2-degenerate Graphs*, Discrete
 Mathematics & Theoretical Computer Science 25:1 (2023), [doi:10.46298/dmtcs.10313](https://doi.org/10.46298/dmtcs.10313),
 arXiv:2211.07159, Theorem 1 and Corollary 1.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## Gallai's path decomposition for block graphs
+
+`LeanAportes/GallaiBlockGraphs/` proves Theorem 2.4 of Chen and Wu and, with the complete graphs, Gallai's conjecture
+(`erdos_583` in `FormalConjectures/ErdosProblems/583.lean`) for connected block graphs:
+
+- `erdos_583.variants.block_graph`: a connected block graph on n vertices is partitioned into at most ⌈n/2⌉
+  edge-disjoint paths;
+- `erdos_583.variants.block_graph_noncomplete` (Theorem 2.4): at most ⌊n/2⌋ paths if, besides, the graph is not
+  complete.
+
+A block graph is given by `Erdos583.IsBlockGraph G`: any two vertices of a cycle are adjacent. For a connected graph
+this is the usual definition, every block a clique.
+
+Files:
+
+- `Challenge.lean`: the two statements, with `SimpleGraph.IsDecomposition` and `Erdos583.IsPathSubgraph` copied
+  verbatim from formal-conjectures at commit `6537f5643` (Apache-2.0), importing only Mathlib. The definition
+  `IsBlockGraph` and the statements are new.
+- `Ends.lean` to `OddCliqueEnds.lean`: path decompositions of complete graphs, K_{2h} into h paths with every vertex an
+  end once (Walecki's zigzags, adapted from google-deepmind/formal-papers) and K_{2h+1} into h + 1 paths with ends at
+  any prescribed h + 1 vertices, twice each (Lemma 2.1 and Remark 1 of the paper).
+- `Glue.lean` to `Induction.lean`: gluing decompositions at a vertex, the structure of a block graph around a vertex
+  that is not a cut vertex, and the induction, which differs from the paper's: for a connected vertex set with a root,
+  a decomposition into d paths with 2d < n, or 2d ≤ n with the root an end, or 2d ≤ n + 1 with the root an end of two
+  paths and the set a clique. It imports the modules Paths, Extend and Tools of `LeanAportes/GallaiTwoDegenerate`.
+- `Solution.lean`: the cycle condition in list form, the passage to `SimpleGraph` and the two theorems.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: X. Chen and B. Wu, *Gallai's path decomposition conjecture for block graphs*, AIMS Mathematics
+10(1) (2025), 1438-1447, [doi:10.3934/math.2025066](https://doi.org/10.3934/math.2025066), Lemma 2.1 and Theorem 2.4.
 
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
