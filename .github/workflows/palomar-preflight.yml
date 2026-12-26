@@ -656,3 +656,14 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/HajosTreewidthThree/comparator.json","formalization_metadata_path":"LeanAportes/HajosTreewidthThree/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  gallaimaxdegreesix:
+    if: ${{ inputs.solo == '' || inputs.solo == 'gallaimaxdegreesix' }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preflightcfl6
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"LeanAportes/GallaiMaxDegreeSix/comparator.json","formalization_metadata_path":"LeanAportes/GallaiMaxDegreeSix/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

@@ -1,0 +1,161 @@
+version: "v0.4"
+
+project:
+  name: "Gallai's path decomposition for graphs of maximum degree 6 (Chu, Fan and Liu)"
+  description: >-
+    Proves Theorem 3.2 of Chu, Fan and Liu for connected graphs: a connected graph on n vertices with
+    maximum degree at most 6, whose vertices of degree 6 form an independent set, can be partitioned into
+    at most floor(n/2) edge-disjoint paths, unless it is K_3, K_5 minus an edge or K_5. A triangle takes two
+    paths and K_5 and K_5 minus an edge take three, so Gallai's conjecture (Erdős problem 583, `erdos_583`
+    in Google DeepMind's formal-conjectures) holds for every such connected graph. The statements use the
+    definitions `SimpleGraph.IsDecomposition` and `Erdos583.IsPathSubgraph`, copied verbatim from
+    formal-conjectures, and Mathlib's `SimpleGraph.maxDegree`, `SimpleGraph.degree` and
+    `SimpleGraph.IsIndepSet`. The two statements are not in formal-conjectures. The paper states Theorem 3.2
+    for graphs that may be disconnected and have no component isomorphic to K_3, K_5 minus an edge or K_5;
+    that form follows by adding the bounds of the components, and only the connected form is stated here.
+
+    The proof follows the paper. It works with finite sets of edges and lists of vertices for paths, on
+    the modules of `LeanAportes/GallaiTwoDegenerate` and `LeanAportes/GallaiTreewidthThree`, and goes
+    through a counterexample with the fewest edges: Lemma 2.1 (a path and a cycle sharing at most five
+    vertices make two paths, except for the exceptional configuration), Lemma 2.2 (the same for two
+    cycles), the absorption of K_3, K_5 minus an edge and K_5 components and of auxiliary edges (Lemma
+    2.6), and Lemma 3.1 (a minimal counterexample has at most one vertex of degree 2 or 4), with its Claims
+    1 to 4 and Cases 1 to 4. When at most one vertex has degree 2 or 4, the vertices of even degree induce
+    a star, and Pyber's theorem (proved in `LeanAportes/GallaiTreewidthThree/Pyber.lean`) gives floor(n/2)
+    paths. The result is then transferred to `SimpleGraph`, with a walk with no repeated vertices for each
+    path.
+
+    Several steps of the paper needed a different argument. In Subclaim 4.1 of Claim 4 the reduction
+    "without loss of generality" to the case v1 = u1 does not hold when the vertex of low degree of T is u3
+    (the degree count of Claim 3 needs degree at most 3, and only 4 is available); the proof here uses a
+    separate lemma for two nonadjacent common neighbours, one of degree at most 3 in G1 (`Cfg.lemA`), and a
+    split according to whether v1 has a nonadjacent neighbour in T. The subcase v1 = u3, v2 = u1, which the
+    paper treats with a graph G5 = G1 + u1u3 + u1v1 that is degenerate there, is closed with the path
+    v1 u P v v3 u1. In Case 3 of Lemma 3.1 with P the edge uv, the construction of the paper can produce the
+    exceptional configuration of Lemma 2.1 (for example: u adjacent to v, u1, u2, u3; v adjacent to u, u1,
+    u2, v3; u1 u2 u3 a triangle; v3 a leaf); the path s3 b a P t3 is used instead, whose edge b t3 lies
+    outside the five vertices of the exceptional cycle. In Case 2, if s2 s3 is not an edge then s2 and the
+    common vertex w both have degree 6 and are adjacent, against the independence of the vertices of degree
+    6, so the subcase of the paper with four vertices of degree 5 is not needed. In Case 4 (S = T) the
+    component of a in G1 is decomposed, its edges ab and bc are subdivided by u and v, and the cycle
+    a b c u P v is joined to the path that carries the edge ca (`tri_absorb`); that path cannot contain both
+    u and v, since it would then contain the odd cycle a u b v c. In Case 3 of Lemma 2.6, where the paper
+    settles in one line a K_5 touched by a path through all six vertices of a K_5 with one subdivided edge,
+    the path is rerouted through an edge of the K_5 and the K_5 takes the segment of the path instead, which
+    leaves a K_5 with two subdivided edges (two paths, Lemma 2.2).
+
+    Research context: Gallai conjectured that every connected graph on n vertices decomposes into at most
+    ceil(n/2) paths. Lovász proved the bound for graphs whose vertices all have odd degree; Pyber, Fan,
+    Bonamy and Perrett (maximum degree at most 5), Botler, Sambinelli, Coelho and Lee (treewidth at most 3,
+    formalized in `LeanAportes/GallaiTreewidthThree`), and Anto and Basavaraju (2-degenerate graphs,
+    formalized in `LeanAportes/GallaiTwoDegenerate`) proved it for further classes. The theorem of Chu, Fan
+    and Liu contains the result of Bonamy and Perrett. A non-exhaustive search found no earlier Lean
+    formalization of it. The audience is researchers on path decompositions and Gallai's conjecture.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On Gallai's conjecture for graphs with maximum degree 6"
+    authors:
+      - "Yanan Chu"
+      - "Genghua Fan"
+      - "Qinghai Liu"
+    id: "https://doi.org/10.1016/j.disc.2020.112212"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Discrete Math. 344(2) (2021), 112212. Theorem 3.2: let G be a graph on n vertices with no
+      K-components (components isomorphic to K_3, K_5 minus an edge or K_5); if the maximum degree of G is
+      at most 6 and the set of vertices of degree 6 is independent, then G has a path decomposition with at
+      most floor(n/2) paths. The statement `max_degree_six_floor` is its connected form, with the three
+      exceptions given as G = complete graph on 3 vertices, G = complete graph on 5 vertices minus one edge
+      and G = complete graph on 5 vertices, which is the same as being isomorphic to them.
+  - title: "Covering the edges of a connected graph by paths"
+    authors:
+      - "László Pyber"
+    id: "https://doi.org/10.1006/jctb.1996.0012"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      J. Combin. Theory Ser. B 66 (1996), 152-159. Used in the last step of Theorem 3.2 (Theorem 1.3 of
+      Chu, Fan and Liu), in the form proved in `LeanAportes/GallaiTreewidthThree/Pyber.lean`: if the
+      vertices of positive even degree induce a forest, floor(n/2) paths suffice. That proof is new and rests
+      on Lemmas 3.4 and 3.5 of Fan (2005); Pyber's paper was not consulted.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/583.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/6537f5643/FormalConjectures/ErdosProblems/583.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos583.IsPathSubgraph` verbatim at commit 6537f5643, and `SimpleGraph.IsDecomposition`
+      from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Decomposition.lean at the same commit.
+      The statement `erdos_583.variants.max_degree_six` has the form of `erdos_583` with the added
+      hypotheses `G.maxDegree ≤ 6` and `G.IsIndepSet {v | G.degree v = 6}`. The open statement `erdos_583`
+      and the other variants in that file are not proved here.
+  - title: "Lean Aportes: LeanAportes/GallaiTreewidthThree"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/cf3b8f1b9d4f1ace0b4735aae6111e20da3f6694/LeanAportes/GallaiTreewidthThree"
+    relationship: "builds-on"
+    note: >-
+      Imports its modules (Lemma 2.3 of Botler, Sambinelli, Coelho and Lee on a path and a short cycle,
+      subdivisions, components, K_5 minus an edge, Lovász's and Pyber's theorems), and through them the
+      modules of `LeanAportes/GallaiTwoDegenerate`; copies from its Solution the transfer of a decomposition
+      into lists to path subgraphs of a `SimpleGraph`.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C38"
+    - "05C70"
+
+status:
+  scope: >-
+    Proves `Erdos583.erdos_583.variants.max_degree_six_floor` (Theorem 3.2 of the paper, for connected
+    graphs) and `Erdos583.erdos_583.variants.max_degree_six` (at most ceil(n/2) paths). Gallai's
+    conjecture for general graphs is not proved, nor the disconnected form of Theorem 3.2. No
+    `native_decide` and no `decide` tactic.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos583.erdos_583.variants.max_degree_six"
+      file: "LeanAportes/GallaiMaxDegreeSix/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/GallaiMaxDegreeSix/comparator.json"
+    - declaration: "Erdos583.erdos_583.variants.max_degree_six_floor"
+      file: "LeanAportes/GallaiMaxDegreeSix/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/GallaiMaxDegreeSix/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code from the paper, in this
+        standalone Mathlib-only project (Lean 4.36.0). The human maintainer directed the work and is
+        responsible for the submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions were compared as text with the formal-conjectures files. The example for Case 3 of Lemma
+    3.1 was checked by hand, not in Lean.

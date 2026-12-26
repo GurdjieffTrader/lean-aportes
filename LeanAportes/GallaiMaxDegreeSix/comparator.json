@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LeanAportes.GallaiMaxDegreeSix.Challenge",
+  "solution_module": "LeanAportes.GallaiMaxDegreeSix.Solution",
+  "theorem_names": [
+    "Erdos583.erdos_583.variants.max_degree_six",
+    "Erdos583.erdos_583.variants.max_degree_six_floor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

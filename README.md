@@ -1150,6 +1150,45 @@ version (J. Graph Theory 93(3) (2020), 328-349) covers only Gallai's conjecture.
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
 
+## Gallai's path decomposition for graphs of maximum degree 6
+
+`LeanAportes/GallaiMaxDegreeSix/` proves Theorem 3.2 of Chu, Fan and Liu for connected graphs, and with it Gallai's
+conjecture (`erdos_583`, `FormalConjectures/ErdosProblems/583.lean`) for connected graphs of maximum degree at most 6
+whose vertices of degree 6 form an independent set:
+
+- `Erdos583.erdos_583.variants.max_degree_six_floor` (Theorem 3.2): such a connected graph on n vertices is partitioned
+  into at most ⌊n/2⌋ edge-disjoint paths, unless it is K_3, K_5 minus an edge or K_5.
+- `Erdos583.erdos_583.variants.max_degree_six`: such a connected graph on n vertices is partitioned into at most
+  ⌈n/2⌉ edge-disjoint paths.
+
+The theorem contains the result of Bonamy and Perrett for maximum degree at most 5. Several steps of the paper are
+proved with a different argument here (Subclaim 4.1, Cases 2, 3 and 4 of Lemma 3.1, Case 3 of Lemma 2.6); the
+details are in `formalization.yaml`.
+
+Files:
+
+- `Challenge.lean`: the statements, with `SimpleGraph.IsDecomposition` and `Erdos583.IsPathSubgraph` copied verbatim
+  from formal-conjectures at commit `6537f5643` (Apache-2.0), importing only Mathlib.
+- `LemmaTwoOnePieces.lean` to `LemmaTwoTwo.lean`: Lemmas 2.1 and 2.2 (a path or a cycle and a cycle sharing at most
+  five vertices make two paths, except for the exceptional configuration).
+- `KFiveCycles.lean` to `LiftTwo.lean` (in import order): Lemma 2.6, the absorption of K_3, K_5 minus an edge and
+  K_5 components and of auxiliary edges, and the closing steps in a minimal counterexample (`ClassOkSix.lean` defines
+  the class of the theorem and the minimal counterexample).
+- Every module imports the previous one, from `LemmaTwoOnePieces.lean` to `TheoremThreeTwo.lean`.
+- `LemmaThreeOneTools.lean` to `LemmaThreeOne.lean` (in import order): Lemma 3.1, with Claims 1 to 4 and Cases 1 to 4.
+- `TheoremThreeTwo.lean`: the choice of the shortest path, the case of Pyber's theorem and the induction
+  (`cfl_gallai`). It imports the modules of `LeanAportes/GallaiTreewidthThree`, which contain Pyber's theorem.
+- `Solution.lean`: the passage from lists of vertices to path subgraphs of a `SimpleGraph`, and the two theorems.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: Y. Chu, G. Fan and Q. Liu, *On Gallai's conjecture for graphs with maximum degree 6*, Discrete
+Math. 344(2) (2021), 112212, [doi:10.1016/j.disc.2020.112212](https://doi.org/10.1016/j.disc.2020.112212).
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
 ## Triple systems with no two triples on four points
 
 `LeanAportes/BrownErdosSosFour/` proves `erdos_1076.variants.four` (`FormalConjectures/ErdosProblems/1076.lean`):
