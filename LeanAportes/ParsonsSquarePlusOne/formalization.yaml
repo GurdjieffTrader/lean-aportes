@@ -1,0 +1,136 @@
+version: "v0.4"
+
+project:
+  name: "Parsons: R(C4, K_{1,q^2+1}) = q^2 + q + 2, with the case q = 5"
+  description: >-
+    Proves that the Ramsey number of the 4-cycle against the star with q^2 + 1 leaves is
+    q^2 + q + 2 when q = 1 or q is a prime power. The definition of the two-colour graph Ramsey
+    number and the statement are copied verbatim from Google DeepMind's formal-conjectures
+    repository, where the statement is recorded as solved without a formal proof and the
+    docstring notes that the paper omits the details of the upper bound for q = 5.
+
+    Upper bound, for every q >= 1: suppose a graph G on q^2 + q + 2 vertices has no 4-cycle and its
+    complement has no star with q^2 + 1 leaves, so that every degree is at least q + 1 and two
+    distinct vertices have at most one common neighbour. For q = 1 the four vertices are checked
+    by hand. For q >= 2, counting the vertices at distance two shows that G is (q + 1)-regular and
+    that every vertex v has exactly one vertex far(v) other than v with no common neighbour, all
+    other pairs having exactly one; far is an involution, and with A the adjacency matrix and P the
+    permutation matrix of far, A^2 + P = qI + J. Every eigenvalue of A other than q + 1 satisfies
+    (q - x^2)^2 = 1, the eigenvalue q + 1 is simple (trace of (A^2 - qI)^2 - I), and the traces of
+    A and A^3 express sqrt(q - 1) and sqrt(q + 1) times integers in terms of the number m of
+    vertices adjacent to their far vertex, which is 0 for q odd and the number of vertices for q
+    even by a parity count. This forces q = 5 and m = 0. For q = 5, far is an automorphism and
+    the quotient by far has 16 classes, any two of which have exactly two common neighbours. For
+    integer vectors z and w with z(far v) = -z(v), w(far v) = -w(v) and Az, Aw even, the identity
+    (Az).(Aw) = 6 z.w forces 4 to divide z.w. An induced 4-cycle of the quotient gives such a
+    vector: the number c(v) of its classes adjacent to the class of v is at most 2 and the sum of
+    c(v)^2 equals twice the sum of c(v), so c(v) is 0 or 2. The link of a class in the quotient is
+    a hexagon, by counting the six neighbours of a vertex, and two pairs of opposite vertices of
+    the hexagon give two induced 4-cycles that share only that class. Their vectors have dot
+    product 2, a contradiction.
+
+    Lower bound: the polarity graph of the projective plane over the field with q elements, for
+    the form x0y2 + x1y1 + x2y0, on q^2 + q + 1 vertices, has no 4-cycle and minimum degree at
+    least q, so its complement has no star with q^2 + 1 leaves; for q = 1 the triangle is used.
+    The polarity graph without its absolute point (0:0:1) and the lemmas relating 4-cycles,
+    stars and degrees are adapted from Tuna Ovul's Palomar submission PALOMAR-2026-12-21-000119;
+    the absolute point is added back here.
+
+    Research context: Burr, Erdős, Faudree, Rousseau and Schelp asked for the values of R(C4, S_n)
+    (Erdős Problem 552, open). Following the formal-conjectures docstrings, Parsons proved
+    R(C4, S_n) <= n + ceil(sqrt n) + 1 for n >= 2 (Theorem 1 of the paper), with equality for
+    n = q^2 + 1 when q = 1 or q is a prime power, and Parsons and Lawrence proved
+    R(C4, S_{q^2}) = q^2 + q + 1 for every prime power q (Theorem 2). The audience is
+    researchers in Ramsey theory for graphs and in extremal graph theory. The parts i and ii of Erdős Problem 552 and the variant
+    succ_le_add_two are not addressed.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Ramsey graphs and block designs. I"
+    authors:
+      - "T. D. Parsons"
+    id: "https://doi.org/10.1090/S0002-9947-1975-0396317-X"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Transactions of the American Mathematical Society 209 (1975), 33-44. The paper was not read:
+      the publisher's page refused automated access. The statement is taken from the
+      formal-conjectures docstring, which attributes it to Theorem 1 of the paper for q = 1 or q a
+      prime power and says that the paper omits the details of the upper bound for q = 5. The proof
+      of the upper bound here, including the case q = 5, was written for this formalization and is
+      not claimed to follow the paper; a non-exhaustive search did not find the argument for q = 5
+      written elsewhere.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/552.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a/FormalConjectures/ErdosProblems/552.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement `erdos_552.variants.parsons_prime_power_sq_succ` verbatim at commit
+      d3dbc6f0a, and `SimpleGraph.graphRamsey` from
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean at the same commit, without
+      the `@[category]` attribute.
+  - title: "Parsons' theorems on the Ramsey numbers R(C4, K_{1,n}) (Erdős Problem 552)"
+    authors:
+      - "Tuna Ovul"
+    id: "https://github.com/tunaovul/erdos552-parsons-palomar/tree/076eaa80236eddd90cf1a8580b47e85489ea97a8"
+    relationship: "builds-on"
+    note: >-
+      Palomar entry PALOMAR-2026-12-21-000119, which proves the variants parsons_upper and
+      parsons_prime_power_sq of the same file. The definitions `polRel` and `polGraph`, the
+      lemmas `adj_ll`, `adj_lr`, `adj_rl`, `adj_rr`, `pol_ucn`, `c4_free_of_ucn`, `ucn_of_c4_free`,
+      `star_le_degree`, `star_of_le_degree` and `exists_of_graph`, and the shape of the lower bound
+      are adapted from it (Apache-2.0); `c4_adj_cases` is reproved without `decide`. Its upper bound
+      n + ceil(sqrt n) + 1 gives q^2 + q + 3 for n = q^2 + 1, so the upper bound here is new code.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C55"
+    - "05C50"
+    - "05B25"
+
+status:
+  scope: >-
+    Proves `Erdos552.erdos_552.variants.parsons_prime_power_sq_succ`. The upper bound
+    `ParsonsSqSucc.upper` holds for every q >= 1. The parts i and ii of Erdős Problem 552 and the
+    other variants of the file are not addressed. No `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos552.erdos_552.variants.parsons_prime_power_sq_succ"
+      file: "LeanAportes/ParsonsSquarePlusOne/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/ParsonsSquarePlusOne/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code, in this standalone Mathlib-only
+        project (Lean 4.36.0). The argument for q = 5 was found in the same work. The human
+        maintainer directed the work and is responsible for the
+        submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definition and statement were compared as text with the formal-conjectures files.

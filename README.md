@@ -1292,6 +1292,49 @@ Ser. B (2022), [doi:10.1016/j.jctb.2022.01.006](https://doi.org/10.1016/j.jctb.2
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
 
+## Parsons: R(C4, K_{1,q²+1}) = q² + q + 2
+
+`LeanAportes/ParsonsSquarePlusOne/` proves `erdos_552.variants.parsons_prime_power_sq_succ`
+(`FormalConjectures/ErdosProblems/552.lean`): the Ramsey number of the 4-cycle against the star with q² + 1 leaves is
+q² + q + 2 when q = 1 or q is a prime power. The formal-conjectures docstring notes that the paper omits the details
+of the upper bound for q = 5; that case is proved here in full.
+
+Upper bound, for every q ≥ 1: a graph on q² + q + 2 vertices with no 4-cycle whose complement has no star with q² + 1
+leaves is (q + 1)-regular, and every vertex v has a unique far vertex with no common neighbour, every other pair having
+exactly one. With A the adjacency matrix and P the permutation matrix of the far involution, A² + P = qI + J, and the
+traces of the powers of A leave only q = 5. For q = 5 the far map is an automorphism; for antisymmetric integer vectors
+z and w with Az and Aw even, (Az)·(Aw) = 6 z·w forces 4 ∣ z·w. Induced 4-cycles of the quotient by the far map give
+such vectors, and two of them through one class, read off the hexagon that forms its link, have dot product 2.
+
+Lower bound: the polarity graph of the projective plane over the field with q elements, absolute points included,
+adapted from Tuna Ovul's Palomar entry PALOMAR-2026-12-21-000119
+([tunaovul/erdos552-parsons-palomar](https://github.com/tunaovul/erdos552-parsons-palomar/tree/076eaa80236eddd90cf1a8580b47e85489ea97a8),
+Apache-2.0), which proves the variants `parsons_upper` and `parsons_prime_power_sq` of the same file.
+
+Files:
+
+- `Challenge.lean`: the statement and `SimpleGraph.graphRamsey`, copied verbatim from formal-conjectures at commit
+  `d3dbc6f0a` (Apache-2.0), importing only Mathlib.
+- `Counting.lean`: regularity, the far involution and common neighbours.
+- `Spectral.lean`: A² + P = qI + J, eigenvalues and traces, q = 5.
+- `Quotient.lean`: the far map as an automorphism and adjacency between classes.
+- `Parity.lean`: the divisibility 4 ∣ z·w and the parity of induced 4-cycles.
+- `Hexagon.lean`: the link of a class is a hexagon.
+- `FiveCase.lean`: the contradiction for q = 5.
+- `Bounds.lean`: 4-cycles, stars and degrees, the case q = 1, and the polarity graph.
+- `Solution.lean`: the theorem.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: T. D. Parsons, *Ramsey graphs and block designs. I*, Trans. Amer. Math. Soc. 209 (1975),
+33-44, [doi:10.1090/S0002-9947-1975-0396317-X](https://doi.org/10.1090/S0002-9947-1975-0396317-X), Theorem 1, as
+stated in formal-conjectures. The paper itself was not read, and the upper bound argument here is not claimed to follow
+it; a non-exhaustive search did not find the argument for q = 5 written elsewhere.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
 ## Triple systems with no two triples on four points
 
 `LeanAportes/BrownErdosSosFour/` proves `erdos_1076.variants.four` (`FormalConjectures/ErdosProblems/1076.lean`):

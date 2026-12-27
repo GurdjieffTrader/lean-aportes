@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.ParsonsSquarePlusOne.Challenge",
+  "solution_module": "LeanAportes.ParsonsSquarePlusOne.Solution",
+  "theorem_names": [
+    "Erdos552.erdos_552.variants.parsons_prime_power_sq_succ"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
