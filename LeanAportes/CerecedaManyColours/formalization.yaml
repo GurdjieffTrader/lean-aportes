@@ -1,0 +1,141 @@
+version: "v0.4"
+
+project:
+  name: "Bousquet and Heinrich: quadratic recolouring diameter with many colours"
+  description: >-
+    Proves that there is a constant C such that, for all d and l with 3d + 3 <= 2l and every
+    d-degenerate graph G on n vertices, any two proper l-colourings of G are joined by at most
+    C n^2 recolouring steps, each step changing the colour of one vertex and every intermediate
+    colouring being proper. The constant is C = 40, independent of d and l. The definitions and the
+    statement are copied verbatim from Google DeepMind's formal-conjectures repository, where the
+    statement is recorded as solved without a formal proof.
+
+    The proof follows Bousquet and Heinrich for list colourings along a degeneracy order, with
+    a = l - d - 1 colours of slack: every list has at least a + 1 more colours than the vertex has
+    later neighbours. A set S of colours is full for a colouring when every vertex has a colour of
+    S, or for each c in S a later neighbour of colour c or c not in its list. Lemma 7: if every list
+    has at most 2a colours, any two list colourings are joined by a sequence that recolours each
+    vertex at most 2a times; by induction on the vertices, the first vertex changes colour once per
+    d + 1 recolourings of its neighbours, to a colour that none of them takes in that stretch. If a
+    set S of a colours is full, deleting the vertices coloured in S and the colours of S from every
+    list leaves lists of at most 2a colours when there are at most 3a colours in all, so Lemma 7
+    reaches any colouring that avoids S. Lemma 8 exchanges a full set S for any set S' of at most a
+    colours in (4a + 2) n steps: a greedy colouring from the last vertex to the first that avoids S
+    and uses S' only when forced, Lemma 7 on the vertices of colours in S' with lists restricted to
+    S and S', and a sweep that gives colours of S' from the last vertex to the first. Lemma 9 makes
+    a full set by treating the vertices a block of a vertices at a time, and Lemma 10 joins two
+    colourings through a common colouring that avoids a common full set. The condition 3d + 3 <= 2l
+    is exactly l <= 3a, so one level of the recursion suffices. If l >= 3n, there are n colours used
+    by neither colouring, and 2n steps suffice. The modules for recolouring sequences, degeneracy
+    orders and initial segments are imported from the CerecedaPolynomial contribution of the same
+    repository.
+
+    Research context: the reconfiguration of graph colourings studies the graph whose vertices are
+    the proper k-colourings of a graph and whose edges join colourings that differ at one vertex.
+    Cereceda conjectured that for d-degenerate graphs and k >= d + 2 its diameter is quadratic in the
+    number of vertices; the conjecture stays open. Before Bousquet and Heinrich a quadratic bound was
+    known for k >= 2d + 1 (Cereceda) and a linear one for k >= 2d + 2 (Bousquet and Perarnau). Their
+    bound for k >= 3(d + 1)/2 gives for instance a quadratic diameter for 9-colourings of planar
+    graphs. The audience is researchers in combinatorial reconfiguration and graph colouring. The
+    quadratic conjecture and the variants `connected` and `linear` of the same file are not
+    addressed.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A polynomial version of Cereceda's conjecture"
+    authors:
+      - "Nicolas Bousquet"
+      - "Marc Heinrich"
+    id: "https://arxiv.org/abs/1903.05619"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Journal of Combinatorial Theory, Series B (2022), doi:10.1016/j.jctb.2022.01.006; the arXiv
+      version was read. Theorem 1, first point: for d, k in N and G a d-degenerate graph, the
+      k-recolouring graph of G has diameter at most C n^2 if k >= 3(d + 1)/2, where C is a constant
+      independent of k and d. It is derived from Theorem 6 on list colourings: for a graph G, a in N,
+      an a-feasible list assignment L and k the total number of colours, the diameter is at most
+      C n^2 if k <= 3a, with C independent of k and a. Lemma 7 is proved here with at most 2a
+      colours in each list instead of at most 2a colours in all, which is what the deletion of a
+      full set gives directly. Lemma 8 and its cost (4a + 2) n follow the paper. Lemma 9 is run in
+      blocks of a vertices with S' padded to a colours of the palette.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/CerecedaConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/a6808840b/FormalConjectures/Wikipedia/CerecedaConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `IsProper`, `ReachableIn` and the statement `cereceda_conjecture.variants.many_colours`
+      verbatim at commit a6808840b, and `SimpleGraph.neighborsWithin` and `SimpleGraph.IsDegenerate`
+      from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Degeneracy.lean at commit
+      b82b08faa, without the `@[category]` attribute.
+  - title: "lean-aportes: LeanAportes/CerecedaPolynomial"
+    authors:
+      - "Gonzalo Olivares Velázquez"
+    id: "https://github.com/GurdjieffTrader/lean-aportes/tree/a3b2d218f85743fd4cd869f282ffd07cf3bf968f/LeanAportes/CerecedaPolynomial"
+    relationship: "builds-on"
+    note: >-
+      The proof of `cereceda_conjecture.variants.polynomial` in the same repository. Its modules
+      `Recolouring`, `Greedy` and `Recursion` are imported for recolouring sequences with frozen
+      vertices, degeneracy orders, out-neighbourhoods and initial segments.
+  - title: "Left to Solve: open-math-agents, proofs for Cereceda's conjecture"
+    authors:
+      - "Left to Solve contributors"
+    id: "https://github.com/lefttosolve2/open-math-agents/tree/HEAD/proofs"
+    relationship: "independent"
+    note: >-
+      Two proof steps on their own definitions: R2.H2 proves that the recolouring graph with d + 2
+      colours of a d-degenerate graph is connected, and R1.H1.R1.H1 proves a quadratic bound for
+      bipartite 2-degenerate graphs with four colours. Neither addresses many colours, and nothing
+      from them is used here.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C85"
+
+status:
+  scope: >-
+    Proves `CerecedaConjecture.cereceda_conjecture.variants.many_colours` with C = 40. The quadratic
+    conjecture `cereceda_conjecture` and the variants `connected` and `linear` of the same file are
+    neither stated nor proved; the variant `polynomial` is proved in the CerecedaPolynomial
+    contribution of the same repository. No `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "CerecedaConjecture.cereceda_conjecture.variants.many_colours"
+      file: "LeanAportes/CerecedaManyColours/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/CerecedaManyColours/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code, in this standalone Mathlib-only
+        project (Lean 4.36.0). The human maintainer directed the work and is responsible for the
+        submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions and statement were compared as text with the formal-conjectures files.

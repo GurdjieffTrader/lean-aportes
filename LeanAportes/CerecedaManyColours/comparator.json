@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.CerecedaManyColours.Challenge",
+  "solution_module": "LeanAportes.CerecedaManyColours.Solution",
+  "theorem_names": [
+    "CerecedaConjecture.cereceda_conjecture.variants.many_colours"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

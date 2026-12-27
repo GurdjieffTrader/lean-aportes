@@ -1257,6 +1257,41 @@ Ser. B (2022), [doi:10.1016/j.jctb.2022.01.006](https://doi.org/10.1016/j.jctb.2
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
 
+## Bousquet and Heinrich: quadratic recolouring diameter with many colours
+
+`LeanAportes/CerecedaManyColours/` proves `cereceda_conjecture.variants.many_colours`
+(`FormalConjectures/Wikipedia/CerecedaConjecture.lean`): for a d-degenerate graph on n vertices and l colours with
+3d + 3 <= 2l, any two proper l-colourings are joined by at most 40 n^2 recolouring steps, each changing the colour of
+one vertex through proper colourings. The constant does not depend on d or l.
+
+The proof is the one of Bousquet and Heinrich with a = l - d - 1 colours of slack, for list colourings along a
+degeneracy order: a linear bound when every list has at most 2a colours (Lemma 7, where the first vertex looks ahead
+in the sequence of its neighbours), the exchange of a full set of a colours for another (Lemma 8), and two colourings
+meeting at a colouring that avoids a common full set (Lemmas 9 and 10). The condition 3d + 3 <= 2l says that there are
+at most 3a colours, so one level of the recursion suffices. It imports the modules `Recolouring`, `Greedy` and
+`Recursion` of `LeanAportes/CerecedaPolynomial/`. Cereceda's quadratic conjecture and the variants `connected` and
+`linear` of the same file are not addressed.
+
+Files:
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commits
+  `a6808840b` and `b82b08faa` (Apache-2.0), importing only Mathlib.
+- `LemmaSeven.lean`: recolouring sequences with a count for each vertex, and Lemma 7.
+- `SetGreedy.lean`: full sets of colours, the greedy colouring that avoids a set of colours, and the sweep.
+- `Exchange.lean`: from a full set to any colouring that avoids it, and Lemma 8.
+- `Blocks.lean`: Lemmas 9 and 10.
+- `Solution.lean`: the case of at least 3n colours, the bound 40 n^2, and the theorem.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: N. Bousquet and M. Heinrich, *A polynomial version of Cereceda's conjecture*, J. Combin. Theory
+Ser. B (2022), [doi:10.1016/j.jctb.2022.01.006](https://doi.org/10.1016/j.jctb.2022.01.006),
+[arXiv:1903.05619](https://arxiv.org/abs/1903.05619), Theorem 1 (first point) and Theorem 6.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
 ## Triple systems with no two triples on four points
 
 `LeanAportes/BrownErdosSosFour/` proves `erdos_1076.variants.four` (`FormalConjectures/ErdosProblems/1076.lean`):
