@@ -1189,6 +1189,39 @@ Math. 344(2) (2021), 112212, [doi:10.1016/j.disc.2020.112212](https://doi.org/10
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
 
+## Olson's theorem: the Davenport constant in rank two
+
+`LeanAportes/DavenportRankTwo/` proves `davenport_constant_rank_three.variants.rank_two`
+(`FormalConjectures/Paper/DavenportConstantRankThree.lean`): for positive integers n₁ dividing n₂, the Davenport
+constant of ℤ/n₁ × ℤ/n₂ is n₁ + n₂ − 1. Every sequence of at least n₁ + n₂ − 1 elements has a nonempty subsequence
+with sum zero, and n₁ − 1 copies of (1, 0) with n₂ − 1 copies of (0, 1) have none.
+
+The upper bound uses the Chevalley–Warning theorem of Mathlib for ℤ/p × ℤ/p and an induction on the prime factors of
+n₁ that extracts disjoint blocks whose sums are multiples of p. The rank-three conjecture of the same file stays open
+and is not addressed.
+
+Files:
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commit
+  `ce732656d` (Apache-2.0), importing only Mathlib.
+- `ChevalleyWarning.lean`: every family of 2p − 1 elements of ℤ/p × ℤ/p has a nonempty zero-sum subfamily, and every
+  family of 3p − 2 elements has one with at most p terms.
+- `Reduction.lean`: the cyclic bound D(G) ≤ |G| by partial sums, and the passage from ℤ/(pM) to ℤ/M for multiples
+  of p.
+- `UpperBound.lean`: the extraction of blocks and the induction (`upper_bound`).
+- `Solution.lean`: the passage from sets of positions to sublists, the lower bound and the theorem.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: J. E. Olson, *A combinatorial problem on finite Abelian groups, II*, J. Number Theory 1(2)
+(1969), 195–199, [doi:10.1016/0022-314X(69)90037-7](https://doi.org/10.1016/0022-314X(69)90037-7); also P. van Emde
+Boas, Math. Centrum Amsterdam report ZW 1969-007. The statement as quoted in W. A. Schmid, *Inverse zero-sum problems
+II*, [arXiv:0801.3747](https://arxiv.org/abs/0801.3747), Theorem 4.1.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
 ## Triple systems with no two triples on four points
 
 `LeanAportes/BrownErdosSosFour/` proves `erdos_1076.variants.four` (`FormalConjectures/ErdosProblems/1076.lean`):

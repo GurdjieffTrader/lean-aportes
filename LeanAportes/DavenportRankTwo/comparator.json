@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.DavenportRankTwo.Challenge",
+  "solution_module": "LeanAportes.DavenportRankTwo.Solution",
+  "theorem_names": [
+    "DavenportConstantRankThree.davenport_constant_rank_three.variants.rank_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
