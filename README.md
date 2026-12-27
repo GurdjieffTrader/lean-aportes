@@ -1222,6 +1222,41 @@ II*, [arXiv:0801.3747](https://arxiv.org/abs/0801.3747), Theorem 4.1.
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
 
+## Bousquet and Heinrich: a polynomial version of Cereceda's conjecture
+
+`LeanAportes/CerecedaPolynomial/` proves `cereceda_conjecture.variants.polynomial`
+(`FormalConjectures/Wikipedia/CerecedaConjecture.lean`): for a d-degenerate graph on n vertices, any two proper
+(d + 2)-colourings are joined by at most 16^d n^(d+1) recolouring steps, each changing the colour of one vertex
+through proper colourings.
+
+The proof is the one of Bousquet and Heinrich with one full colour, for list colourings along a degeneracy order:
+deleting a full colour lowers the number of colours, every colouring reaches one with a full colour by treating the
+vertices in order, and two colourings meet at a colouring that avoids a common full colour. Cereceda's quadratic
+conjecture and the other variants of the same file are not addressed.
+
+Files:
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commits
+  `a6808840b` and `b82b08faa` (Apache-2.0), importing only Mathlib.
+- `Recolouring.lean`: recolouring sequences of list colourings with frozen vertices, and recolouring a set of vertices
+  one at a time.
+- `Greedy.lean`: degeneracy orders, feasible list assignments, full colours, the greedy colouring, the sweep for an
+  independent set, and the case of two colours.
+- `FullColour.lean`: from a full colour to any colouring that avoids it, and to any prescribed full colour (Lemma 8).
+- `Recursion.lean`: Lemmas 9 and 10 and the induction on the number of colours.
+- `Solution.lean`: the degeneracy order of a degenerate graph, the passage to sequences of colourings, and the
+  theorem.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: N. Bousquet and M. Heinrich, *A polynomial version of Cereceda's conjecture*, J. Combin. Theory
+Ser. B (2022), [doi:10.1016/j.jctb.2022.01.006](https://doi.org/10.1016/j.jctb.2022.01.006),
+[arXiv:1903.05619](https://arxiv.org/abs/1903.05619), Theorem 1 and Theorem 6.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
 ## Triple systems with no two triples on four points
 
 `LeanAportes/BrownErdosSosFour/` proves `erdos_1076.variants.four` (`FormalConjectures/ErdosProblems/1076.lean`):

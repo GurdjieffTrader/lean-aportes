@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.CerecedaPolynomial.Challenge",
+  "solution_module": "LeanAportes.CerecedaPolynomial.Solution",
+  "theorem_names": [
+    "CerecedaConjecture.cereceda_conjecture.variants.polynomial"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

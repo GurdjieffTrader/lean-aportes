@@ -1,0 +1,123 @@
+version: "v0.4"
+
+project:
+  name: "Bousquet and Heinrich: a polynomial version of Cereceda's conjecture"
+  description: >-
+    Proves that for every d there is a constant C such that, for every d-degenerate graph G on n
+    vertices, any two proper (d + 2)-colourings of G are joined by at most C n^(d+1) recolouring
+    steps, each step changing the colour of one vertex and every intermediate colouring being proper.
+    The constant is C = 16^d. The definitions and the statement are copied verbatim from Google
+    DeepMind's formal-conjectures repository, where the statement is recorded as solved without a
+    formal proof.
+
+    The proof follows Bousquet and Heinrich with a single full colour, in the setting of list
+    colourings: a degeneracy order is fixed, every list has at least two more colours than the
+    vertex has later neighbours, and the palette has k colours. A colour c is full for a colouring
+    when every vertex has colour c, or a later neighbour of colour c, or does not have c in its list.
+    If c is full, deleting the vertices of colour c and the colour c from every list leaves such an
+    assignment with k - 1 colours, so by induction the colouring reaches any colouring that avoids c
+    (Lemma 8). Any prescribed colour c' is then made full by a greedy colouring from the last vertex
+    to the first that avoids c and uses c' only when forced, a recolouring of the vertices of colour
+    c' to c, and a sweep that gives c' to a maximal independent set chosen from the last vertex to
+    the first. Applying this to the first vertices of the order, one vertex at a time with the later
+    vertices frozen, every colouring reaches one with a full colour (Lemma 9), and two colourings
+    meet at a common colouring that avoids a common full colour (Lemma 10). With two colours there
+    are no edges. The recursion gives at most N (16 N)^(k - 2) steps on N vertices.
+
+    Research context: the reconfiguration of graph colourings studies the graph whose vertices are
+    the proper k-colourings of a graph and whose edges join colourings that differ at one vertex.
+    Cereceda conjectured that for d-degenerate graphs and k >= d + 2 its diameter is quadratic in the
+    number of vertices; the conjecture stays open. The bound O(n^(d+1)) of Bousquet and Heinrich was
+    the first polynomial bound for every fixed d, and gives for instance a polynomial bound for
+    7-colourings of planar graphs. The audience is researchers in combinatorial reconfiguration and
+    graph colouring. The quadratic conjecture and the other variants of the same file are not
+    addressed.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A polynomial version of Cereceda's conjecture"
+    authors:
+      - "Nicolas Bousquet"
+      - "Marc Heinrich"
+    id: "https://arxiv.org/abs/1903.05619"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Journal of Combinatorial Theory, Series B (2022), doi:10.1016/j.jctb.2022.01.006; the arXiv
+      version was read. Theorem 1, third point: for d-degenerate graphs and k >= d + 2 the diameter
+      of the k-recolouring graph is at most (Cn)^(d+1). It is derived from Theorem 6 on list
+      colourings, proved by Lemmas 7 to 11 with a sets of full colours. Only the case of one full
+      colour is used here, with the induction on the number of colours run directly with d + 2
+      colours, so the trick of the paper for k > d + 2 is not needed. The base case is replaced by
+      the remark that with two colours in all a 1-feasible assignment has no edges, and the step
+      that recolours the vertices of colour c' uses that each of them has c in its list.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/CerecedaConjecture.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/a6808840b/FormalConjectures/Wikipedia/CerecedaConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `IsProper`, `ReachableIn` and the statement `cereceda_conjecture.variants.polynomial`
+      verbatim at commit a6808840b, and `SimpleGraph.neighborsWithin` and `SimpleGraph.IsDegenerate`
+      from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Degeneracy.lean at commit
+      b82b08faa, without the `@[category]` attribute.
+  - title: "Left to Solve: open-math-agents, proofs for Cereceda's conjecture"
+    authors:
+      - "Left to Solve contributors"
+    id: "https://github.com/lefttosolve2/open-math-agents/tree/HEAD/proofs"
+    relationship: "independent"
+    note: >-
+      Two proof steps on their own definitions: R2.H2 proves that the recolouring graph with d + 2
+      colours of a d-degenerate graph is connected, and R1.H1.R1.H1 proves a quadratic bound for
+      bipartite 2-degenerate graphs with four colours. Neither gives a polynomial bound for general
+      d, and nothing from them is used here.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C85"
+
+status:
+  scope: >-
+    Proves `CerecedaConjecture.cereceda_conjecture.variants.polynomial` with C = 16^d. The quadratic
+    conjecture `cereceda_conjecture` and the variants `connected`, `many_colours` and `linear` of the
+    same file are neither stated nor proved. No `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "CerecedaConjecture.cereceda_conjecture.variants.polynomial"
+      file: "LeanAportes/CerecedaPolynomial/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/CerecedaPolynomial/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code, in this standalone Mathlib-only
+        project (Lean 4.36.0). The human maintainer directed the work and is responsible for the
+        submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions and statement were compared as text with the formal-conjectures files.
