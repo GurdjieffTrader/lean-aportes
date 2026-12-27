@@ -1335,6 +1335,37 @@ it; a non-exhaustive search did not find the argument for q = 5 written elsewher
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
 
+## Perfect 1-factorizations of K_{2p}
+
+`LeanAportes/PerfectFactorizationTwoP/` proves `perfect_one_factorization_conjecture.variants.two_mul_prime`
+(`FormalConjectures/Wikipedia/OneFactorization.lean`): for every odd prime p the complete graph on 2p vertices has a
+perfect 1-factorization, a colouring of its edges with 2p - 1 colours in which edges with a common end have different
+colours and any two colour classes form a Hamiltonian cycle.
+
+The vertices are two copies X and Y of ZMod p. The factor F_k joins two vertices of one side whose coordinates sum to
+2k, and joins (X, k) to (Y, k); the factor G_d, for d ≠ 0, joins (X, a) to (Y, a + d). Following one edge of each of
+two factors in turn translates the coordinates on a side by a nonzero amount, which generates ZMod p because p is an
+odd prime. Kotzig's conjecture, that every K_{2n} with n ≥ 2 has a perfect 1-factorization, and the variant
+`prime_add_one` are not addressed.
+
+Files:
+
+- `Challenge.lean`: the statement and the definitions it uses, copied verbatim from formal-conjectures at commit
+  `43e3765f4` (Apache-2.0), importing only Mathlib.
+- `Colouring.lean`: the colouring on `Bool × ZMod p` and the 1-factorization property.
+- `Connected.lean`: the union of two colour classes is connected.
+- `Solution.lean`: the transfer to `Fin (2p)` and the theorem.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: the result is due independently to Anderson and to Nakamura; see W. D. Wallis,
+*One-factorizations*, Chapter 16, Springer (1997), [doi:10.1007/978-1-4757-2564-3](https://doi.org/10.1007/978-1-4757-2564-3).
+The factorization used here was written for this formalization and is not claimed to be theirs.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
 ## Triple systems with no two triples on four points
 
 `LeanAportes/BrownErdosSosFour/` proves `erdos_1076.variants.four` (`FormalConjectures/ErdosProblems/1076.lean`):

@@ -1,0 +1,111 @@
+version: "v0.4"
+
+project:
+  name: "Perfect 1-factorizations of K_{2p} for odd primes p"
+  description: >-
+    Proves that for every odd prime p the complete graph on 2p vertices has a perfect
+    1-factorization: its edges are coloured with 2p - 1 colours so that edges with a common end
+    have different colours, and the union of any two colour classes is connected, hence a
+    Hamiltonian cycle. The definitions and the statement are copied verbatim from Google
+    DeepMind's formal-conjectures repository, where the statement is recorded as solved without a
+    formal proof.
+
+    The vertices are identified with Bool × ZMod p, two copies X and Y of ZMod p. For k in ZMod p
+    the factor F_k joins two vertices of the same side whose coordinates sum to 2k, and joins
+    (X, k) to (Y, k); for d nonzero the factor G_d joins (X, a) to (Y, a + d). These are 2p - 1
+    perfect matchings that partition the edges. The union of two factors is connected because
+    following one edge of each factor in turn translates the coordinates on a side: by 2(l - k)
+    for F_k and F_l, by d - e for G_d and G_e, and by -2d for F_k and G_d, with the exceptional
+    vertices handled directly. Each translation is by a nonzero element of ZMod p, and p is an
+    odd prime, so a single orbit covers each side. The construction fails for p = 9, 15 and 21.
+
+    Research context: Kotzig conjectured that every complete graph K_{2n} with n >= 2 has a
+    perfect 1-factorization; the conjecture is open, and according to the formal-conjectures
+    docstring it is known for K_{p+1} and K_{2p} with p an odd prime and for some other orders, and
+    the smallest open case is K_64. The family K_{2p} is due independently to Anderson and to
+    Nakamura. The
+    audience is researchers in graph factorization and combinatorial designs. The argument is
+    elementary; the contribution is the formal proof of this family.
+    The variant prime_add_one and the conjecture itself are not addressed.
+  authors:
+    - "Gonzalo Olivares Velázquez"
+  responsible_maintainers:
+    - "Gonzalo Olivares Velázquez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "One-factorizations, Chapter 16: Perfect factorizations"
+    authors:
+      - "W. D. Wallis"
+    id: "https://doi.org/10.1007/978-1-4757-2564-3"
+    type: "book"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Mathematics and Its Applications 390, Springer (1997), the reference [Wa97] of the formal-conjectures statement, which attributes
+      the result to Anderson and Nakamura. The book was not read. The factorization used here was
+      written for this formalization, checked by computer for p <= 19 before the proof, and is not
+      claimed to coincide with Anderson's or Nakamura's.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/Wikipedia/OneFactorization.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/43e3765f4/FormalConjectures/Wikipedia/OneFactorization.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `IsOneFactorization`, `IsPerfectOneFactorization` and the statement
+      `perfect_one_factorization_conjecture.variants.two_mul_prime` verbatim at commit 43e3765f4,
+      without the `@[category]` attribute.
+  - title: "Formal Papers: PaperLib/Combinatorics/SimpleGraph/OneFactorization"
+    authors:
+      - "Google DeepMind"
+    id: "https://github.com/google-deepmind/formal-papers/tree/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/SimpleGraph/OneFactorization"
+    relationship: "independent"
+    note: >-
+      Develops perfect 1-factorizations, Kotzig's conjecture, starters and admissible multipliers
+      on its own definitions, with small witnesses such as K_4. It does not prove the family
+      K_{2p}, and nothing from it is used here.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C70"
+    - "05C45"
+
+status:
+  scope: >-
+    Proves `OneFactorization.perfect_one_factorization_conjecture.variants.two_mul_prime`. Kotzig's
+    conjecture and the variant `prime_add_one` of the same file are not addressed. No
+    `native_decide` and no `decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OneFactorization.perfect_one_factorization_conjecture.variants.two_mul_prime"
+      file: "LeanAportes/PerfectFactorizationTwoP/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "LeanAportes/PerfectFactorizationTwoP/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean proof was written by Claude Opus 5.5 in Claude Code, in this standalone Mathlib-only
+        project (Lean 4.36.0). The human maintainer directed the work and is responsible for the
+        submission, but did not write the Lean code.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No human mathematical review of the argument or of the Lean proof beyond the maintainer's
+    direction. Correctness rests on the Lean kernel, Comparator and the axiom check. The copied
+    definitions and statement were compared as text with the formal-conjectures file.

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LeanAportes.PerfectFactorizationTwoP.Challenge",
+  "solution_module": "LeanAportes.PerfectFactorizationTwoP.Solution",
+  "theorem_names": [
+    "OneFactorization.perfect_one_factorization_conjecture.variants.two_mul_prime"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
