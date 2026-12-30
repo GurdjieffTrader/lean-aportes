@@ -1387,3 +1387,39 @@ the Theory of Graphs, Academic Press, 1973, 53-63, as cited in [erdosproblems.co
 
 The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
 Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.
+
+## The acyclic chromatic index is at most 4Δ
+
+`LeanAportes/AcyclicIndex/` proves `Constant55a.c55a_le_4`, `c55a_upper_bound_first` and `c55a_lower_bound`
+(`FormalConjectures/OptimizationConstants/55a.lean`): Tao's optimization constant 55a, the least c with
+χ'_a(G) ≤ cΔ + o(Δ) for all finite graphs, satisfies 1 ≤ C55a ≤ 4, hence also C55a ≤ 16. The upper bound comes from
+`AcyclicIndex.acyclicChromaticIndex_le`: every finite simple graph with maximum degree Δ has an acyclic edge colouring
+with at most 4Δ colours.
+
+The proof follows the entropy compression scheme of Esperet and Parreau. The first uncoloured edge gets a colour, chosen
+by an input, that is not used at its ends and closes no 2-coloured 4-cycle. If a 2-coloured cycle appears, the edge and
+all of the cycle except the two edges after it are uncoloured, and the cycle is recorded by neighbour indices. The
+records and the final colouring determine the input, which is impossible for long inputs if no full colouring is
+reached. The lower bound uses that the edges at a vertex need distinct colours, on complete graphs.
+
+Files:
+
+- `Challenge.lean`: the definitions and the three statements, copied verbatim from formal-conjectures at commit
+  `384a0d0e7` (Apache-2.0), importing only Mathlib.
+- `Counting.lean`: the number of record sequences of total length at most t is at most (2Δ)^t.
+- `Defs.lean`: partial colourings, the invariant, the allowed colours and the encoding of paths.
+- `Conflict.lean`: a 2-coloured cycle created by a step alternates and has odd length at least 5.
+- `Step.lean`, `StepFacts.lean`, `Record.lean`, `Reverse.lean`, `Bounds.lean`: one step, its invariant, its record,
+  how to undo it, and its bounds.
+- `Run.lean`, `Main.lean`: the run, its injectivity and the existence of the colouring.
+- `Solution.lean`: the acyclic edge colouring, the bounds on the index and the three theorems.
+- `comparator.json`, `formalization.yaml`: Palomar submission metadata.
+
+Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
+
+Mathematical source: L. Esperet and A. Parreau, *Acyclic edge-coloring using entropy compression*, European J. Combin.
+34(6) (2013), 1019-1027, [arXiv:1206.1535](https://arxiv.org/abs/1206.1535), who prove 4(Δ - 1). The record and the
+counting are simplified here, which gives 4Δ.
+
+The Lean proof was written by Claude Opus 5.5 (Anthropic) in Claude Code, directed by Gonzalo Olivares
+Velázquez. There was no separate human review; correctness rests on the Lean kernel and on Comparator.

@@ -727,3 +727,15 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"LeanAportes/PerfectFactorizationTwoP/comparator.json","formalization_metadata_path":"LeanAportes/PerfectFactorizationTwoP/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  acyclicindex:
+    if: ${{ inputs.solo == '' || inputs.solo == 'acyclicindex' }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preflight55a
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"LeanAportes/AcyclicIndex/comparator.json","formalization_metadata_path":"LeanAportes/AcyclicIndex/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

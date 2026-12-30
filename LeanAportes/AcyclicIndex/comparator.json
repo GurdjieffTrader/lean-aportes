@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LeanAportes.AcyclicIndex.Challenge",
+  "solution_module": "LeanAportes.AcyclicIndex.Solution",
+  "theorem_names": [
+    "Constant55a.c55a_lower_bound",
+    "Constant55a.c55a_upper_bound_first",
+    "Constant55a.c55a_le_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
