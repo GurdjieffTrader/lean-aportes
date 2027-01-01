@@ -38,11 +38,13 @@ project:
 
     Research context: Burr, Erdős, Faudree, Rousseau and Schelp asked for the values of R(C4, S_n)
     (Erdős Problem 552, open). Following the formal-conjectures docstrings, Parsons proved
-    R(C4, S_n) <= n + ceil(sqrt n) + 1 for n >= 2 (Theorem 1 of the paper), with equality for
-    n = q^2 + 1 when q = 1 or q is a prime power, and Parsons and Lawrence proved
-    R(C4, S_{q^2}) = q^2 + q + 1 for every prime power q (Theorem 2). The audience is
-    researchers in Ramsey theory for graphs and in extremal graph theory. The parts i and ii of Erdős Problem 552 and the variant
-    succ_le_add_two are not addressed.
+    the general upper bound R(C4, S_n) <= n + ceil(sqrt n) + 1 for n >= 2 (Theorem 1 of the paper).
+    At n = q^2 + 1 that bound is q^2 + q + 3. The same theorem gives the exact value
+    R(C4, S_{q^2 + 1}) = q^2 + q + 2, one less than the general bound, when q = 1 or q is a prime
+    power; this exact value is the statement proved here. Parsons and Lawrence proved
+    R(C4, S_{q^2}) = q^2 + q + 1 for every prime power q (Theorem 2). The audience is researchers in
+    Ramsey theory for graphs and in extremal graph theory. The parts i and ii of Erdős Problem 552
+    and the variant succ_le_add_two are not addressed.
   authors:
     - "Gonzalo Olivares Velázquez"
   responsible_maintainers:

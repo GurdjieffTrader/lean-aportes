@@ -6,9 +6,11 @@ project:
     Proves that there is a constant C such that, for all d and l with 3d + 3 <= 2l and every
     d-degenerate graph G on n vertices, any two proper l-colourings of G are joined by at most
     C n^2 recolouring steps, each step changing the colour of one vertex and every intermediate
-    colouring being proper. The constant is C = 40, independent of d and l. The definitions and the
-    statement are copied verbatim from Google DeepMind's formal-conjectures repository, where the
-    statement is recorded as solved without a formal proof.
+    colouring being proper. The constant does not depend on d or l, and the statement asserts only
+    that it exists, without giving a value. The definitions and the statement are copied verbatim
+    from Google DeepMind's formal-conjectures repository, where the statement is recorded as solved
+    without a formal proof. The proof in the Solution module supplies 40 as a witness for C; that
+    value is a feature of the proof and is not part of the compared statement.
 
     The proof follows Bousquet and Heinrich for list colourings along a degeneracy order, with
     a = l - d - 1 colours of slack: every list has at least a + 1 more colours than the vertex has
@@ -105,10 +107,11 @@ classification:
 
 status:
   scope: >-
-    Proves `CerecedaConjecture.cereceda_conjecture.variants.many_colours` with C = 40. The quadratic
-    conjecture `cereceda_conjecture` and the variants `connected` and `linear` of the same file are
-    neither stated nor proved; the variant `polynomial` is proved in the CerecedaPolynomial
-    contribution of the same repository. No `native_decide` and no `decide`.
+    Proves `CerecedaConjecture.cereceda_conjecture.variants.many_colours`, which asserts that a
+    constant C exists; the proof supplies 40 as the witness. The quadratic conjecture
+    `cereceda_conjecture` and the variants `connected` and `linear` of the same file are neither
+    stated nor proved; the variant `polynomial` is proved in the CerecedaPolynomial contribution of
+    the same repository. No `native_decide` and no `decide`.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

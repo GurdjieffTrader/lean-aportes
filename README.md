@@ -1261,8 +1261,9 @@ Velázquez. There was no separate human review; correctness rests on the Lean ke
 
 `LeanAportes/CerecedaManyColours/` proves `cereceda_conjecture.variants.many_colours`
 (`FormalConjectures/Wikipedia/CerecedaConjecture.lean`): for a d-degenerate graph on n vertices and l colours with
-3d + 3 <= 2l, any two proper l-colourings are joined by at most 40 n^2 recolouring steps, each changing the colour of
-one vertex through proper colourings. The constant does not depend on d or l.
+3d + 3 <= 2l, any two proper l-colourings are joined by at most C n^2 recolouring steps, each changing the colour of
+one vertex through proper colourings, for a constant C that does not depend on d or l. The statement asserts that C
+exists without giving a value; the proof supplies 40 as the witness.
 
 The proof is the one of Bousquet and Heinrich with a = l - d - 1 colours of slack, for list colourings along a
 degeneracy order: a linear bound when every list has at most 2a colours (Lemma 7, where the first vertex looks ahead
@@ -1280,7 +1281,7 @@ Files:
 - `SetGreedy.lean`: full sets of colours, the greedy colouring that avoids a set of colours, and the sweep.
 - `Exchange.lean`: from a full set to any colouring that avoids it, and Lemma 8.
 - `Blocks.lean`: Lemmas 9 and 10.
-- `Solution.lean`: the case of at least 3n colours, the bound 40 n^2, and the theorem.
+- `Solution.lean`: the case of at least 3n colours, the bound with the witness C = 40, and the theorem.
 - `comparator.json`, `formalization.yaml`: Palomar submission metadata.
 
 Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used; no `native_decide` and no `decide` tactic.
