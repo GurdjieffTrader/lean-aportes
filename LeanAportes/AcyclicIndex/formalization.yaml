@@ -15,8 +15,9 @@ project:
     coloured one at a time, always the first uncoloured one, with a colour chosen by an input
     among the colours not used at its ends and not closing a 2-coloured 4-cycle; there are at
     least 2Δ + 2 such colours out of 4Δ, and the input picks one of the first 2Δ + 1. When a
-    2-coloured cycle appears it has odd length at least 5 as a path back to the edge, and the
-    edge and all of the path except its first two edges are uncoloured. The step records the
+    2-coloured cycle appears it has even length at least 6: without the newly coloured edge it is a
+    path of odd length at least 5. The edge and all of the path except its first two edges are
+    then uncoloured. The step records the
     path as a list of neighbour indices. The records and the final colouring determine the
     input, so if no full colouring were ever reached the (2Δ + 1)^t inputs would inject into a
     set of size at most (2Δ)^t (4Δ + 1)^m, where the count of records uses the weight
@@ -42,7 +43,7 @@ sources:
       - "Aline Parreau"
     id: "https://arxiv.org/abs/1206.1535"
     type: "paper"
-    relationship: "formalizes"
+    relationship: "adapts"
     author_endorsement: "n/a"
     note: >-
       European J. Combin. 34(6) (2013), 1019-1027, the reference [EP2013] of the
@@ -59,7 +60,8 @@ related_formalizations:
       Copies `Constant55a.C55a` and the statements `c55a_lower_bound`, `c55a_upper_bound_first`
       and `c55a_le_4` verbatim at commit 384a0d0e7, together with the definitions of
       FormalConjecturesForMathlib/Combinatorics/SimpleGraph/EdgeColouring.lean that they use,
-      without the `@[category]` and `@[optimization_constant]` attributes.
+      without the `@[category]` and `@[optimization_constant]` attributes. The docstrings of
+      `c55a_upper_bound_first` and `c55a_le_4` are reworded.
   - title: "Formal Papers: PaperLib/Combinatorics/EdgeColoring/Acyclic.lean"
     authors:
       - "Google DeepMind"

@@ -26,7 +26,8 @@ public import Mathlib
 `c55a_upper_bound_first` and `c55a_le_4`, are copied verbatim from google-deepmind/formal-conjectures
 (commit 384a0d0e7), files FormalConjecturesForMathlib/Combinatorics/SimpleGraph/EdgeColouring.lean and
 FormalConjectures/OptimizationConstants/55a.lean, without the `@[category]` and
-`@[optimization_constant]` attributes.
+`@[optimization_constant]` attributes. The docstrings of `c55a_upper_bound_first` and `c55a_le_4` are
+reworded.
 
 The bound $\chi_a'(G) \le 4\Delta$ is proved by the entropy compression argument of L. Esperet and
 A. Parreau, *Acyclic edge-coloring using entropy compression*, European J. Combin. 34(6) (2013),
@@ -81,12 +82,15 @@ degree need distinct colours, and stars $K_{1,n}$ have arbitrarily large maximum
 theorem c55a_lower_bound : 1 ≤ C55a := by
   sorry
 
-/-- The first upper bound: $\chi_a'(G) \le 64\Delta$ [AMR1991], improved to
+/-- The constant satisfies `C55a ≤ 16`. In this development it follows from `C55a ≤ 4`. Historical
+context: the first graph bound was $\chi_a'(G) \le 64\Delta$ [AMR1991], improved to
 $\chi_a'(G) \le 16\Delta$ [MR1998]. -/
 theorem c55a_upper_bound_first : C55a ≤ 16 := by
   sorry
 
-/-- An intermediate upper bound: $\chi_a'(G) \le 4(\Delta - 1)$ [EP2013]. -/
+/-- The constant satisfies `C55a ≤ 4`. It follows from the graph bound $\chi_a'(G) \le 4\Delta$,
+which is the one proved in this development. Historical context: Esperet and Parreau [EP2013] proved
+the sharper graph bound $\chi_a'(G) \le 4(\Delta - 1)$, which is not proved here. -/
 theorem c55a_le_4 : C55a ≤ 4 := by
   sorry
 

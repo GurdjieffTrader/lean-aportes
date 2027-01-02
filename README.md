@@ -1406,10 +1406,11 @@ reached. The lower bound uses that the edges at a vertex need distinct colours, 
 Files:
 
 - `Challenge.lean`: the definitions and the three statements, copied verbatim from formal-conjectures at commit
-  `384a0d0e7` (Apache-2.0), importing only Mathlib.
+  `384a0d0e7` (Apache-2.0), with the docstrings of the two upper bounds reworded, importing only Mathlib.
 - `Counting.lean`: the number of record sequences of total length at most t is at most (2Δ)^t.
 - `Defs.lean`: partial colourings, the invariant, the allowed colours and the encoding of paths.
-- `Conflict.lean`: a 2-coloured cycle created by a step alternates and has odd length at least 5.
+- `Conflict.lean`: a 2-coloured cycle created by a step alternates and has even length at least 6; without the newly
+  coloured edge it is a path of odd length at least 5.
 - `Step.lean`, `StepFacts.lean`, `Record.lean`, `Reverse.lean`, `Bounds.lean`: one step, its invariant, its record,
   how to undo it, and its bounds.
 - `Run.lean`, `Main.lean`: the run, its injectivity and the existence of the colouring.
